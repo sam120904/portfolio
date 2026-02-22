@@ -12,7 +12,8 @@ const learningItems = [
     {
         title: "Data Science with Python",
         detail: "Pandas, Seaborn, and Scikit-learn are next after MERN.",
-        progress: 10,
+        progress: 0,
+        comingSoon: true,
     },
 ];
 
@@ -45,17 +46,24 @@ export default function LearningLog() {
                                     <h3 className="text-lg font-bold text-dark">{item.title}</h3>
                                     <p className="text-muted text-sm mt-1">{item.detail}</p>
                                 </div>
-                                <span className="text-electric font-bold text-sm whitespace-nowrap">
-                                    {item.progress}%
-                                </span>
+                                {item.comingSoon ? (
+                                    <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-semibold uppercase tracking-wider">
+                                        Coming Soon
+                                    </span>
+                                ) : (
+                                    <span className="text-electric font-bold text-sm whitespace-nowrap">
+                                        {item.progress}%
+                                    </span>
+                                )}
                             </div>
-                            {/* Progress bar */}
-                            <div className="mt-4 w-full h-2 bg-tag-bg rounded-full overflow-hidden">
-                                <div
-                                    className="h-full bg-gradient-to-r from-electric to-electric-light rounded-full transition-all duration-700"
-                                    style={{ width: `${item.progress}%` }}
-                                />
-                            </div>
+                            {!item.comingSoon && (
+                                <div className="mt-4 w-full h-2 bg-tag-bg rounded-full overflow-hidden">
+                                    <div
+                                        className="h-full bg-gradient-to-r from-electric to-electric-light rounded-full transition-all duration-700"
+                                        style={{ width: `${item.progress}%` }}
+                                    />
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>

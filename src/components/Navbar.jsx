@@ -21,8 +21,8 @@ export default function Navbar() {
     return (
         <nav
             className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
-                    ? "bg-white/80 backdrop-blur-xl shadow-lg shadow-black/5"
-                    : "bg-transparent"
+                ? "bg-white/80 backdrop-blur-xl shadow-lg shadow-black/5"
+                : "bg-transparent"
                 }`}
         >
             <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -31,7 +31,7 @@ export default function Navbar() {
                     href="#hero"
                     className="text-xl font-extrabold tracking-tight gradient-text"
                 >
-                    &lt;Samarth /&gt;
+                    &lt;SS /&gt;
                 </a>
 
                 {/* Desktop Links */}

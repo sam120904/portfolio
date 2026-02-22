@@ -36,13 +36,10 @@ export default function Footer() {
                             </svg>
                         </a>
                         <a
-                            href="mailto:samarth@example.com"
-                            className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-electric transition-colors duration-200"
-                            aria-label="Email"
+                            href="mailto:samarth120904@gmail.com"
+                            className="text-gray-400 hover:text-electric transition-colors duration-200 text-sm font-medium"
                         >
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
+                            samarth120904@gmail.com
                         </a>
                     </div>
                 </div>

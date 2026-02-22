@@ -1,4 +1,19 @@
+import { useState, useEffect } from "react";
+
+const name = "Samarth Sharma";
+
 export default function Hero() {
+    const [visibleCount, setVisibleCount] = useState(0);
+
+    useEffect(() => {
+        if (visibleCount < name.length) {
+            const timeout = setTimeout(() => {
+                setVisibleCount((c) => c + 1);
+            }, 90);
+            return () => clearTimeout(timeout);
+        }
+    }, [visibleCount]);
+
     return (
         <section
             id="hero"
@@ -12,6 +27,26 @@ export default function Hero() {
             </div>
 
             <div className="max-w-4xl mx-auto px-6 text-center">
+                {/* Animated Name */}
+                <div className="mb-6 h-20 sm:h-24 flex items-center justify-center">
+                    <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight">
+                        {name.split("").map((letter, i) => (
+                            <span
+                                key={i}
+                                className="inline-block transition-all duration-500"
+                                style={{
+                                    opacity: i < visibleCount ? 1 : 0,
+                                    transform: i < visibleCount ? "translateY(0)" : "translateY(30px)",
+                                    transitionDelay: `${i * 60}ms`,
+                                    color: i < 7 ? "#2563EB" : "#7C3AED",
+                                }}
+                            >
+                                {letter === " " ? "\u00A0" : letter}
+                            </span>
+                        ))}
+                    </h2>
+                </div>
+
                 {/* Badge */}
                 <div className="animate-fade-in-up">
                     <span className="inline-block px-4 py-1.5 rounded-full bg-electric/10 text-electric text-sm font-semibold mb-8 border border-electric/20">
@@ -20,7 +55,7 @@ export default function Hero() {
                 </div>
 
                 {/* Headline */}
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight tracking-tight animate-fade-in-up-delay-1">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight animate-fade-in-up-delay-1">
                     Building the Future,
                     <br />
                     <span className="gradient-text">One Commit at a Time.</span>
