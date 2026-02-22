@@ -1,0 +1,67 @@
+export default function Hero() {
+    return (
+        <section
+            id="hero"
+            className="relative min-h-screen flex items-center justify-center overflow-hidden"
+        >
+            {/* Animated gradient background */}
+            <div className="absolute inset-0 -z-10">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#EEF2FF] via-white to-[#E0E7FF]" />
+                <div className="absolute top-1/4 -left-32 w-96 h-96 bg-electric/10 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+            </div>
+
+            <div className="max-w-4xl mx-auto px-6 text-center">
+                {/* Badge */}
+                <div className="animate-fade-in-up">
+                    <span className="inline-block px-4 py-1.5 rounded-full bg-electric/10 text-electric text-sm font-semibold mb-8 border border-electric/20">
+                        Open to Internships & Collaborations
+                    </span>
+                </div>
+
+                {/* Headline */}
+                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight tracking-tight animate-fade-in-up-delay-1">
+                    Building the Future,
+                    <br />
+                    <span className="gradient-text">One Commit at a Time.</span>
+                </h1>
+
+                {/* Sub-headline */}
+                <p className="mt-6 text-lg sm:text-xl text-muted max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-2">
+                    3rd Year CSE Student at AKTU&nbsp;·&nbsp;Hackathon Winner&nbsp;·&nbsp;Full-Stack Developer.
+                    <br className="hidden sm:block" />
+                    Turning ideas into shipped products with speed and purpose.
+                </p>
+
+                {/* CTAs */}
+                <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up-delay-3">
+                    <a
+                        href="#projects"
+                        className="px-8 py-3.5 rounded-full bg-electric text-white font-semibold text-base hover:bg-electric-dark transition-colors duration-200 animate-pulse-glow"
+                    >
+                        View My Work
+                    </a>
+                    <a
+                        href="#contact"
+                        className="px-8 py-3.5 rounded-full border-2 border-dark/20 text-dark font-semibold text-base hover:border-electric hover:text-electric transition-colors duration-200"
+                    >
+                        Get in Touch
+                    </a>
+                </div>
+
+                {/* Scroll indicator */}
+                <div className="mt-16 animate-bounce">
+                    <svg
+                        className="w-6 h-6 mx-auto text-muted"
+                        fill="none"
+                        strokeWidth="2"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+    );
+}
