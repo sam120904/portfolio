@@ -40,21 +40,31 @@ export default function Hero() {
             <div className="max-w-4xl mx-auto px-6 text-center">
                 {/* Animated Name */}
                 <div className="mb-8 animate-fade-in-up">
-                    <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight">
-                        {name.split("").map((letter, i) => (
-                            <span
-                                key={i}
-                                className="inline-block transition-all duration-500"
-                                style={{
-                                    opacity: i < visibleCount ? 1 : 0,
-                                    transform: i < visibleCount ? "translateY(0)" : "translateY(30px)",
-                                    transitionDelay: `${i * 60}ms`,
-                                    color: i < 7 ? "#3B82F6" : "#8B5CF6",
-                                }}
-                            >
-                                {letter === " " ? "\u00A0" : letter}
+                    <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight flex flex-wrap justify-center gap-x-4">
+                        {name.split(" ").reduce((acc, word, wordIdx) => {
+                            const charOffset = name.indexOf(word, wordIdx === 0 ? 0 : name.indexOf(" ") + 1);
+                            return [...acc,
+                            <span key={wordIdx} className="inline-flex whitespace-nowrap">
+                                {word.split("").map((letter, letterIdx) => {
+                                    const i = charOffset + letterIdx;
+                                    return (
+                                        <span
+                                            key={i}
+                                            className="inline-block transition-all duration-500"
+                                            style={{
+                                                opacity: i < visibleCount ? 1 : 0,
+                                                transform: i < visibleCount ? "translateY(0)" : "translateY(30px)",
+                                                transitionDelay: `${i * 60}ms`,
+                                                color: i < 7 ? "#3B82F6" : "#8B5CF6",
+                                            }}
+                                        >
+                                            {letter}
+                                        </span>
+                                    );
+                                })}
                             </span>
-                        ))}
+                            ];
+                        }, [])}
                     </h1>
                 </div>
 
