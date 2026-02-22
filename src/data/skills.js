@@ -3,7 +3,7 @@ export const skillCategories = [
         title: "Comfort Zone",
         emoji: "🔥",
         description: "Technologies I build with confidently",
-        skills: ["C++", "Django", "Flutter", "Firebase", "React", "GitHub"],
+        skills: ["C++", "Django", "Flutter", "Firebase", "React", "GitHub", "YOLOv8"],
         color: "electric",
     },
     {
@@ -17,7 +17,7 @@ export const skillCategories = [
         title: "Next on the Roadmap",
         emoji: "🗺️",
         description: "What I'm learning next",
-        skills: ["Pandas", "Scikit-learn", "YOLOv8", "TensorFlow", "Seaborn"],
+        skills: ["Pandas", "Scikit-learn", "TensorFlow", "Seaborn"],
         color: "violet",
     },
 ];

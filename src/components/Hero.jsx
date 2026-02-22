@@ -27,9 +27,20 @@ export default function Hero() {
             </div>
 
             <div className="max-w-4xl mx-auto px-6 text-center">
+                {/* Profile Image */}
+                <div className="mb-6 flex justify-center animate-fade-in-up">
+                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-electric/30 shadow-xl shadow-electric/10">
+                        <img
+                            src="/profile.png"
+                            alt="Samarth Sharma"
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
+                </div>
+
                 {/* Animated Name */}
-                <div className="mb-6 h-20 sm:h-24 flex items-center justify-center">
-                    <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight">
+                <div className="mb-6 h-16 sm:h-20 flex items-center justify-center">
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight">
                         {name.split("").map((letter, i) => (
                             <span
                                 key={i}
@@ -48,21 +59,21 @@ export default function Hero() {
                 </div>
 
                 {/* Badge */}
-                <div className="animate-fade-in-up">
+                <div className="animate-fade-in-up-delay-1">
                     <span className="inline-block px-4 py-1.5 rounded-full bg-electric/10 text-electric text-sm font-semibold mb-8 border border-electric/20">
                         Open to Internships & Collaborations
                     </span>
                 </div>
 
                 {/* Headline */}
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight animate-fade-in-up-delay-1">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight animate-fade-in-up-delay-2">
                     Building the Future,
                     <br />
                     <span className="gradient-text">One Commit at a Time.</span>
                 </h1>
 
                 {/* Sub-headline */}
-                <p className="mt-6 text-lg sm:text-xl text-muted max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-2">
+                <p className="mt-6 text-lg sm:text-xl text-muted max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-3">
                     3rd Year CSE Student at AKTU&nbsp;·&nbsp;Hackathon Winner&nbsp;·&nbsp;Full-Stack Developer.
                     <br className="hidden sm:block" />
                     Turning ideas into shipped products with speed and purpose.
