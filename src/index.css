@@ -6,8 +6,6 @@
   --color-electric-light: #3B82F6;
   --color-dark: #F1F5F9;
   --color-muted: #94A3B8;
-  --color-off-white: #0B1121;
-  --color-tag-bg: #1E293B;
   --color-surface: #111827;
   --color-surface-light: #1E293B;
   --color-border: #1E293B;
@@ -20,8 +18,19 @@ html {
 
 body {
   font-family: var(--font-sans);
+  transition: background-color 0.5s, color 0.5s;
+}
+
+/* Dark mode (default) */
+html.dark body {
   background-color: #0B1121;
   color: #F1F5F9;
+}
+
+/* Light mode */
+html:not(.dark) body {
+  background-color: #e1dfea;
+  color: #1E293B;
 }
 
 /* Fade-in-up animation */
@@ -79,16 +88,4 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Section reveal on scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
 }

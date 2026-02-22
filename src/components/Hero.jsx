@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 const name = "Samarth Sharma";
 
 export default function Hero() {
+    const { dark } = useTheme();
     const [visibleCount, setVisibleCount] = useState(0);
 
     useEffect(() => {
@@ -17,30 +19,28 @@ export default function Hero() {
     return (
         <section
             id="hero"
-            className="relative min-h-screen flex items-center justify-center overflow-hidden"
+            className={`relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 transition-colors duration-500 ${dark ? "" : "bg-gradient-to-br from-[#e1dfea] via-[#eae8f0] to-[#e1dfea]"
+                }`}
         >
-            {/* Animated gradient background */}
-            <div className="absolute inset-0 -z-10">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0B1121] via-[#111827] to-[#0F172A]" />
-                <div className="absolute top-1/4 -left-32 w-96 h-96 bg-electric/15 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-violet-500/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-            </div>
+            {/* Animated gradient background (dark only) */}
+            {dark && (
+                <div className="absolute inset-0 -z-10">
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#0B1121] via-[#111827] to-[#0F172A]" />
+                    <div className="absolute top-1/4 -left-32 w-96 h-96 bg-electric/15 rounded-full blur-3xl animate-pulse" />
+                    <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-violet-500/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+                </div>
+            )}
+            {!dark && (
+                <div className="absolute inset-0 -z-10">
+                    <div className="absolute top-1/4 -left-32 w-96 h-96 bg-electric/10 rounded-full blur-3xl animate-pulse" />
+                    <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+                </div>
+            )}
 
             <div className="max-w-4xl mx-auto px-6 text-center">
-                {/* Profile Image */}
-                <div className="mb-6 flex justify-center animate-fade-in-up">
-                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-electric/40 shadow-xl shadow-electric/20">
-                        <img
-                            src="/profile.png"
-                            alt="Samarth Sharma"
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
-                </div>
-
                 {/* Animated Name */}
-                <div className="mb-6 h-16 sm:h-20 flex items-center justify-center">
-                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight">
+                <div className="mb-8 animate-fade-in-up">
+                    <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight">
                         {name.split("").map((letter, i) => (
                             <span
                                 key={i}
@@ -55,25 +55,41 @@ export default function Hero() {
                                 {letter === " " ? "\u00A0" : letter}
                             </span>
                         ))}
-                    </h2>
+                    </h1>
+                </div>
+
+                {/* Profile Image */}
+                <div className="mb-8 flex justify-center animate-fade-in-up-delay-1">
+                    <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-electric/40 shadow-2xl shadow-electric/20">
+                        <img
+                            src="/profile.png"
+                            alt="Samarth Sharma"
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
                 </div>
 
                 {/* Badge */}
                 <div className="animate-fade-in-up-delay-1">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-electric/15 text-electric-light text-sm font-semibold mb-8 border border-electric/30">
+                    <span className={`inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-6 border ${dark
+                        ? "bg-electric/15 text-electric-light border-electric/30"
+                        : "bg-electric/10 text-electric border-electric/20"
+                        }`}>
                         Open to Internships & Collaborations
                     </span>
                 </div>
 
-                {/* Headline */}
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight animate-fade-in-up-delay-2">
+                {/* Tagline */}
+                <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight animate-fade-in-up-delay-2 ${dark ? "text-white" : "text-gray-900"
+                    }`}>
                     Building the Future,
                     <br />
                     <span className="gradient-text">One Commit at a Time.</span>
-                </h1>
+                </h2>
 
                 {/* Sub-headline */}
-                <p className="mt-6 text-lg sm:text-xl text-muted max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-3">
+                <p className={`mt-6 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-2 ${dark ? "text-gray-400" : "text-gray-500"
+                    }`}>
                     3rd Year CSE Student at AKTU&nbsp;·&nbsp;Hackathon Winner&nbsp;·&nbsp;Full-Stack Developer.
                     <br className="hidden sm:block" />
                     Turning ideas into shipped products with speed and purpose.
@@ -89,7 +105,10 @@ export default function Hero() {
                     </a>
                     <a
                         href="#contact"
-                        className="px-8 py-3.5 rounded-full border-2 border-white/20 text-white font-semibold text-base hover:border-electric hover:text-electric transition-colors duration-200"
+                        className={`px-8 py-3.5 rounded-full border-2 font-semibold text-base transition-colors duration-200 ${dark
+                            ? "border-white/20 text-white hover:border-electric hover:text-electric"
+                            : "border-gray-300 text-gray-700 hover:border-electric hover:text-electric"
+                            }`}
                     >
                         Get in Touch
                     </a>
@@ -98,7 +117,7 @@ export default function Hero() {
                 {/* Scroll indicator */}
                 <div className="mt-16 animate-bounce">
                     <svg
-                        className="w-6 h-6 mx-auto text-muted"
+                        className={`w-6 h-6 mx-auto ${dark ? "text-gray-500" : "text-gray-400"}`}
                         fill="none"
                         strokeWidth="2"
                         stroke="currentColor"
