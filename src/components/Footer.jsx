@@ -14,7 +14,7 @@ export default function Footer() {
                     {/* Social links */}
                     <div className="flex items-center justify-center gap-6 mb-12">
                         <a
-                            href="https://github.com/samarth"
+                            href="https://github.com/sam120904"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-electric transition-colors duration-200"
@@ -25,7 +25,7 @@ export default function Footer() {
                             </svg>
                         </a>
                         <a
-                            href="https://linkedin.com/in/samarth"
+                            href="https://www.linkedin.com/in/samarth-sharma-782941297/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-electric transition-colors duration-200"
