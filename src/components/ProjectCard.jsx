@@ -8,11 +8,11 @@ export default function ProjectCard({ title, description, tags, status }) {
                 {/* Status badge */}
                 <span
                     className={`inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 ${status === "completed"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-amber-100 text-amber-700"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-amber-100 text-amber-700"
                         }`}
                 >
-                    {status === "completed" ? "Shipped ✓" : "In Progress"}
+                    {status === "completed" ? "Successfully Created ✓" : "In Progress"}
                 </span>
 
                 <h3 className="text-xl font-bold text-dark group-hover:text-electric transition-colors duration-300">
