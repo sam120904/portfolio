@@ -21,8 +21,8 @@ export default function Navbar() {
     return (
         <nav
             className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
-                ? "bg-white/80 backdrop-blur-xl shadow-lg shadow-black/5"
-                : "bg-transparent"
+                    ? "bg-[#0B1121]/80 backdrop-blur-xl shadow-lg shadow-black/20"
+                    : "bg-transparent"
                 }`}
         >
             <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -40,7 +40,7 @@ export default function Navbar() {
                         <li key={link.href}>
                             <a
                                 href={link.href}
-                                className="text-sm font-medium text-muted hover:text-electric transition-colors duration-200"
+                                className="text-sm font-medium text-gray-400 hover:text-electric-light transition-colors duration-200"
                             >
                                 {link.label}
                             </a>
@@ -49,7 +49,7 @@ export default function Navbar() {
                     <li>
                         <a
                             href="#contact"
-                            className="ml-2 px-5 py-2 rounded-full bg-electric text-white text-sm font-semibold hover:bg-electric-dark transition-colors duration-200"
+                            className="ml-2 px-5 py-2 rounded-full bg-gradient-to-r from-electric to-electric-light text-white text-sm font-semibold hover:from-electric-dark hover:to-electric transition-all duration-200"
                         >
                             Contact
                         </a>
@@ -63,15 +63,15 @@ export default function Navbar() {
                     aria-label="Toggle menu"
                 >
                     <span
-                        className={`block w-6 h-0.5 bg-dark transition-transform duration-300 ${open ? "rotate-45 translate-y-2" : ""
+                        className={`block w-6 h-0.5 bg-white transition-transform duration-300 ${open ? "rotate-45 translate-y-2" : ""
                             }`}
                     />
                     <span
-                        className={`block w-6 h-0.5 bg-dark transition-opacity duration-300 ${open ? "opacity-0" : ""
+                        className={`block w-6 h-0.5 bg-white transition-opacity duration-300 ${open ? "opacity-0" : ""
                             }`}
                     />
                     <span
-                        className={`block w-6 h-0.5 bg-dark transition-transform duration-300 ${open ? "-rotate-45 -translate-y-2" : ""
+                        className={`block w-6 h-0.5 bg-white transition-transform duration-300 ${open ? "-rotate-45 -translate-y-2" : ""
                             }`}
                     />
                 </button>
@@ -79,14 +79,14 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             {open && (
-                <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 shadow-lg">
+                <div className="md:hidden bg-[#111827]/95 backdrop-blur-xl border-t border-white/10 shadow-lg">
                     <ul className="flex flex-col items-center gap-4 py-6">
                         {navLinks.map((link) => (
                             <li key={link.href}>
                                 <a
                                     href={link.href}
                                     onClick={() => setOpen(false)}
-                                    className="text-base font-medium text-dark hover:text-electric transition-colors"
+                                    className="text-base font-medium text-gray-300 hover:text-electric-light transition-colors"
                                 >
                                     {link.label}
                                 </a>
@@ -96,7 +96,7 @@ export default function Navbar() {
                             <a
                                 href="#contact"
                                 onClick={() => setOpen(false)}
-                                className="px-6 py-2 rounded-full bg-electric text-white text-sm font-semibold"
+                                className="px-6 py-2 rounded-full bg-gradient-to-r from-electric to-electric-light text-white text-sm font-semibold"
                             >
                                 Contact
                             </a>

@@ -4,10 +4,13 @@
   --color-electric: #2563EB;
   --color-electric-dark: #1D4ED8;
   --color-electric-light: #3B82F6;
-  --color-dark: #1F2937;
-  --color-muted: #6B7280;
-  --color-off-white: #F9FAFB;
-  --color-tag-bg: #F3F4F6;
+  --color-dark: #F1F5F9;
+  --color-muted: #94A3B8;
+  --color-off-white: #0B1121;
+  --color-tag-bg: #1E293B;
+  --color-surface: #111827;
+  --color-surface-light: #1E293B;
+  --color-border: #1E293B;
   --font-sans: 'Inter', sans-serif;
 }
 
@@ -17,8 +20,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-off-white);
-  color: var(--color-dark);
+  background-color: #0B1121;
+  color: #F1F5F9;
 }
 
 /* Fade-in-up animation */
@@ -27,6 +30,7 @@ body {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -54,11 +58,14 @@ body {
 
 /* Glow pulse for hero CTA */
 @keyframes pulseGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
   }
+
   50% {
-    box-shadow: 0 0 20px 6px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 25px 8px rgba(37, 99, 235, 0.25);
   }
 }
 
@@ -68,7 +75,7 @@ body {
 
 /* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  background: linear-gradient(135deg, #3B82F6, #8B5CF6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

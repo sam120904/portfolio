@@ -21,15 +21,15 @@ export default function Hero() {
         >
             {/* Animated gradient background */}
             <div className="absolute inset-0 -z-10">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#EEF2FF] via-white to-[#E0E7FF]" />
-                <div className="absolute top-1/4 -left-32 w-96 h-96 bg-electric/10 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0B1121] via-[#111827] to-[#0F172A]" />
+                <div className="absolute top-1/4 -left-32 w-96 h-96 bg-electric/15 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-violet-500/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
             </div>
 
             <div className="max-w-4xl mx-auto px-6 text-center">
                 {/* Profile Image */}
                 <div className="mb-6 flex justify-center animate-fade-in-up">
-                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-electric/30 shadow-xl shadow-electric/10">
+                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-electric/40 shadow-xl shadow-electric/20">
                         <img
                             src="/profile.png"
                             alt="Samarth Sharma"
@@ -49,7 +49,7 @@ export default function Hero() {
                                     opacity: i < visibleCount ? 1 : 0,
                                     transform: i < visibleCount ? "translateY(0)" : "translateY(30px)",
                                     transitionDelay: `${i * 60}ms`,
-                                    color: i < 7 ? "#2563EB" : "#7C3AED",
+                                    color: i < 7 ? "#3B82F6" : "#8B5CF6",
                                 }}
                             >
                                 {letter === " " ? "\u00A0" : letter}
@@ -60,7 +60,7 @@ export default function Hero() {
 
                 {/* Badge */}
                 <div className="animate-fade-in-up-delay-1">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-electric/10 text-electric text-sm font-semibold mb-8 border border-electric/20">
+                    <span className="inline-block px-4 py-1.5 rounded-full bg-electric/15 text-electric-light text-sm font-semibold mb-8 border border-electric/30">
                         Open to Internships & Collaborations
                     </span>
                 </div>
@@ -83,13 +83,13 @@ export default function Hero() {
                 <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up-delay-3">
                     <a
                         href="#projects"
-                        className="px-8 py-3.5 rounded-full bg-electric text-white font-semibold text-base hover:bg-electric-dark transition-colors duration-200 animate-pulse-glow"
+                        className="px-8 py-3.5 rounded-full bg-gradient-to-r from-electric to-electric-light text-white font-semibold text-base hover:from-electric-dark hover:to-electric transition-all duration-200 animate-pulse-glow"
                     >
                         View My Work
                     </a>
                     <a
                         href="#contact"
-                        className="px-8 py-3.5 rounded-full border-2 border-dark/20 text-dark font-semibold text-base hover:border-electric hover:text-electric transition-colors duration-200"
+                        className="px-8 py-3.5 rounded-full border-2 border-white/20 text-white font-semibold text-base hover:border-electric hover:text-electric transition-colors duration-200"
                     >
                         Get in Touch
                     </a>

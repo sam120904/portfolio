@@ -19,17 +19,17 @@ const learningItems = [
 
 export default function LearningLog() {
     return (
-        <section id="journey" className="py-24 bg-off-white">
+        <section id="journey" className="py-24 bg-[#0B1121]">
             <div className="max-w-4xl mx-auto px-6">
                 {/* Section header */}
                 <div className="text-center mb-16">
-                    <span className="text-electric font-semibold text-sm uppercase tracking-widest">
+                    <span className="text-electric-light font-semibold text-sm uppercase tracking-widest">
                         Currently Leveling Up
                     </span>
-                    <h2 className="text-4xl sm:text-5xl font-extrabold mt-3">
+                    <h2 className="text-4xl sm:text-5xl font-extrabold mt-3 text-white">
                         The <span className="gradient-text">Learning Log</span>
                     </h2>
-                    <p className="text-muted mt-4 max-w-xl mx-auto">
+                    <p className="text-gray-400 mt-4 max-w-xl mx-auto">
                         Transparency over hype. Here's what I'm actively investing time into right now.
                     </p>
                 </div>
@@ -39,25 +39,25 @@ export default function LearningLog() {
                     {learningItems.map((item) => (
                         <div
                             key={item.title}
-                            className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300"
+                            className="bg-[#1E293B] rounded-2xl p-8 border border-white/5 shadow-sm hover:shadow-md hover:shadow-electric/5 transition-shadow duration-300"
                         >
                             <div className="flex items-start justify-between gap-4">
                                 <div className="flex-1">
-                                    <h3 className="text-lg font-bold text-dark">{item.title}</h3>
-                                    <p className="text-muted text-sm mt-1">{item.detail}</p>
+                                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                                    <p className="text-gray-400 text-sm mt-1">{item.detail}</p>
                                 </div>
                                 {item.comingSoon ? (
-                                    <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-semibold uppercase tracking-wider">
+                                    <span className="px-3 py-1 rounded-full bg-violet-500/15 text-violet-300 text-xs font-semibold uppercase tracking-wider">
                                         Coming Soon
                                     </span>
                                 ) : (
-                                    <span className="text-electric font-bold text-sm whitespace-nowrap">
+                                    <span className="text-electric-light font-bold text-sm whitespace-nowrap">
                                         {item.progress}%
                                     </span>
                                 )}
                             </div>
                             {!item.comingSoon && (
-                                <div className="mt-4 w-full h-2 bg-tag-bg rounded-full overflow-hidden">
+                                <div className="mt-4 w-full h-2 bg-white/5 rounded-full overflow-hidden">
                                     <div
                                         className="h-full bg-gradient-to-r from-electric to-electric-light rounded-full transition-all duration-700"
                                         style={{ width: `${item.progress}%` }}
@@ -70,7 +70,7 @@ export default function LearningLog() {
 
                 {/* Quote */}
                 <div className="mt-12 text-center">
-                    <p className="text-muted italic text-lg">
+                    <p className="text-gray-500 italic text-lg">
                         "The best developers aren't the ones who know everything —
                         <br className="hidden sm:block" />
                         they're the ones who never stop learning."
