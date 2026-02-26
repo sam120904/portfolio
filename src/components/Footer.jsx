@@ -1,5 +1,5 @@
 import { useTheme } from "../context/ThemeContext";
-
+import { Mail } from 'lucide-react';
 export default function Footer() {
     const { dark } = useTheme();
 
@@ -63,7 +63,11 @@ export default function Footer() {
                             className={`text-sm font-medium transition-colors duration-200 ${dark ? "text-gray-400 hover:text-electric-light" : "text-gray-500 hover:text-electric"
                                 }`}
                         >
-                            samarth120904@gmail.com
+                            <Mail className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 border ${dark
+                                ? "bg-white/5 border-white/10 hover:bg-electric/20 hover:border-electric/30 text-gray-300"
+                                : "bg-gray-100 border-gray-200 hover:bg-electric/10 hover:border-electric/20 text-gray-600"
+                                }`}
+                            aria-label="Email" />
                         </a>
                     </div>
                 </div>
