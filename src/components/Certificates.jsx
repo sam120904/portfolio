@@ -16,8 +16,8 @@ export default function Certificates() {
             container.innerHTML = "";
 
             const badgeDiv = document.createElement("div");
-            badgeDiv.setAttribute("data-iframe-width", "150");
-            badgeDiv.setAttribute("data-iframe-height", "270");
+            badgeDiv.setAttribute("data-iframe-width", "250");
+            badgeDiv.setAttribute("data-iframe-height", "330");
             badgeDiv.setAttribute("data-share-badge-id", credlyBadges[i]);
             badgeDiv.setAttribute("data-share-badge-host", "https://www.credly.com");
             container.appendChild(badgeDiv);
@@ -34,6 +34,12 @@ export default function Certificates() {
             document.body.removeChild(script);
         };
     }, []);
+
+    const cardClass = `rounded-2xl p-6 border shadow-sm transition-all duration-300 hover:scale-[1.02] flex items-center justify-center ${
+        dark
+            ? "bg-[#1E293B] border-white/5 hover:shadow-electric/10"
+            : "bg-gray-50 border-gray-100 hover:shadow-lg"
+    }`;
 
     return (
         <section
@@ -59,17 +65,10 @@ export default function Certificates() {
                     </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center items-stretch gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     {credlyBadges.map((id, i) => (
-                        <div
-                            key={id}
-                            className={`rounded-2xl p-8 border shadow-sm transition-all duration-300 hover:scale-[1.02] ${
-                                dark
-                                    ? "bg-[#1E293B] border-white/5 hover:shadow-electric/10"
-                                    : "bg-gray-50 border-gray-100 hover:shadow-lg"
-                            }`}
-                        >
-                            <div ref={(el) => (badgeRefs.current[i] = el)} className="flex justify-center" />
+                        <div key={id} className={cardClass}>
+                            <div ref={(el) => (badgeRefs.current[i] = el)} className="flex justify-center w-full" />
                         </div>
                     ))}
 
@@ -77,16 +76,12 @@ export default function Certificates() {
                         href="https://credsverse.com/credentials/13561b3e-143b-4381-8cfc-6ed94d29a7fa"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`rounded-2xl p-8 border shadow-sm transition-all duration-300 hover:scale-[1.02] flex items-center justify-center ${
-                            dark
-                                ? "bg-[#1E293B] border-white/5 hover:shadow-electric/10"
-                                : "bg-gray-50 border-gray-100 hover:shadow-lg"
-                        }`}
+                        className={cardClass}
                     >
                         <img
                             src="https://cdn.certifier.io/8839b4bb-0893-4a48-a012-c378fc0f361d/credentials/01kgfsb39n45jveg2bnbj0e1ps/designs/01kgfkfq1t638jrqfpz06fdwdy/6cDD-7OxO_.png"
-                            alt="Certificate"
-                            className="max-w-[200px] rounded-lg"
+                            alt="Google TechSprint 2k25 Certificate"
+                            className="w-full max-w-[250px] rounded-lg"
                         />
                     </a>
                 </div>
