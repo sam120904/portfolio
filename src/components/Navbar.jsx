@@ -7,6 +7,7 @@ const navLinks = [
     { label: "Achievements", href: "#achievements" },
     { label: "Projects", href: "#projects" },
     { label: "Journey", href: "#journey" },
+    { label: "Certificates", href: "#certificates" },
 ];
 
 export default function Navbar() {
