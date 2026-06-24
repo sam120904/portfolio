@@ -100,7 +100,7 @@ export default function Hero() {
                 {/* Sub-headline */}
                 <p className={`mt-6 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-2 ${dark ? "text-gray-400" : "text-gray-500"
                     }`}>
-                    3rd Year CSE Student at AKTU&nbsp;·&nbsp;Hackathon Winner&nbsp;·&nbsp;Full-Stack Developer.
+                    Final Year CSE Student at AKTU&nbsp;·&nbsp;Hackathon Winner&nbsp;·&nbsp;Full-Stack Developer.
                     <br className="hidden sm:block" />
                     Turning ideas into shipped products with speed and purpose.
                 </p>
