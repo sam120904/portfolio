@@ -114,8 +114,8 @@ export default function Hero() {
                         View My Work
                     </a>
                     <a
-                        href="/Samarth_Sharma_Resume.pdf"
-                        download
+                        href={`/Samarth_Sharma_Resume.pdf?v=${Date.now()}`}
+                        download="Samarth_Sharma_Resume.pdf"
                         className={`px-8 py-3.5 rounded-full border-2 font-semibold text-base transition-colors duration-200 inline-flex items-center gap-2 ${dark
                             ? "border-electric/40 text-electric-light hover:bg-electric/10 hover:border-electric"
                             : "border-electric/30 text-electric hover:bg-electric/5 hover:border-electric"
