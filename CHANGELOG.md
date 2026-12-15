@@ -37,8 +37,20 @@ Production build command: `npm run build` (Vercel’s standard Vite build output
 
 ## Visual comparison
 
-Section screenshots at 1440×900 and 390×844 are saved in `screenshots/before/` and `screenshots/after/`. The before set covers every section on the original site; the after set covers all ten rebuilt pages.
+The existing `screenshots/before/` and `screenshots/after/` captures document the earlier light-mode portfolio rebuild. They predate the walkable guide, theme toggle, and current petal controls, so they are not screenshots of this branch's final state. The current preview was reviewed live at desktop and 390×844; updated screenshot files and a wind-pop recording were not exported.
 
 ## Petal removal
 
 Removed sakura petal system (canvas, bursts, wind toggle) and unused dependencies. No other changes.
+
+## Petal and wind controls
+
+Restored falling petals as an optional canvas effect with top-bar wind and petal toggles. Petal bursts and click-driven effects remain removed.
+
+## Walkable guide, theme control, and petals
+
+- Added the GSAP 3.15.1 route guide, full-body SVG traveller, section speech bubbles, keyboard-accessible waypoints, parallax scenery, and mobile route strip. The route follows the native `#sc` scroll container; tab-hidden and reduced-motion behavior are included.
+- Added fixed `[Wind] [Petals] [Theme]` controls. Petal and wind choices persist, petals start on when no preference is saved, and the wind control animates in/out without moving the other buttons. The theme follows the operating-system preference until the visitor chooses one.
+- Restored the pink petal canvas with skill labels and click bursts. The earlier edge smears could occur when the CSS canvas bounds and backing bitmap got out of sync after viewport or device-pixel-ratio changes. The canvas now sizes from its displayed dimensions, observes element/viewport/DPR changes, clears the entire bitmap with an identity transform, and pauses when the tab is hidden.
+- Dark tokens use `#0F172A` / `#1E293B` backgrounds, `#E1DFEA` text and outlines, `#3B82F6` primary blue, and `#60A5FA` accent blue; accent/primary foregrounds are set for readable contrast. Pink petal fills stay unchanged between themes.
+- Kept the current portfolio copy, links, and section order. Compared with the resume, the site also retains the Espire and AlgoBorne experience entries, learning log, legacy statistics/skill groups, Google TechSprint credential, and two unidentified Credly badges. Its project descriptions include the YOLOv8 detector and mental-wellness Neurowell app; the resume uses different Neurowell/FoodSaver project descriptions and lists additional tools that are not all represented in the site’s current skill groups.

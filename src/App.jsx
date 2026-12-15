@@ -1,5 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { portfolio } from "./data/portfolio";
+import Scene from "./components/Scene";
+import Petals from "./components/Petals";
+import TopBarToggles from "./components/TopBarToggles";
+import { readStoredBoolean, readStoredTheme } from "./components/preferences";
 
 const pages = [
   { id: "home", label: "Home" },
@@ -13,6 +17,7 @@ const pages = [
   { id: "certificates", label: "Certificates" },
   { id: "contact", label: "Contact" },
 ];
+
 
 function Cloud({ className = "", top = "12%", delay = "0s" }) {
   return <span className={`cloud ${className}`} aria-hidden="true" style={{ "--cloud-top": top, "--cloud-delay": delay }} />;
@@ -112,17 +117,34 @@ function ProjectCard({ project, index }) {
 
 export default function App() {
   const [activePage, setActivePage] = useState("home");
-  const [isDark, setIsDark] = useState(() => window.localStorage.getItem("portfolio-theme") === "dark");
+  const [theme, setTheme] = useState(readStoredTheme);
+  const [windEnabled, setWindEnabled] = useState(() => readStoredBoolean("portfolio-wind", true));
+  const [petalsEnabled, setPetalsEnabled] = useState(() => readStoredBoolean("portfolio-petals", true));
   const pageRoot = useRef(null);
+  const petalsControllerRef = useRef(null);
   const heroVisible = usePageReveal("home");
   const aboutVisible = activePage === "about";
 
   useEffect(() => {
-    const theme = isDark ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-    window.localStorage.setItem("portfolio-theme", theme);
-  }, [isDark]);
+  }, [theme]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("portfolio-petals", String(petalsEnabled));
+      window.localStorage.setItem("portfolio-wind", String(windEnabled));
+    } catch {
+      // Keep the current tab's control state if storage is unavailable.
+    }
+  }, [petalsEnabled, windEnabled]);
+
+  const handleThemeChange = useCallback((nextTheme) => setTheme(nextTheme), []);
+
+  function handleShellClick(event) {
+    if (!petalsEnabled || event.target.closest(".topbar, .dot-nav")) return;
+    petalsControllerRef.current?.burst(event.clientX, event.clientY, 22);
+  }
 
   useEffect(() => {
     const root = pageRoot.current;
@@ -137,21 +159,19 @@ export default function App() {
   }, []);
 
   return (
-    <div className="portfolio-shell">
+    <div className="portfolio-shell" onClick={handleShellClick}>
       <header className="topbar" aria-label="Site controls">
         <a className="logo-chip" href="#home" aria-label="Samarth Sharma home">SS</a>
-        <div className="topbar-controls">
-          <button className="control-button theme-button" onClick={() => setIsDark((enabled) => !enabled)} aria-pressed={isDark} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}>
-            {isDark ? "Light mode" : "Dark mode"}
-          </button>
-        </div>
+        <TopBarToggles theme={theme} onToggleTheme={handleThemeChange} petalsEnabled={petalsEnabled} onTogglePetals={() => setPetalsEnabled((enabled) => !enabled)} windEnabled={windEnabled} onToggleWind={() => setWindEnabled((enabled) => !enabled)} />
       </header>
 
       <nav className="dot-nav" aria-label="Page navigation">
         {pages.map((page) => <a key={page.id} className={activePage === page.id ? "active" : ""} href={`#${page.id}`} aria-label={page.label} title={page.label} />)}
       </nav>
 
-      <main ref={pageRoot} className="site-scroll">
+      <Scene sections={pages} activePage={activePage} theme={theme} petalsEnabled={petalsEnabled} petalsControllerRef={petalsControllerRef} />
+
+      <main id="sc" ref={pageRoot} className="site-scroll">
         <section id="home" className={`page page--hero ${heroVisible ? "is-visible" : ""}`} aria-labelledby="home-title">
           <Cloud top="12%" /><Cloud className="cloud--second" top="61%" delay="-18s" /><BlossomBranch />
           <div className="page-content hero-content">
@@ -209,7 +229,7 @@ export default function App() {
             <article className="card skill-card pop" style={{ "--delay": index }}>
               {portfolio.skills.map((group, groupIndex) => <div className="skill-group" key={group.category}>
                 <h3>{group.category}</h3>
-                <div className="bubble-list">{group.items.map((skill, itemIndex) => <button className="skill-bubble" key={skill} style={{ "--bubble-index": groupIndex + itemIndex }}>{skill}</button>)}</div>
+              <div className="bubble-list">{group.items.map((skill, itemIndex) => <button className="skill-bubble" key={skill} style={{ "--bubble-index": groupIndex + itemIndex }} onClick={(event) => { event.stopPropagation(); if (petalsEnabled) petalsControllerRef.current?.burst(event.clientX, event.clientY, 18); }}>{skill}</button>)}</div>
               </div>)}
             </article>
             <div className="legacy-skills pop" style={{ "--delay": index + 1 }}>
@@ -284,6 +304,8 @@ export default function App() {
         </Page>
         <footer className="site-footer">© {new Date().getFullYear()} Samarth · {portfolio.copy.footer}</footer>
       </main>
+
+      <Petals enabled={petalsEnabled} windEnabled={windEnabled} theme={theme} words={portfolio.petalSkillWords} controllerRef={petalsControllerRef} />
 
     </div>
   );

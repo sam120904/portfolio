@@ -153,6 +153,7 @@ export const portfolio = {
     { category: "Deepening Knowledge", description: "Currently investing serious time here", items: ["Node.js", "Express", "MongoDB"] },
     { category: "Next on the Roadmap", description: "What I'm learning next", items: ["Pandas", "Scikit-learn", "TensorFlow", "Seaborn"] },
   ],
+  petalSkillWords: ["Python", "React", "Next.js", "Node.js", "Django", "PostgreSQL", "AWS", "Hugging Face", "Gemini", "MCP", "TypeScript", "Computer Vision", "IoT", "Flutter", "Firebase", "ESP32"],
   quotes: {
     learning: "The best developers aren't the ones who know everything — they're the ones who never stop learning.",
     oldContact: "Whether it's a hackathon team, an internship, or a collaboration — I'm always open to building cool things.",

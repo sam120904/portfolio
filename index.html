@@ -7,6 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description"
     content="Samarth Sharma — AI Engineer Trainee and Computer Science undergraduate building machine learning, computer vision and full-stack projects." />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      const theme = savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    } catch {
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <title>Samarth Sharma | AI Engineer Trainee and Full-Stack Developer</title>

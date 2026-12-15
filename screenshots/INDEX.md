@@ -1,5 +1,7 @@
 # Portfolio screenshots
 
+These captures are from the earlier light-mode portfolio rebuild. They predate the walkable guide, theme toggle, and current petal controls; use them only as historical comparison images.
+
 Desktop images are 1440×900; mobile images are 390×844.
 
 ## Before
