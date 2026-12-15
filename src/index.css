@@ -58,12 +58,8 @@ li { margin: 0.35rem 0; }
 .button--primary { background: var(--primary); color: var(--card); }
 .button--light { background: var(--card); color: var(--text); }
 .avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.avatar-button { display: grid; width: min(300px, 34vw); min-width: 210px; aspect-ratio: 200 / 230; place-items: center; padding: 0; border: 0; background: transparent; animation: avatar-bob 3s ease-in-out infinite; }
-.avatar-svg, .profile-photo { display: block; width: 100%; height: 100%; object-fit: contain; }
-.profile-photo { border: var(--outline); border-radius: 50%; box-shadow: var(--hard-shadow); }
-.photo-toggle { min-height: 44px; border: 2px solid var(--text); border-radius: 999px; padding: 5px 11px; background: var(--card); font-size: 14px; font-weight: 600; }
-.avatar-blink { transform-origin: center; transform-box: fill-box; animation: avatar-blink 4s infinite; }
-@keyframes avatar-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.avatar-button { display: grid; width: min(300px, 34vw); min-width: 210px; aspect-ratio: 1; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; animation: avatar-bob 3s ease-in-out infinite; }
+.profile-photo { display: block; width: 100%; height: 100%; border: var(--outline); border-radius: 50%; object-fit: cover; box-shadow: var(--hard-shadow); }
 @keyframes avatar-bob { 50% { transform: translateY(-12px) rotate(2deg); } }
 
 .title-chip { display: inline-block; margin: 0 0 24px 4px; padding: 4px 20px 7px; border: var(--outline); border-radius: 16px; background: var(--accent); color: var(--card); box-shadow: 5px 5px 0 var(--text); transform: rotate(-2deg); font-size: clamp(28px, 5vw, 48px); }
@@ -148,7 +144,6 @@ li { margin: 0.35rem 0; }
 .topbar-controls { display: flex; gap: 8px; }
 .logo-chip, .control-button { min-height: 44px; border: var(--outline); border-radius: 15px; background: var(--card); box-shadow: 3px 3px 0 var(--text); }
 .logo-chip { padding: 2px 13px; color: var(--text); font: 400 20px/1.8 "Bowlby One", "Fredoka", sans-serif; text-decoration: none; }
-.logo-chip span { font-family: sans-serif; }
 .control-button { padding: 4px 14px; background: var(--accent); color: var(--text); font-weight: 700; }
 .dot-nav { position: fixed; top: 50%; right: max(10px, env(safe-area-inset-right)); z-index: 60; display: grid; gap: 10px; transform: translateY(-50%); }
 .dot-nav a { position: relative; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: transparent; }

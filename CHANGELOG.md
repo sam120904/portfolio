@@ -6,7 +6,7 @@
 - Added all resume sections: profile summary, two roles, six skill groups, CargoGuardian, HyGrow, education, the two hackathon awards, and certifications.
 - Kept the original portfolio’s three project descriptions, three learning-log entries and progress values, three legacy skill groups, four legacy statistics, both full hackathon descriptions and their tags, the Google TechSprint credential, both Credly embed IDs, contact links, resume download, footer copy, and all prior navigation sections.
 - Put portfolio copy, resume content, original-site content and every link or TODO in [src/data/portfolio.js](src/data/portfolio.js).
-- Added the cartoon SVG avatar with a photo toggle, cursor-following pupils, blinking, bobbing, sakura bursts, wind control, responsive layouts, reduced-motion behavior, safe-area padding and semantic navigation.
+- Added the supplied profile photo as the hero portrait, plus sakura bursts, wind control, responsive layouts, reduced-motion behavior, safe-area padding and semantic navigation.
 
 ## Content conflicts and decisions
 

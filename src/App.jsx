@@ -33,53 +33,11 @@ function BlossomBranch() {
   );
 }
 
-function Avatar({ onBurst, photo, onPhotoToggle }) {
-  const avatarRef = useRef(null);
-
-  useEffect(() => {
-    function followPointer(event) {
-      const svg = avatarRef.current;
-      if (!svg) return;
-      const bounds = svg.getBoundingClientRect();
-      const centerX = bounds.left + bounds.width / 2;
-      const centerY = bounds.top + bounds.height * 0.4;
-      const angle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
-      svg.querySelectorAll(".avatar-pupil").forEach((pupil) => {
-        pupil.style.transform = `translate(${Math.cos(angle) * 4}px, ${Math.sin(angle) * 4}px)`;
-      });
-    }
-
-    window.addEventListener("pointermove", followPointer, { passive: true });
-    return () => window.removeEventListener("pointermove", followPointer);
-  }, []);
-
+function Avatar({ onBurst }) {
   return (
     <div className="avatar-wrap pop" style={{ "--delay": 3 }}>
-      <button className="avatar-button" onClick={onBurst} aria-label="Samarth cartoon avatar; click for a petal burst">
-        {photo ? (
-          <img className="profile-photo" src="/profile.png" alt="Samarth Sharma" />
-        ) : (
-          <svg ref={avatarRef} className="avatar-svg" viewBox="0 0 200 230" role="img" aria-label="Cartoon avatar of Samarth with curly dark hair, round glasses and a navy blazer">
-            <path d="M30 230 C30 175 70 160 100 160 C130 160 170 175 170 230Z" fill="var(--text)" stroke="var(--text)" strokeWidth="5" />
-            <path d="M85 162 L100 195 L115 162Z" fill="var(--card)" stroke="var(--text)" strokeWidth="4" />
-            <rect x="85" y="140" width="30" height="30" fill="var(--card-alt)" stroke="var(--text)" strokeWidth="5" />
-            <g fill="var(--text)" stroke="var(--text)" strokeWidth="4">
-              <circle cx="50" cy="62" r="22" /><circle cx="78" cy="40" r="24" /><circle cx="110" cy="36" r="24" />
-              <circle cx="140" cy="48" r="23" /><circle cx="154" cy="78" r="19" /><circle cx="44" cy="92" r="17" />
-            </g>
-            <ellipse cx="100" cy="96" rx="52" ry="58" fill="var(--card-alt)" stroke="var(--text)" strokeWidth="5" />
-            <g fill="var(--text)" stroke="var(--text)" strokeWidth="4"><circle cx="70" cy="52" r="20" /><circle cx="100" cy="46" r="22" /><circle cx="130" cy="54" r="20" /></g>
-            <g className="avatar-blink">
-              <circle cx="76" cy="94" r="12" fill="var(--card)" /><circle cx="124" cy="94" r="12" fill="var(--card)" />
-              <circle className="avatar-pupil" cx="76" cy="94" r="6" fill="var(--text)" /><circle className="avatar-pupil" cx="124" cy="94" r="6" fill="var(--text)" />
-            </g>
-            <g fill="none" stroke="var(--text)" strokeWidth="5"><circle cx="76" cy="94" r="19" /><circle cx="124" cy="94" r="19" /><path d="M95 94h10" /></g>
-            <path d="M80 126 Q100 146 120 126" fill="var(--card)" stroke="var(--text)" strokeWidth="4" strokeLinejoin="round" />
-          </svg>
-        )}
-      </button>
-      <button className="photo-toggle" onClick={onPhotoToggle} aria-pressed={photo}>
-        {photo ? "Use cartoon avatar" : "Use my photo"}
+      <button className="avatar-button" onClick={onBurst} aria-label="Samarth Sharma profile photo; click for a petal burst">
+        <img className="profile-photo" src="/profile.png" alt="Samarth Sharma" />
       </button>
     </div>
   );
@@ -156,7 +114,6 @@ function ProjectCard({ project, index }) {
 export default function App() {
   const [activePage, setActivePage] = useState("home");
   const [windEnabled, setWindEnabled] = useState(true);
-  const [showPhoto, setShowPhoto] = useState(false);
   const pageRoot = useRef(null);
   const sakura = useRef(null);
   const heroVisible = usePageReveal("home");
@@ -185,7 +142,7 @@ export default function App() {
   return (
     <div className="portfolio-shell" onClick={onPageClick}>
       <header className="topbar" aria-label="Site controls">
-        <a className="logo-chip" href="#home" aria-label="Samarth Sharma home">SS <span aria-hidden="true">🌸</span></a>
+        <a className="logo-chip" href="#home" aria-label="Samarth Sharma home">SS</a>
         <div className="topbar-controls">
           <button className="control-button" onClick={() => setWindEnabled((enabled) => !enabled)} aria-pressed={windEnabled}>
             Wind: {windEnabled ? "on" : "off"}
@@ -217,7 +174,7 @@ export default function App() {
               </div>
               <p className="hero-tip muted pop" style={{ "--delay": 4 }}>Click anywhere for a sakura burst, or poke me.</p>
             </div>
-            <Avatar photo={showPhoto} onPhotoToggle={() => setShowPhoto((showing) => !showing)} onBurst={(event) => { event.stopPropagation(); burstAt(event, 40); }} />
+            <Avatar onBurst={(event) => { event.stopPropagation(); burstAt(event, 40); }} />
           </div>
         </section>
 
