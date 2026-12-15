@@ -151,7 +151,7 @@ li { margin: 0.35rem 0; }
 .dot-nav a.active::after { background: var(--primary); transform: scale(1.2); }
 .dot-nav a::before { position: absolute; right: 27px; top: 50%; padding: 3px 9px; border: 2px solid var(--text); border-radius: 999px; background: var(--card); color: var(--text); content: attr(aria-label); opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity .15s; white-space: nowrap; }
 .dot-nav a:hover::before, .dot-nav a:focus-visible::before { opacity: 1; }
-.sakura-canvas { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; pointer-events: none; }
+.sakura-canvas { position: fixed; inset: 0; z-index: 50; display: block; width: 100vw; height: 100dvh; margin: 0; border: 0; transform: none; pointer-events: none; }
 
 .cloud { position: absolute; top: var(--cloud-top); left: -180px; z-index: 1; width: 150px; height: 52px; border: var(--outline); border-radius: 60px; background: var(--card); opacity: .9; animation: cloud-drift 38s linear infinite; animation-delay: var(--cloud-delay, 0s); pointer-events: none; }
 .cloud::before { position: absolute; top: -26px; left: 28px; width: 62px; height: 50px; border: var(--outline); border-bottom: 0; border-radius: 50px 50px 0 0; background: inherit; content: ""; }

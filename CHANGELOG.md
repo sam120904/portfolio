@@ -42,3 +42,7 @@ Production build command: `npm run build` (Vercel’s standard Vite build output
 ## Visual comparison
 
 Section screenshots at 1440×900 and 390×844 are saved in `screenshots/before/` and `screenshots/after/`. The before set covers every section on the original site; the after set covers all ten rebuilt pages.
+
+## Canvas streak fix
+
+The sakura canvas was sized from window dimensions and refreshed only on window resize, so visual viewport or device pixel ratio changes could leave its backing bitmap stale and painted pixels uncleared. It now sizes from its displayed client box, observes element/window/visual viewport and resolution changes, clears the full bitmap under the identity transform on every frame, and respawns/culls petals within the current bounds. Animation listeners and frames are cleaned up and paused while hidden; reduced-motion rendering remains static.

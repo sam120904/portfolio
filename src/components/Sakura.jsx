@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export default function Sakura({ controllerRef, windEnabled, words }) {
+  const canvasRef = useRef(null);
+
   useEffect(() => {
-    const canvas = document.querySelector(".sakura-canvas");
+    const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return undefined;
 
@@ -11,23 +13,31 @@ export default function Sakura({ controllerRef, windEnabled, words }) {
     const petalColors = ["--petal-mid", "--petal-dark", "--petal-light"].map((name) => theme.getPropertyValue(name).trim());
     const inkColor = theme.getPropertyValue("--text").trim();
     const particles = [];
-    let width = 0;
-    let height = 0;
+    const size = { w: 0, h: 0 };
     let pixelRatio = 1;
     let wind = 0;
     let frame = 0;
     let running = false;
-    const isMobile = () => window.innerWidth < 700;
+    const isMobile = () => size.w < 700;
     const baseline = () => (reducedMotion.matches ? 5 : isMobile() ? 28 : 55);
 
+    function clearCanvas() {
+      context.save();
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.restore();
+    }
+
     function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
       pixelRatio = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      size.w = width;
+      size.h = height;
+      const bitmapWidth = Math.round(width * pixelRatio);
+      const bitmapHeight = Math.round(height * pixelRatio);
+      if (canvas.width !== bitmapWidth) canvas.width = bitmapWidth;
+      if (canvas.height !== bitmapHeight) canvas.height = bitmapHeight;
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       draw();
     }
@@ -79,13 +89,13 @@ export default function Sakura({ controllerRef, windEnabled, words }) {
     }
 
     function draw() {
-      context.clearRect(0, 0, width, height);
+      clearCanvas();
       particles.forEach(drawPetal);
     }
 
     function animate() {
       if (!running || reducedMotion.matches || document.hidden) return;
-      context.clearRect(0, 0, width, height);
+      clearCanvas();
       for (let i = particles.length - 1; i >= 0; i -= 1) {
         const petal = particles[i];
         petal.phase += 0.04;
@@ -101,13 +111,13 @@ export default function Sakura({ controllerRef, windEnabled, words }) {
         }
         petal.x += petal.vx + Math.sin(petal.phase) * 0.7 + (canvas.dataset.wind === "on" ? wind * (1.5 + petal.size / 8) : 0);
         petal.y += petal.vy;
-        if (petal.y > height + 30 || petal.x < -60 || petal.x > width + 60) {
+        if (petal.y > size.h + 40 || petal.x < -80 || petal.x > size.w + 80) {
           if (particles.length > baseline() && !petal.word) {
             particles.splice(i, 1);
             continue;
           }
           petal.y = -20;
-          petal.x = Math.random() * width;
+          petal.x = Math.random() * size.w;
           petal.vx = Math.random() * 0.8 - 0.2;
           petal.vy = 0.7 + Math.random() * 1.2;
           petal.burst = false;
@@ -121,9 +131,17 @@ export default function Sakura({ controllerRef, windEnabled, words }) {
     function setStaticPetals() {
       particles.length = 0;
       for (let i = 0; i < baseline(); i += 1) {
-        const petal = makePetal(Math.random() * width, Math.random() * height);
+        const petal = makePetal(Math.random() * size.w, Math.random() * size.h);
         petal.word = "";
         particles.push(petal);
+      }
+      draw();
+    }
+
+    function seedAnimatedPetals() {
+      particles.length = 0;
+      for (let i = 0; i < baseline(); i += 1) {
+        particles.push(makePetal(Math.random() * size.w, Math.random() * size.h));
       }
       draw();
     }
@@ -141,14 +159,32 @@ export default function Sakura({ controllerRef, windEnabled, words }) {
 
     function handleVisibility() {
       if (document.hidden) stop();
-      else if (reducedMotion.matches) setStaticPetals();
-      else start();
+      else {
+        resize();
+        if (reducedMotion.matches) setStaticPetals();
+        else start();
+      }
     }
 
     function handleMotionPreference() {
       stop();
-      setStaticPetals();
-      if (!reducedMotion.matches) start();
+      if (reducedMotion.matches) setStaticPetals();
+      else {
+        seedAnimatedPetals();
+        start();
+      }
+    }
+
+    let resolutionQuery;
+    function handleResolutionChange() {
+      resize();
+      watchResolutionChange();
+    }
+
+    function watchResolutionChange() {
+      resolutionQuery?.removeEventListener("change", handleResolutionChange);
+      resolutionQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      resolutionQuery.addEventListener("change", handleResolutionChange);
     }
 
     function handlePointerMove(event) {
@@ -162,23 +198,28 @@ export default function Sakura({ controllerRef, windEnabled, words }) {
     }
 
     controllerRef.current = { burst };
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
     window.addEventListener("resize", resize, { passive: true });
+    window.visualViewport?.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
     reducedMotion.addEventListener("change", handleMotionPreference);
+    watchResolutionChange();
     resize();
     if (reducedMotion.matches) setStaticPetals();
-    else {
-      for (let i = 0; i < baseline(); i += 1) particles.push(makePetal(Math.random() * width, Math.random() * height));
-      start();
-    }
+    else seedAnimatedPetals();
+    if (!reducedMotion.matches) start();
 
     return () => {
       stop();
+      resizeObserver.disconnect();
       window.removeEventListener("resize", resize);
+      window.visualViewport?.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("visibilitychange", handleVisibility);
       reducedMotion.removeEventListener("change", handleMotionPreference);
+      resolutionQuery?.removeEventListener("change", handleResolutionChange);
       controllerRef.current = null;
     };
   }, [controllerRef, words]);
@@ -188,5 +229,5 @@ export default function Sakura({ controllerRef, windEnabled, words }) {
     if (canvas) canvas.dataset.wind = windEnabled ? "on" : "off";
   }, [windEnabled]);
 
-  return <canvas className="sakura-canvas" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="sakura-canvas" aria-hidden="true" />;
 }
