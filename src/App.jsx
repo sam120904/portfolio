@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { portfolio } from "./data/portfolio";
-import Sakura from "./components/Sakura";
 
 const pages = [
   { id: "home", label: "Home" },
@@ -24,7 +23,7 @@ function BlossomBranch() {
     <svg className="blossom-branch" viewBox="0 0 380 220" aria-hidden="true">
       <path d="M380 20 C300 40 250 70 160 60 S60 100 20 170" fill="none" stroke="var(--text)" strokeWidth="14" strokeLinecap="round" />
       <path d="M380 20 C300 40 250 70 160 60 S60 100 20 170" fill="none" stroke="var(--accent)" strokeWidth="7" strokeLinecap="round" />
-      <g fill="var(--petal-mid)" stroke="var(--text)" strokeWidth="3">
+      <g fill="var(--blossom-mid)" stroke="var(--text)" strokeWidth="3">
         <circle cx="300" cy="44" r="20" /><circle cx="240" cy="70" r="24" /><circle cx="170" cy="56" r="20" />
         <circle cx="110" cy="96" r="22" /><circle cx="60" cy="140" r="18" /><circle cx="340" cy="90" r="16" />
       </g>
@@ -33,10 +32,10 @@ function BlossomBranch() {
   );
 }
 
-function Avatar({ onBurst }) {
+function Avatar() {
   return (
     <div className="avatar-wrap pop" style={{ "--delay": 3 }}>
-      <button className="avatar-button" onClick={onBurst} aria-label="Samarth Sharma profile photo; click for a petal burst">
+      <button className="avatar-button" aria-label="Samarth Sharma profile photo">
         <img className="profile-photo" src="/profile.png" alt="Samarth Sharma" />
       </button>
     </div>
@@ -113,11 +112,17 @@ function ProjectCard({ project, index }) {
 
 export default function App() {
   const [activePage, setActivePage] = useState("home");
-  const [windEnabled, setWindEnabled] = useState(true);
+  const [isDark, setIsDark] = useState(() => window.localStorage.getItem("portfolio-theme") === "dark");
   const pageRoot = useRef(null);
-  const sakura = useRef(null);
   const heroVisible = usePageReveal("home");
   const aboutVisible = activePage === "about";
+
+  useEffect(() => {
+    const theme = isDark ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    window.localStorage.setItem("portfolio-theme", theme);
+  }, [isDark]);
 
   useEffect(() => {
     const root = pageRoot.current;
@@ -131,21 +136,13 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  function burstAt(event, amount) {
-    sakura.current?.burst(event.clientX, event.clientY, amount);
-  }
-
-  function onPageClick(event) {
-    burstAt(event, 22);
-  }
-
   return (
-    <div className="portfolio-shell" onClick={onPageClick}>
+    <div className="portfolio-shell">
       <header className="topbar" aria-label="Site controls">
         <a className="logo-chip" href="#home" aria-label="Samarth Sharma home">SS</a>
         <div className="topbar-controls">
-          <button className="control-button" onClick={() => setWindEnabled((enabled) => !enabled)} aria-pressed={windEnabled}>
-            Wind: {windEnabled ? "on" : "off"}
+          <button className="control-button theme-button" onClick={() => setIsDark((enabled) => !enabled)} aria-pressed={isDark} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}>
+            {isDark ? "Light mode" : "Dark mode"}
           </button>
         </div>
       </header>
@@ -172,9 +169,8 @@ export default function App() {
                 <a className="button button--light" href="#contact">Get in touch</a>
                 <a className="button button--light" href="#contact">Say hello</a>
               </div>
-              <p className="hero-tip muted pop" style={{ "--delay": 4 }}>Click anywhere for a sakura burst, or poke me.</p>
             </div>
-            <Avatar onBurst={(event) => { event.stopPropagation(); burstAt(event, 40); }} />
+            <Avatar />
           </div>
         </section>
 
@@ -211,10 +207,9 @@ export default function App() {
             <h3 className="legacy-heading pop" style={{ "--delay": index }}>{portfolio.copy.skillsOriginalHeading}</h3>
             <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.skillsIntro}</p>
             <article className="card skill-card pop" style={{ "--delay": index }}>
-              <p>Tap a bubble to scatter sakura petals.</p>
               {portfolio.skills.map((group, groupIndex) => <div className="skill-group" key={group.category}>
                 <h3>{group.category}</h3>
-                <div className="bubble-list">{group.items.map((skill, itemIndex) => <button className="skill-bubble" key={skill} style={{ "--bubble-index": groupIndex + itemIndex }} onClick={(event) => { event.stopPropagation(); burstAt(event, 18); }}>{skill}</button>)}</div>
+                <div className="bubble-list">{group.items.map((skill, itemIndex) => <button className="skill-bubble" key={skill} style={{ "--bubble-index": groupIndex + itemIndex }}>{skill}</button>)}</div>
               </div>)}
             </article>
             <div className="legacy-skills pop" style={{ "--delay": index + 1 }}>
@@ -290,7 +285,6 @@ export default function App() {
         <footer className="site-footer">© {new Date().getFullYear()} Samarth · {portfolio.copy.footer}</footer>
       </main>
 
-      <Sakura controllerRef={sakura} windEnabled={windEnabled} words={portfolio.petalSkillWords} />
     </div>
   );
 }

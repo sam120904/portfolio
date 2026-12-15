@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>:root{--card:#FFFFFF;--text:#1E293B;--petal:#FF9CC7;--primary:#2563EB}</style>
+  <style>:root{--card:#FFFFFF;--text:#1E293B;--blossom:#FF9CC7;--primary:#2563EB}</style>
   <rect x="4" y="7" width="56" height="50" rx="16" fill="var(--card)" stroke="var(--text)" stroke-width="5"/>
-  <path d="M32 17c3-5 10-2 8 4 6-2 9 5 4 8 5 3 2 10-4 8 2 6-5 9-8 4-3 5-10 2-8-4-6 2-9-5-4-8-5-3-2-10 4-8-2-6 5-9 8-4Z" fill="var(--petal)" stroke="var(--text)" stroke-width="2"/>
+  <path d="M32 17c3-5 10-2 8 4 6-2 9 5 4 8 5 3 2 10-4 8 2 6-5 9-8 4-3 5-10 2-8-4-6 2-9-5-4-8-5-3-2-10 4-8-2-6 5-9 8-4Z" fill="var(--blossom)" stroke="var(--text)" stroke-width="2"/>
   <circle cx="32" cy="32" r="3" fill="var(--primary)"/>
 </svg>

@@ -172,5 +172,4 @@ export const portfolio = {
     contactHeading: "Let's Build Something Together",
     footer: "Built with React & Tailwind CSS.",
   },
-  petalSkillWords: ["Python", "React", "Next.js", "Node.js", "Django", "PostgreSQL", "AWS", "Hugging Face", "Gemini", "MCP", "TypeScript", "Computer Vision", "IoT", "Flutter", "Firebase", "ESP32"],
 };
