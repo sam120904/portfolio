@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 640" fill="none">
+  <title>Exploded view of a processor, silicon die and socket</title>
+  <defs>
+    <linearGradient id="steel" x2=".96" y2=".35">
+      <stop stop-color="#53677e"/><stop offset=".22" stop-color="#253546"/><stop offset=".53" stop-color="#465969"/><stop offset=".86" stop-color="#1a2736"/><stop offset="1" stop-color="#445564"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#273844"/><stop offset=".02" stop-color="#91adc4"/><stop offset=".043" stop-color="#425b71"/><stop offset=".39" stop-color="#132231"/><stop offset=".46" stop-color="#49647a"/><stop offset=".5" stop-color="#8aa3b2"/><stop offset=".54" stop-color="#273d54"/><stop offset=".6" stop-color="#081527"/><stop offset=".93" stop-color="#304964"/><stop offset=".98" stop-color="#6587a3"/><stop offset="1" stop-color="#122234"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".1" y1=".1" x2=".7" y2="1">
+      <stop stop-color="#42566b"/><stop offset=".36" stop-color="#1b2b3d"/><stop offset=".68" stop-color="#101c2b"/><stop offset="1" stop-color="#30465b"/>
+    </linearGradient>
+    <linearGradient id="die" x2="1" y2=".7">
+      <stop stop-color="#0689c6"/><stop offset=".4" stop-color="#7efaff"/><stop offset=".65" stop-color="#14d5fa"/><stop offset="1" stop-color="#0a4ea7"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#0cc7ff" stop-opacity="0"/><stop offset="1" stop-color="#04dfff" stop-opacity=".45"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#40eaff" stop-opacity=".8"/><stop offset=".5" stop-color="#069bee" stop-opacity=".36"/><stop offset="1" stop-color="#007dff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="mills" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0H3" stroke="#e2f6ff" stroke-opacity=".12" stroke-width=".6"/>
+    </pattern>
+    <pattern id="cells" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="11" height="11" fill="#0c2b52" opacity=".4"/><path d="M1 10V1h9M4 9V4h5v4H7" stroke="#a1ffff" stroke-width=".6"/>
+    </pattern>
+    <pattern id="pins" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="5" height="5" rx="1" fill="#0c1625"/><path d="M2 5V2h4" stroke="#829db2" stroke-width="1.5"/>
+    </pattern>
+    <path id="plate" d="M-202-6-13-106H13L202-6V6L13 106H-13L-202 6Z"/>
+    <path id="side" d="M-202-6V23L-13 123H13L202 23V-6L13 95H-13Z"/>
+    <g id="layer">
+      <use href="#side" fill="url(#rim)" stroke="#0b1625" stroke-width="2"/>
+      <use href="#plate" fill="url(#steel)" stroke="#a3b8c6" stroke-width="1.4"/>
+      <use href="#plate" transform="scale(.965)" fill="url(#face)" stroke="#080f1e" stroke-width="2"/>
+      <path d="M-202 7-13 107H13L202 7" stroke="#d9efff" opacity=".65"/>
+      <path d="M-202 20-13 120H13L202 20" stroke="#050f1a" stroke-width="2"/>
+    </g>
+    <g id="bolt">
+      <ellipse rx="8" ry="4.6" fill="#0a1727" stroke="#9badba"/>
+      <ellipse rx="5.5" ry="3" cy="-.7" fill="url(#rim)"/>
+      <path d="m-3 0 2-2h2l2 2-2 1h-2Z" fill="#050f1e"/>
+    </g>
+    <g id="bolts"><use href="#bolt" x="-174"/><use href="#bolt" x="174"/><use href="#bolt" y="91"/><use href="#bolt" y="-91"/></g>
+    <path id="tooth" d="M0 0v15l5 2.6v-15Z" fill="url(#rim)" stroke="#8cacc2" stroke-width=".6"/>
+    <g id="teeth"><use href="#tooth"/><use href="#tooth" x="8" y="4.23"/><use href="#tooth" x="16" y="8.46"/><use href="#tooth" x="24" y="12.7"/></g>
+    <g id="row"><use href="#teeth"/><use href="#teeth" x="32" y="16.93"/><use href="#teeth" x="64" y="33.86"/><use href="#teeth" x="96" y="50.79"/><use href="#teeth" x="128" y="67.72"/></g>
+    <g id="bus" stroke="currentColor" stroke-width="1.2">
+      <path d="M0 0h46l18-18h44m-108 25h50l18-18h38m-106 25h54l18-18h20m-92 25h58L76 3h21"/>
+      <circle cx="108" cy="-18" r="2"/><circle cx="106" cy="-11" r="2"/><circle cx="92" cy="-4" r="2"/><circle cx="97" cy="3" r="2"/>
+    </g>
+    <g id="traces" color="#608099">
+      <use href="#bus" x="36" y="-47"/><use href="#bus" x="36" y="0"/><use href="#bus" x="36" y="48"/>
+      <path d="M88-80h48v-45m-33 17h20v-25M86 88h50v52m-40-37h25v37" stroke="currentColor"/>
+    </g>
+    <g id="circuit">
+      <use href="#traces"/><use href="#traces" transform="rotate(90)"/><use href="#traces" transform="rotate(180)"/><use href="#traces" transform="rotate(270)"/>
+    </g>
+    <path id="cross" d="M-6 0H6M0-6V6" stroke="#7192aa" stroke-width="1"/>
+    <g id="anchor"><circle r="5" stroke="#4feaff"/><circle r="2.3" fill="#a1f8ff"/></g>
+  </defs>
+  <g transform="translate(330 0)">
+    <ellipse cy="345" rx="320" ry="270" fill="url(#bloom)" opacity=".35"/>
+    <g stroke="#6693b7" stroke-width=".8" opacity=".48">
+      <path d="M0 2V610M-306 323H306M-272 94 272 382M272 94-272 382M-284 299 284 599M284 299-284 599" stroke-dasharray="5 7"/>
+      <g transform="translate(0 445) scale(1 .53)"><circle r="278"/><circle r="290" stroke-dasharray="2 9" stroke-width="7"/><circle r="302" stroke-dasharray="52 9 6 8"/></g>
+      <path d="M-192 153V469M192 153V469M-13 242V560M13 242V560" stroke-dasharray="4 5" stroke="#47d7fc"/>
+    </g>
+    <use href="#cross" x="-271" y="94"/><use href="#cross" x="271" y="94"/>
+    <use href="#cross" x="-271" y="543"/><use href="#cross" x="271" y="543"/>
+    <ellipse cy="470" rx="237" ry="125" fill="#020a14" opacity=".8"/>
+    <g transform="translate(0 440) scale(1.11)">
+      <use href="#layer" y="11"/><use href="#layer" y="1"/>
+      <use href="#row" x="-182" y="20"/><use href="#row" x="-182" y="20" transform="scale(-1 1)"/>
+      <use href="#plate" transform="scale(.86)" fill="#0c1826" stroke="#6b8da8" stroke-width="2"/>
+      <use href="#plate" transform="scale(.8)" fill="#1b3241" stroke="#27ccfc"/>
+      <g transform="matrix(.58 .307 -.58 .307 0 0)">
+        <rect x="-134" y="-134" width="268" height="268" fill="url(#pins)"/>
+        <rect x="-83" y="-83" width="166" height="166" fill="#0b1e32" stroke="#5a778c" stroke-width="6"/>
+        <rect x="-72" y="-72" width="144" height="144" fill="url(#cells)" opacity=".55"/>
+      </g>
+      <use href="#bolts"/>
+    </g>
+    <ellipse cy="396" rx="196" ry="91" fill="url(#bloom)"/>
+    <g transform="translate(0 309)">
+      <use href="#layer" y="12"/>
+      <path d="M-201 14-13 114H13L201 14" stroke="#0dc6fa" stroke-width="4"/>
+      <use href="#layer" y="-6"/>
+      <use href="#plate" transform="translate(0 -6) scale(.93)" fill="#102939" stroke="#46cbff"/>
+      <g transform="matrix(.62 .328 -.62 .328 0 -6)">
+        <use href="#circuit"/>
+        <rect x="-99" y="-99" width="198" height="198" rx="8" stroke="#628599" stroke-width="3" fill="#0a1825"/>
+        <rect x="-87" y="-87" width="174" height="174" fill="url(#pins)"/>
+      </g>
+      <use href="#bolts" y="-6"/>
+      <ellipse cy="-21" rx="180" ry="91" fill="url(#bloom)"/>
+      <use href="#plate" transform="translate(0 -20) scale(.49)" fill="#05639e" stroke="#03e1ff" stroke-width="4"/>
+      <use href="#plate" transform="translate(0 -30) scale(.49)" fill="url(#die)" stroke="#b1ffff" stroke-width="3"/>
+      <g transform="matrix(.59 .312 -.59 .312 0 -30)">
+        <rect x="-75" y="-75" width="150" height="150" fill="url(#cells)"/>
+        <path d="M-75 0H75M0-75V75M-75 38H75M-75-38H75" stroke="#acfbff" stroke-width="2"/>
+      </g>
+      <path d="M-95-170H95V-30L0 20-95-30Z" fill="url(#beam)"/>
+    </g>
+    <g transform="translate(0 146)">
+      <use href="#layer" y="23"/>
+      <use href="#row" x="-182" y="15"/><use href="#row" x="-182" y="15" transform="scale(-1 1)"/>
+      <path d="M-202 12-13 112H13L202 12" stroke="#00cfff" stroke-width="6"/>
+      <path d="M-202 12-13 112H13L202 12" stroke="#adffff" stroke-width="2"/>
+      <use href="#layer" y="-8"/>
+      <use href="#plate" transform="translate(0 -8) scale(.95)" fill="url(#mills)"/>
+      <use href="#plate" transform="translate(0 -8) scale(.81)" stroke="#8198ad"/>
+      <use href="#plate" transform="translate(0 -8) scale(.77)" stroke="#081728" stroke-width="3"/>
+      <g transform="matrix(.72 .38 -.72 .38 0 -8)">
+        <path d="M-99-94h188l10 10V94H-89l-10-10Z" fill="url(#face)" stroke="#506b82" stroke-width="2"/>
+        <path d="M-99-94h188l10 10V94H-89l-10-10Z" fill="url(#mills)"/>
+        <path d="M-84-74v-7h28M84 74v7H56" stroke="#33e4ff" stroke-width="3"/>
+        <g fill="none" stroke="#d7f8ff" stroke-width="13" stroke-linejoin="bevel" transform="skewX(-10)">
+          <path id="s" d="M-9-39H-62V-6L-9 7V39H-62"/><use href="#s" x="71"/>
+        </g>
+        <path d="M-28 65H28" stroke="#83ebff" stroke-width="7" stroke-dasharray="1 3 2 2 4 2 1 2"/>
+      </g>
+      <use href="#bolts" y="-8"/>
+    </g>
+    <g stroke="#5ddff8" stroke-width="1">
+      <path d="M124 130 184 70H283M-78 292-144 226H-306M174 464 215 505H305"/>
+    </g>
+    <use href="#anchor" x="124" y="130"/><use href="#anchor" x="-78" y="292"/><use href="#anchor" x="174" y="464"/>
+    <g fill="#9dc5d9" font-family="monospace" font-size="12" letter-spacing="1.6">
+      <text x="194" y="59">HOUSING</text><text x="-306" y="215">SILICON DIE</text><text x="229" y="495">SOCKET</text>
+    </g>
+  </g>
+</svg>

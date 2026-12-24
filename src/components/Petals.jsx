@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const COLORS = ["#FFB7D5", "#FF9CC7", "#FFD0E4", "#FF7EB6", "#FFC8DC"];
+const COLORS = ["#22D3EE", "#3B82F6", "#75E6FF"];
 
 export default function Petals({ enabled, windEnabled, theme, words, controllerRef }) {
   const canvasRef = useRef(null);
@@ -28,7 +28,7 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
     let running = false;
     let resolutionQuery;
 
-    const targetCount = () => (reducedMotion.matches ? 5 : size.width < 700 ? 28 : 55);
+    const targetCount = () => (reducedMotion.matches ? 5 : size.width < 700 ? 12 : 28);
 
     function clearCanvas() {
       context.save();
@@ -38,13 +38,11 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
     }
 
     function makePetal(x, y, burst = false) {
-      const labelled = !burst && !reducedMotion.matches && Math.random() < 1 / 6;
+      const labelled = !burst && !reducedMotion.matches && Math.random() < 1 / 10;
       return {
         x,
         y,
-        size: labelled ? 15 + Math.random() * 5 : 5 + Math.random() * 7,
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.05,
+        size: labelled ? 3 : 1 + Math.random() * 1.5,
         vx: burst ? (Math.random() - 0.5) * 9 : Math.random() * 0.8 - 0.2,
         vy: burst ? -Math.random() * 7 - 2 : 0.7 + Math.random() * 1.2,
         phase: Math.random() * Math.PI * 2,
@@ -57,27 +55,20 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
     function drawPetal(petal) {
       context.save();
       context.translate(petal.x, petal.y);
-      context.rotate(petal.rotation);
-      context.scale(1, Math.abs(Math.cos(petal.phase)) * 0.6 + 0.4);
-      const petalSize = petal.size;
-      context.beginPath();
-      context.moveTo(0, -petalSize);
-      context.bezierCurveTo(petalSize, -petalSize * 0.7, petalSize * 0.9, petalSize * 0.7, 0, petalSize);
-      context.bezierCurveTo(-petalSize * 0.9, petalSize * 0.7, -petalSize, -petalSize * 0.7, 0, -petalSize * 0.55);
-      context.lineTo(-petalSize * 0.18, -petalSize);
-      context.closePath();
+      const radius = petal.size;
       context.fillStyle = petal.color;
-      context.fill();
-      context.lineWidth = 1;
-      context.strokeStyle = themeRef.current === "dark" ? "#7D3453" : "#C0577F";
-      context.stroke();
+      context.fillRect(-radius, -radius, radius * 2, radius * 2);
+      if (petal.word) {
+        context.strokeStyle = petal.color;
+        context.strokeRect(-6, -6, 12, 12);
+      }
       context.restore();
 
       if (petal.word) {
         context.save();
-        context.font = "600 12px Fredoka, system-ui, sans-serif";
+        context.font = "500 11px 'JetBrains Mono', monospace";
         context.textAlign = "center";
-        context.fillStyle = themeRef.current === "dark" ? "#E1DFEA" : "#1E293B";
+        context.fillStyle = themeRef.current === "dark" ? "#75E6FF" : "#075985";
         context.fillText(petal.word, petal.x, petal.y + petal.size + 14);
         context.restore();
       }
@@ -110,7 +101,6 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
         if (staticOnly) {
           petal.vx = 0;
           petal.vy = 0;
-          petal.rotationSpeed = 0;
           petal.word = "";
         }
         petals.push(petal);
@@ -130,19 +120,21 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
       for (let index = petals.length - 1; index >= 0; index -= 1) {
         const petal = petals[index];
         petal.phase += 0.04;
-        petal.rotation += petal.rotationSpeed;
         if (petal.burst) {
           petal.vx *= 0.97;
           petal.vy += 0.12;
           if (petal.vy > 1.6) {
-            petal.burst = false;
-            petal.vx = Math.random() * 0.8 - 0.2;
-            petal.vy = 1;
+            petals.splice(index, 1);
+            continue;
           }
         }
         petal.x += petal.vx + Math.sin(petal.phase) * 0.7 + (windRef.current ? wind * (1.5 + petal.size / 8) : 0);
         petal.y += petal.vy;
         if (petal.y > size.height + 40 || petal.x < -80 || petal.x > size.width + 80) {
+          if (petal.burst) {
+            petals.splice(index, 1);
+            continue;
+          }
           petal.y = -20;
           petal.x = Math.random() * size.width;
           petal.vx = Math.random() * 0.8 - 0.2;
@@ -163,7 +155,7 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
 
     function burst(x, y, amount) {
       if (!enabledRef.current || reducedMotion.matches) return;
-      for (let index = 0; index < amount; index += 1) petals.push(makePetal(x, y, true));
+      for (let index = 0; index < amount && petals.length < targetCount() + 64; index += 1) petals.push(makePetal(x, y, true));
       if (!running && !document.hidden) start();
     }
 

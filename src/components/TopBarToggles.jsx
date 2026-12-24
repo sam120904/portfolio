@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { Moon, Sparkles, Sun, Wind } from "lucide-react";
 import { gsap } from "gsap";
 
 export default function TopBarToggles({ theme, onToggleTheme, petalsEnabled, onTogglePetals, windEnabled, onToggleWind }) {
@@ -70,22 +71,22 @@ export default function TopBarToggles({ theme, onToggleTheme, petalsEnabled, onT
   return (
     <div className="topbar-controls" aria-label="Appearance and animation controls">
       <div className="petal-control-wrap">
-        <span className="wind-slot-sizer" aria-hidden="true"><span>〰</span> Wind: off</span>
-        <button className="control-button petal-toggle" type="button" onClick={onTogglePetals} aria-pressed={petalsEnabled} aria-label={`Turn petals ${petalsEnabled ? "off" : "on"}`}>
-          <span aria-hidden="true">✿</span> Petals: {petalsEnabled ? "on" : "off"}
+        <span className="wind-slot-sizer" aria-hidden="true"><Wind size={18} /></span>
+        <button className="control-button petal-toggle" data-tip="" type="button" onClick={onTogglePetals} aria-pressed={petalsEnabled} aria-label={`Turn particles ${petalsEnabled ? "off" : "on"}`}>
+          <Sparkles size={18} />
         </button>
         <div ref={windLayerRef} className={`wind-layer${petalsEnabled ? "" : " is-inert"}`} aria-hidden={!petalsEnabled}>
-          <button ref={windButtonRef} className="control-button wind-toggle" type="button" onClick={onToggleWind} aria-pressed={windEnabled} aria-label={`Turn wind ${windEnabled ? "off" : "on"}`} tabIndex={petalsEnabled ? 0 : -1} disabled={!petalsEnabled}>
-            <span aria-hidden="true">〰</span> Wind: {windEnabled ? "on" : "off"}
+          <button ref={windButtonRef} className="control-button wind-toggle" data-tip="" type="button" onClick={onToggleWind} aria-pressed={windEnabled} aria-label={`Turn wind ${windEnabled ? "off" : "on"}`} tabIndex={petalsEnabled ? 0 : -1} disabled={!petalsEnabled}>
+            <Wind size={18} />
           </button>
           <span ref={whooshRef} className="wind-whoosh" aria-hidden="true"><i /><i /><i /></span>
         </div>
       </div>
-      <button className="control-button theme-button" type="button" onClick={handleThemeClick} aria-pressed={theme === "dark"} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
-        <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span> Theme
+      <button className="control-button theme-button" data-tip="" type="button" onClick={handleThemeClick} aria-pressed={theme === "dark"} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
+        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
       </button>
       <span className="sr-only" aria-live="polite" aria-atomic="true">
-        {`Theme ${theme}. Petals ${petalsEnabled ? "on" : "off"}. Wind ${windEnabled ? "on" : "off"}.`}
+        {`Theme ${theme}. Particles ${petalsEnabled ? "on" : "off"}. Wind ${windEnabled ? "on" : "off"}.`}
       </span>
     </div>
   );
