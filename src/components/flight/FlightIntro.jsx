@@ -10,10 +10,13 @@ export default function FlightIntro({ sequence, onFinish }) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const skip = () => onFinish(sequence);
     const onKey = event => {
-      if (event.key === "Escape" || event.key === "Tab") skip();
+      if (event.key === "Escape") skip();
     };
-    const onFocus = event => {
-      if (!overlay.current?.contains(event.target)) skip();
+    const onInteraction = event => {
+      // The persistent audio button sits above the intro. Focus precedes its click.
+      if (event.target.closest?.(".audio-toggle")) return;
+      if (event.type === "focusin" && overlay.current?.contains(event.target)) return;
+      skip();
     };
     const timer = window.setTimeout(skip, 6900);
     const clock = { seconds: 0 };
@@ -47,10 +50,10 @@ export default function FlightIntro({ sequence, onFinish }) {
     const listeners = new AbortController();
     const options = { signal: listeners.signal };
     document.addEventListener("keydown", onKey, options);
-    document.addEventListener("focusin", onFocus, options);
+    document.addEventListener("focusin", onInteraction, options);
     document.addEventListener("visibilitychange", skip, options);
     window.addEventListener("wheel", skip, { ...options, passive: true });
-    window.addEventListener("touchmove", skip, { ...options, passive: true });
+    window.addEventListener("touchmove", onInteraction, { ...options, passive: true });
     motion.addEventListener("change", skip, options);
     return () => {
       listeners.abort();
