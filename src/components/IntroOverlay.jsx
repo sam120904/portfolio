@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import FlightIntro from "./flight/FlightIntro";
 import { Github, Linkedin, Volume2, VolumeX } from "lucide-react";
 import { portfolio } from "../data/portfolio";
@@ -28,25 +28,52 @@ export default function IntroOverlay({ replay }) {
   const booting = replay > played;
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [needsGesture, setNeedsGesture] = useState(false);
   const audioRef = useRef(null);
+  const pausedByUser = useRef(false);
 
   useLayoutEffect(() => {
     if (!booting) delete document.documentElement.dataset.boot;
   }, [booting]);
+
+  const startMusic = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio || audio.error || !audio.paused || pausedByUser.current) return;
+    audio.volume = AUDIO_VOLUME;
+    try {
+      await audio.play();
+    } catch (error) {
+      setNeedsGesture(error.name === "NotAllowedError");
+    }
+  }, []);
+
+  const finishIntro = useCallback((sequence, completed = false) => {
+    setPlayed(sequence);
+    setNeedsGesture(false);
+    if (completed && !document.hidden) startMusic();
+  }, [startMusic]);
+
+  useEffect(() => {
+    if (!needsGesture || booting || hasError) return;
+    // Browsers can require a user gesture before the first audible playback.
+    function retry(event) {
+      if (event.target.closest?.(".audio-toggle, .replay-flight")) return;
+      setNeedsGesture(false);
+      startMusic();
+    }
+    document.addEventListener("click", retry);
+    return () => document.removeEventListener("click", retry);
+  }, [needsGesture, booting, hasError, startMusic]);
 
   function handleTogglePlayback(event) {
     event.stopPropagation();
     const audio = audioRef.current;
     if (!audio || hasError) return;
 
+    setNeedsGesture(false);
+    pausedByUser.current = !audio.paused;
     if (audio.paused) {
-      audio.volume = AUDIO_VOLUME;
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          setIsPlaying(false);
-        });
-      }
+      startMusic();
     } else {
       audio.pause();
     }
@@ -58,7 +85,7 @@ export default function IntroOverlay({ replay }) {
         ref={audioRef}
         src={AUDIO_SRC}
         loop
-        preload="none"
+        preload={booting ? "auto" : "none"}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onError={() => {
@@ -67,7 +94,7 @@ export default function IntroOverlay({ replay }) {
         }}
       />
 
-      {booting && <FlightIntro sequence={replay} onFinish={setPlayed} />}
+      {booting && <FlightIntro sequence={replay} onFinish={finishIntro} />}
 
       {!hasError && (
         <button

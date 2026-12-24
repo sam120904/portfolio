@@ -18,7 +18,8 @@ export default function FlightIntro({ sequence, onFinish }) {
       if (event.type === "focusin" && overlay.current?.contains(event.target)) return;
       skip();
     };
-    const timer = window.setTimeout(skip, 6900);
+    // Leave room for the timeline to catch up after slow rendering frames.
+    const timer = window.setTimeout(skip, duration * 2 * 1000);
     const clock = { seconds: 0 };
     let surface;
     const paint = () => {
@@ -34,7 +35,7 @@ export default function FlightIntro({ sequence, onFinish }) {
     resize();
 
     const animation = gsap.context(() => {
-      gsap.timeline({ onComplete: skip })
+      gsap.timeline({ onComplete: () => onFinish(sequence, true) })
         .to(clock, { seconds: duration, duration, ease: "none", onUpdate: paint }, 0)
         .to(".flight-greeting", { opacity: 1, y: 0, duration: .31, ease: "power2.out" }, 1.69)
         .to(".flight-greeting", { opacity: 0, y: -8, duration: .24 }, 3.54)
