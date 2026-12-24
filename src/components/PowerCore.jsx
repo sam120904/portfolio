@@ -76,7 +76,7 @@ export default function PowerCore({ prefix = "hero" }) {
       </g>
       <g className="core-light">
         <circle r="57" fill={paint("lens")} stroke="#d2ffff" strokeWidth="2" />
-        <circle r="178" fill={paint("bloom")} />
+        <circle className="bloom" r="178" fill={paint("bloom")} />
         <ellipse rx="216" ry="4" fill={paint("bloom")} />
         <circle r="34" fill="#faffff" />
       </g>

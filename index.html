@@ -20,7 +20,7 @@
     }
     try {
       if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-          !sessionStorage.getItem("portfolio-boot-seen")) {
+          !sessionStorage.getItem("portfolio-flight-seen")) {
         document.documentElement.dataset.boot = String(performance.now());
       }
     } catch {

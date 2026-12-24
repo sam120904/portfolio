@@ -4,7 +4,8 @@ import { portfolio } from "./data/portfolio";
 import Scene from "./components/Scene";
 import Petals from "./components/Petals";
 import TopBarToggles from "./components/TopBarToggles";
-import PowerCore from "./components/PowerCore";
+import FlightGuide from "./components/flight/FlightGuide";
+import HeroAssembly from "./components/HeroAssembly";
 import LabMark from "./components/LabMark";
 import IntroOverlay, { ProfileLinks } from "./components/IntroOverlay";
 import { readStoredBoolean, readStoredTheme } from "./components/preferences";
@@ -42,7 +43,10 @@ function Page({ id, title, index, children }) {
     <section id={id} className={`page ${isVisible ? "is-visible" : ""}`} aria-labelledby={`${id}-title`}>
       <div className="page-content">
         <span className="section-number" aria-hidden="true">{String(index + 1).padStart(2, "0")} / {pages.length}</span>
-        <h2 className="title-chip pop" id={`${id}-title`} style={{ "--delay": 0 }}>{title}</h2>
+        <h2 className="title-chip pop" id={`${id}-title`} style={{ "--delay": 0 }}>
+          {title}
+          {(id === "about" || id === "contact") && <FlightGuide section={id} />}
+        </h2>
         <div className="page-body">{children(index)}</div>
       </div>
     </section>
@@ -103,6 +107,7 @@ export default function App() {
   const [windEnabled, setWindEnabled] = useState(() => readStoredBoolean("portfolio-wind", true));
   const [petalsEnabled, setPetalsEnabled] = useState(() => readStoredBoolean("portfolio-petals", true));
   const pageRoot = useRef(null);
+  const [replay, setReplay] = useState(0);
   const petalsControllerRef = useRef(null);
   const heroVisible = usePageReveal("home");
   const aboutVisible = activePage === "about";
@@ -124,7 +129,7 @@ export default function App() {
   const handleThemeChange = useCallback((nextTheme) => setTheme(nextTheme), []);
 
   function handleShellClick(event) {
-    if (!petalsEnabled || event.target.closest(".topbar, .dot-nav, .scene-layer")) return;
+    if (!petalsEnabled || event.target.closest(".topbar, .dot-nav, .scene-layer, .assembly, .spiral-link, .replay-flight")) return;
     petalsControllerRef.current?.burst(event.clientX, event.clientY, 22);
   }
 
@@ -132,17 +137,21 @@ export default function App() {
     const root = pageRoot.current;
     if (!root) return undefined;
     const targets = root.querySelectorAll(".page");
-    const observer = new IntersectionObserver((entries) => {
-      const mostVisible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (mostVisible) setActivePage(mostVisible.target.id);
-    }, { root, threshold: [0, 0.1, 0.35, 0.55, 0.75] });
+    // A section entering at the bottom must not replace the section at the centre.
+    const observer = new IntersectionObserver(() => {
+      const middle = root.getBoundingClientRect().top + root.clientHeight / 2;
+      const current = [...targets].find((target) => {
+        const bounds = target.getBoundingClientRect();
+        return bounds.top <= middle && bounds.bottom > middle;
+      });
+      if (current) setActivePage(current.id);
+    }, { root, threshold: [0, .1, .25, .5, .75, 1] });
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 
   return (
     <div className="portfolio-shell" onClick={handleShellClick}>
-      <IntroOverlay />
       <header className="topbar" aria-label="Site controls">
         <a className="logo-chip" href="#home" aria-label="Samarth Sharma home"><LabMark /></a>
         <nav className="quick-nav" aria-label="Main sections">
@@ -180,11 +189,23 @@ export default function App() {
               </div>
               <div className="hero-links">
                 <ProfileLinks />
-                <a href="#about">Start the tour <ArrowDown size={16} /></a>
+                <div className="hero-guide">
+                  <FlightGuide section="home" />
+                  <button type="button" className="replay-flight" onClick={() => setReplay(count => count + 1)}>
+                    <span>Replay intro</span>
+                  </button>
+                </div>
               </div>
             </div>
-            <div className="hero-machine" aria-hidden="true"><PowerCore /></div>
+            <HeroAssembly theme={theme} active={heroVisible} />
           </div>
+          <a href="#about" className="spiral-link" aria-label="Start the tour" title="Start the tour">
+            <svg className="spiral" viewBox="-40 -40 80 80" aria-hidden="true">
+              <path d="M-15 0C-15 -24 20 -24 20 0C20 31 -26 31 -26 0C-26 -40 32 -40 32 0C32 25 13 36 -4 36" />
+              <circle r="38" strokeDasharray="1 5" />
+            </svg>
+            <ArrowDown size={20} aria-hidden="true" />
+          </a>
         </section>
 
         <Page id="about" title="About me" index={1}>
@@ -206,7 +227,7 @@ export default function App() {
         </Page>
 
         <Page id="experience" title="Work experience" index={2}>
-          {(index) => <div className="speech-list">
+          {(index) => <div className="speech-list guide-track"><FlightGuide section="experience" />
             {portfolio.experience.map((role, i) => <article className="card speech-card pop" key={role.company} style={{ "--delay": index + i }}>
               <div className="experience-heading"><h3>{role.company} · {role.role}</h3><span className="muted">{role.period}</span></div>
               <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
@@ -219,12 +240,15 @@ export default function App() {
             <span className="eyebrow pop" style={{ "--delay": index }}>{portfolio.copy.skillsEyebrow}</span>
             <h3 className="legacy-heading pop" style={{ "--delay": index }}>{portfolio.copy.skillsOriginalHeading}</h3>
             <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.skillsIntro}</p>
-            <article className="card skill-card pop" style={{ "--delay": index }}>
+            <div className="guide-track">
+              <FlightGuide section="skills" />
+              <article className="card skill-card pop" style={{ "--delay": index }}>
               {portfolio.skills.map((group, groupIndex) => <div className="skill-group" key={group.category}>
                 <h3>{group.category}</h3>
               <div className="bubble-list">{group.items.map((skill, itemIndex) => <button className="skill-bubble" key={skill} style={{ "--bubble-index": groupIndex + itemIndex }} onClick={(event) => { event.stopPropagation(); if (petalsEnabled) petalsControllerRef.current?.burst(event.clientX, event.clientY, 18); }}>{skill}</button>)}</div>
               </div>)}
-            </article>
+              </article>
+            </div>
             <div className="legacy-skills pop" style={{ "--delay": index + 1 }}>
               <h3>Original learning groups</h3>
               <div className="grid grid--legacy">{portfolio.legacySkillGroups.map((group) => <article className="card legacy-skill-card" key={group.category}><h4>{group.category}</h4><p className="muted">{group.description}</p><div className="tag-row">{group.items.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div></article>)}</div>
@@ -237,7 +261,7 @@ export default function App() {
             <span className="eyebrow pop" style={{ "--delay": index }}>{portfolio.copy.projectsEyebrow}</span>
             <h3 className="legacy-heading pop" style={{ "--delay": index }}>{portfolio.copy.projectsOriginalHeading}</h3>
             <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.projectsIntro}</p>
-            <div className="grid grid--projects">{portfolio.projects.map((project, i) => <ProjectCard project={project} index={index + i} key={project.name} />)}</div>
+            <div className="grid grid--projects"><FlightGuide section="projects" />{portfolio.projects.map((project, i) => <ProjectCard project={project} index={index + i} key={project.name} />)}</div>
           </>}
         </Page>
 
@@ -299,7 +323,7 @@ export default function App() {
       </main>
 
       <Petals enabled={petalsEnabled} windEnabled={windEnabled} theme={theme} words={portfolio.petalSkillWords} controllerRef={petalsControllerRef} />
-
+      <IntroOverlay replay={replay} />
     </div>
   );
 }
