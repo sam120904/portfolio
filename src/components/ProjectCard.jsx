@@ -1,0 +1,116 @@
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+
+// Illustrative line drawings. The captions, stack and project notes come from portfolio.js.
+function Cargo() {
+  return (
+    <>
+      <path d="M78 58 164 28 224 51 137 84Z M78 58V109L137 136V84 M137 136 224 101V51" />
+      {Array.from({ length: 8 }, (_, i) =>
+        <path key={i} transform={`translate(${i * 10} ${-i * 4})`} d="M145 86V127L149 125V84Z" />)}
+      <path d="M83 66V105L131 127V87Z M107 77V116M93 75V106M121 87V119M88 87L98 92M116 100L126 105" />
+      <path className="trace" d="M92 59 164 34 208 51 137 78Z M112 65 179 41M124 70 191 46" />
+      <g className="signal">
+        <circle cx="182" cy="93" r="6" />
+        <path d="M182 87V69M175 74Q182 65 189 74M171 69Q182 56 193 69" />
+      </g>
+      <path className="leader" d="M188 93H238L250 81H282 M82 123 108 135H126" />
+      <text x="279" y="75" textAnchor="end">RFID</text>
+    </>
+  );
+}
+
+function Hydroponics() {
+  return (
+    <>
+      <path d="M68 84 165 54 228 76 131 109Z M68 84V107L131 132V109 M131 132 228 98V76 M77 100 124 118" />
+      <path className="trace" d="M137 117 222 87M137 123 222 93" />
+      {[102, 136, 170].map((x, i) => (
+        <g key={x} transform={`translate(${x} ${83 - i * 10})`}>
+          <ellipse rx="12" ry="4" />
+          <path d="M-9 2L-6 8Q0 11 6 8L9 2 M0 0V-17" />
+          <path className="signal" d="M0 -11Q-15 -10 -16 -26Q-1 -26 0 -11ZM0 -17Q1 -34 15 -33Q17 -18 0 -17Z" />
+        </g>
+      ))}
+      <path d="M203 82V48H215V82M207 53H211M207 58H211" />
+      <path className="leader" d="M215 50H233L247 36H286" />
+      <text x="285" y="31" textAnchor="end">ESP32</text>
+    </>
+  );
+}
+
+function Detection() {
+  return (
+    <>
+      <path d="M71 41H226V124H71Z M71 54H226 M79 47H82M88 47H91 M97 47H100" />
+      <path d="M104 105V90L117 83 127 73H164L180 85 195 89V105H184M165 105H133M117 105H104 M126 86H170L161 78H133Z M148 78V86" />
+      <circle cx="125" cy="104" r="7" /><circle cx="175" cy="104" r="7" />
+      <path className="signal" d="M96 77V65H110 M188 65H202V77M202 103V116H188M110 116H96V103" />
+      <path className="leader" d="M202 65 241 26H281" />
+      <text x="281" y="21" textAnchor="end">YOLOv8</text>
+    </>
+  );
+}
+
+function Food() {
+  return (
+    <>
+      <path d="M101 77 150 55 199 77V115L150 137 101 115Z M101 77 150 99 199 77 M150 99V137 M112 97 135 107 M112 104 127 111" />
+      <path d="M101 77 83 65 132 43 150 55 168 43 217 65 199 77 M101 77 87 90 136 112 150 99 164 112 213 90 199 77" />
+      <path className="signal" d="M141 77Q134 67 130 68Q121 60 127 53Q136 46 141 55Q147 46 154 53Q163 62 141 77Z M64 113H84M71 106 64 113 71 120M218 113H238M231 106 238 113 231 120" />
+      <path className="leader" d="M217 65 239 43H284" />
+      <text x="281" y="38" textAnchor="end">NGO</text>
+    </>
+  );
+}
+
+function Wellness() {
+  return (
+    <>
+      <rect x="115" y="24" width="68" height="114" rx="9" />
+      <rect x="121" y="37" width="56" height="84" rx="3" />
+      <path d="M143 30H155 M144 130H154M129 48H151 M129 105H166M129 111H151" />
+      <path className="signal" d="M67 83H128L134 76 140 91 149 56 157 98 164 83H210" />
+      <circle className="signal" cx="214" cy="83" r="4" />
+      <path className="leader" d="M218 83 244 57H290" />
+      <text x="289" y="51" textAnchor="end">BIOSENSOR</text>
+    </>
+  );
+}
+
+const drawings = { CargoGuardian: Cargo, HyGrow: Hydroponics, YOLOv8: Detection, FoodSaver: Food, Neurowell: Wellness };
+
+export default function ProjectCard({ project, index }) {
+  const Drawing = drawings[project.name.split(" ")[0]];
+  const activeLinks = project.links.filter(link => !link.href.startsWith("TODO:"));
+  return (
+    <article className="project-wrap pop" style={{ "--delay": index + 1 }} aria-labelledby={`project-${index}`}>
+      <div className="project-card card">
+        <div className="blueprint">
+          <span className="sheet-id">Fig. {String(index + 1).padStart(2, "0")}</span>
+          {Drawing && (
+            <svg viewBox="0 0 300 156" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" strokeLinecap="round">
+              <path className="datum" d="M150 8V147M38 82H264M65 138H236M65 135V141M236 135V141" />
+              <Drawing />
+            </svg>
+          )}
+          {project.year && <span className="sheet-year">{project.year}</span>}
+        </div>
+        <div className="project-body">
+          <p className="project-badge">{project.badge}</p>
+          <h3 className="project-heading" id={`project-${index}`}>{project.name}</h3>
+          <p className="muted project-subtitle">{project.subtitle}</p>
+          <div className="tag-row">{project.stack.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
+          {project.description && <p>{project.description}</p>}
+          {project.bullets && (
+            <details className="project-notes">
+              <summary>Project notes <span className="sr-only">for {project.name}</span><ChevronDown size={18} /></summary>
+              <ul>{project.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+            </details>
+          )}
+          {activeLinks.length > 0 && <div className="project-links">{activeLinks.map(link =>
+            <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={16} /></a>)}</div>}
+        </div>
+      </div>
+    </article>
+  );
+}

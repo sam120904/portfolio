@@ -1,0 +1,144 @@
+/* Project sheets share a drawing grid and engraved registration marks. */
+.grid--projects {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: clamp(14px, 1.7vw, 24px);
+  row-gap: 4px;
+}
+.project-wrap { grid-column: span 2; min-width: 0; }
+.project-wrap:nth-of-type(-n+2) { grid-column: span 3; }
+.project-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  font-size: 15px;
+  transition: background-color .3s, transform .24s, border-color .24s, box-shadow .24s;
+}
+.project-card:is(:hover, :focus-within) {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.blueprint, .degree-mark {
+  --grid-ink: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 4%, var(--card));
+  background-image: linear-gradient(var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+.blueprint {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(158px, 14vw, 185px);
+  border-bottom: 1px solid var(--edge);
+}
+.blueprint::before {
+  content: ""; position: absolute; inset: 8px; pointer-events: none;
+  background:
+    linear-gradient(currentColor 0 0) top left / 11px 1px,
+    linear-gradient(currentColor 0 0) top left / 1px 11px,
+    linear-gradient(currentColor 0 0) bottom right / 11px 1px,
+    linear-gradient(currentColor 0 0) bottom right / 1px 11px;
+  background-repeat: no-repeat;
+}
+.blueprint svg { width: 96%; height: 100%; min-height: 0; max-width: 360px; transition: transform .38s ease; }
+.project-card:is(:hover, :focus-within) .blueprint svg { transform: scale(1.035); }
+.blueprint .datum { stroke-width: .65; stroke-dasharray: 4 5; opacity: .5; }
+.blueprint .signal { stroke: var(--primary); stroke-width: 2; }
+.blueprint .leader { stroke-width: .9; }
+.blueprint text { fill: currentColor; stroke: none; font: 600 10px var(--mono); letter-spacing: .06em; }
+.sheet-id, .sheet-year, .project-badge, .module-heading, .degree-years {
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.sheet-id, .sheet-year { position: absolute; z-index: 1; }
+.sheet-id { left: 17px; top: 15px; }
+.sheet-year { right: 17px; bottom: 15px; color: var(--muted); }
+.project-body { display: flex; flex-direction: column; gap: 14px; padding: clamp(17px, 2vw, 26px); }
+.project-body h3, .project-body p { margin: 0; }
+.project-heading { font-size: clamp(21px, 1.9vw, 27px); }
+.project-body .project-subtitle { margin-top: -8px; }
+.project-notes { margin-top: auto; border-top: 1px solid var(--edge); }
+.project-notes summary {
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  padding-top: 10px; min-height: 46px; color: var(--primary); font-weight: 600; list-style: none;
+}
+.project-notes summary::-webkit-details-marker { display: none; }
+.project-notes summary svg { transition: transform .22s; }
+.project-notes[open] summary svg { transform: rotate(180deg); }
+.project-notes ul { margin: 8px 0 0; }
+.project-links, .project-links a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.project-links a { min-height: 44px; }
+
+/* Skill categories and the experience rail */
+.module-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skill-group { padding: clamp(16px, 1.65vw, 24px); }
+.module-heading { display: flex; align-items: center; justify-content: space-between; color: var(--accent); }
+.skill-group h3 { margin: 16px 0; font-size: 21px; }
+.skill-group .skill-bubble { padding-inline: 11px; font-size: 13px; text-align: left; }
+.skill-group:focus-within { border-color: var(--accent); }
+.speech-list::before {
+  position: absolute; top: 35px; bottom: 35px; left: var(--rail); width: 1px; content: "";
+  background: linear-gradient(var(--primary), var(--edge));
+}
+.speech-card { position: relative; border-left: 2px solid var(--primary); }
+.speech-card::before {
+  content: ""; position: absolute; left: -7px; top: 33px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--primary); border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.experience-heading p { margin: 5px 0 0; color: var(--muted); font-weight: 500; }
+.speech-card ul { border-top: 1px solid var(--edge); padding-top: 10px; }
+.education-card { display: grid; grid-template-columns: minmax(120px, 22%) 1fr; align-items: stretch; padding: 0; overflow: hidden; }
+.degree-mark { display: grid; place-items: center; border-right: 1px solid var(--edge); }
+.education-card > div:last-child { padding: clamp(22px, 4vw, 48px); }
+.degree-years { font-size: 14px; }
+.campus-location { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--muted); }
+
+/* Contact details remain readable without following a link. */
+.contact-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 68px); padding: clamp(22px, 4vw, 54px); }
+.contact-intro .button { margin-top: 12px; }
+.contact-directory { min-width: 0; }
+.contact-link {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 15px; align-items: center;
+  padding: 14px 4px; font-size: 14px; text-decoration: none; color: var(--muted);
+  transition: color .2s, background-color .2s;
+}
+.contact-link + .contact-link { border-top: 1px solid var(--edge); }
+.contact-link strong { display: block; color: var(--text); font: 600 17px/1.35 var(--display); }
+.contact-link svg { color: var(--primary); transition: transform .2s; }
+.contact-link:is(:hover, :focus-visible) { color: var(--primary); background-color: var(--wash); }
+.contact-link:is(:hover, :focus-visible) svg:last-child { transform: translate(2px, -2px); }
+.site-scroll :is(a, button, summary) { scroll-margin-block: calc(var(--bar) + 24px) 48px; }
+@media (max-width: 1100px) {
+  .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--projects .project-wrap { grid-column: span 3; }
+}
+@media (max-width: 850px) {
+  .contact-card { grid-template-columns: minmax(0, 1fr); }
+  .contact-directory { border-top: 1px solid var(--edge); }
+}
+@media (max-width: 760px) {
+  .grid--projects .project-wrap { grid-column: 1 / -1; }
+  .module-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .education-card { grid-template-columns: minmax(0, 1fr); }
+  .degree-mark { min-height: 104px; border-right: 0; border-bottom: 1px solid var(--edge); }
+  .experience-heading { gap: 5px; }
+  .experience-heading p, .speech-card li { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .contact-link { gap: 9px; font-size: 13px; }
+  .contact-card { padding: 17px; }
+  .speech-list, .module-grid { --rail: 36px; }
+  .module-heading { font-size: 10px; }
+  .skill-group h3 { font-size: 18px; }
+  .skill-group .skill-bubble { font-size: 12px; }
+}

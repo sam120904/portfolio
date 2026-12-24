@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Download, MapPin, Route, X } from "lucide-react";
+import {
+  ArrowDown, ArrowUpRight, Braces, BrainCircuit, Cloud, Code2, Database, Download,
+  Github, GraduationCap, Linkedin, Mail, MapPin, PanelsTopLeft, Phone, Route, Server, X,
+} from "lucide-react";
+import ProjectCard from "./components/ProjectCard";
 import { portfolio } from "./data/portfolio";
 import Scene from "./components/Scene";
 import Petals from "./components/Petals";
@@ -83,20 +87,21 @@ function CountUp({ metric, active }) {
   return <><b className="stat-value">{count}{metric.suffix}</b><span>{metric.label}</span></>;
 }
 
-function ProjectCard({ project, index }) {
-  const activeLinks = project.links.filter((link) => !link.href.startsWith("TODO:"));
+const moduleIcons = {
+  Languages: Braces, Frontend: PanelsTopLeft, Backend: Server,
+  Database, "AI and Machine Learning": BrainCircuit, Cloud,
+};
+const contactIcons = { Email: Mail, Phone, LinkedIn: Linkedin, GitHub: Github, LeetCode: Code2 };
+
+function ContactLink({ item }) {
+  const Icon = contactIcons[item.label] ?? ArrowUpRight;
+  const external = item.href.startsWith("https:");
   return (
-    <article className="project-wrap pop" style={{ "--delay": index + 1 }}>
-      <div className="project-card card">
-        <h4 className="project-heading">{project.name}</h4>
-        <p className="muted project-subtitle">{project.subtitle}</p>
-        <div className="tag-row">{project.stack.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
-        <span className="tag tag--accent project-badge">{project.badge}{project.year ? ` · ${project.year}` : ""}</span>
-        {project.description && <p className="project-description">{project.description}</p>}
-        {project.bullets && <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
-      </div>
-      {activeLinks.length > 0 && <div className="project-links">{activeLinks.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
-    </article>
+    <a className="contact-link" href={item.href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
+      <Icon size={21} aria-hidden="true" />
+      <span><strong>{item.label}</strong>{item.value}</span>
+      <ArrowUpRight size={18} aria-hidden="true" />
+    </a>
   );
 }
 
@@ -129,7 +134,7 @@ export default function App() {
   const handleThemeChange = useCallback((nextTheme) => setTheme(nextTheme), []);
 
   function handleShellClick(event) {
-    if (!petalsEnabled || event.target.closest(".topbar, .dot-nav, .scene-layer, .assembly, .spiral-link, .replay-flight")) return;
+    if (!petalsEnabled || event.target.closest(".topbar, .dot-nav, .scene-layer, .assembly, .spiral-link, .replay-flight, .project-card, .contact-link")) return;
     petalsControllerRef.current?.burst(event.clientX, event.clientY, 22);
   }
 
@@ -137,6 +142,8 @@ export default function App() {
     const root = pageRoot.current;
     if (!root) return undefined;
     const targets = root.querySelectorAll(".page");
+    const initialPage = [...targets].find(target => `#${target.id}` === window.location.hash);
+    initialPage?.scrollIntoView({ behavior: "instant" });
     // A section entering at the bottom must not replace the section at the centre.
     const observer = new IntersectionObserver(() => {
       const middle = root.getBoundingClientRect().top + root.clientHeight / 2;
@@ -152,6 +159,7 @@ export default function App() {
 
   return (
     <div className="portfolio-shell" onClick={handleShellClick}>
+      <IntroOverlay replay={replay} />
       <header className="topbar" aria-label="Site controls">
         <a className="logo-chip" href="#home" aria-label="Samarth Sharma home"><LabMark /></a>
         <nav className="quick-nav" aria-label="Main sections">
@@ -229,7 +237,10 @@ export default function App() {
         <Page id="experience" title="Work experience" index={2}>
           {(index) => <div className="speech-list guide-track"><FlightGuide section="experience" />
             {portfolio.experience.map((role, i) => <article className="card speech-card pop" key={role.company} style={{ "--delay": index + i }}>
-              <div className="experience-heading"><h3>{role.company} · {role.role}</h3><span className="muted">{role.period}</span></div>
+              <div className="experience-heading">
+                <div><h3>{role.company}</h3><p>{role.role}</p></div>
+                <span>{role.period}</span>
+              </div>
               <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
             </article>)}
           </div>}
@@ -237,20 +248,34 @@ export default function App() {
 
         <Page id="skills" title="Tech skills" index={3}>
           {(index) => <>
-            <span className="eyebrow pop" style={{ "--delay": index }}>{portfolio.copy.skillsEyebrow}</span>
-            <h3 className="legacy-heading pop" style={{ "--delay": index }}>{portfolio.copy.skillsOriginalHeading}</h3>
-            <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.skillsIntro}</p>
-            <div className="guide-track">
+            <p className="section-hint muted">{portfolio.copy.skillsIntro}</p>
+            <div className="guide-track module-grid">
               <FlightGuide section="skills" />
-              <article className="card skill-card pop" style={{ "--delay": index }}>
-              {portfolio.skills.map((group, groupIndex) => <div className="skill-group" key={group.category}>
-                <h3>{group.category}</h3>
-              <div className="bubble-list">{group.items.map((skill, itemIndex) => <button className="skill-bubble" key={skill} style={{ "--bubble-index": groupIndex + itemIndex }} onClick={(event) => { event.stopPropagation(); if (petalsEnabled) petalsControllerRef.current?.burst(event.clientX, event.clientY, 18); }}>{skill}</button>)}</div>
-              </div>)}
-              </article>
+              {portfolio.skills.map((group, i) => {
+                const Icon = moduleIcons[group.category] ?? Code2;
+                return (
+                  <article className="card skill-group pop" style={{ "--delay": i + 1 }} key={group.category}>
+                    <div className="module-heading">
+                      <Icon size={22} aria-hidden="true" />
+                      <span>Module {String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                    <h3>{group.category}</h3>
+                    <div className="bubble-list">
+                      {group.items.map(skill => (
+                        <button type="button" className="skill-bubble" key={skill} onClick={event => {
+                          event.stopPropagation();
+                          if (!petalsEnabled) return;
+                          const box = event.currentTarget.getBoundingClientRect();
+                          petalsControllerRef.current?.burst(box.left + box.width / 2, box.top + box.height / 2, 18);
+                        }}>{skill}</button>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
             <div className="legacy-skills pop" style={{ "--delay": index + 1 }}>
-              <h3>Original learning groups</h3>
+              <h3>Learning paths</h3>
               <div className="grid grid--legacy">{portfolio.legacySkillGroups.map((group) => <article className="card legacy-skill-card" key={group.category}><h4>{group.category}</h4><p className="muted">{group.description}</p><div className="tag-row">{group.items.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div></article>)}</div>
             </div>
           </>}
@@ -258,10 +283,11 @@ export default function App() {
 
         <Page id="projects" title="Projects" index={4}>
           {(index) => <>
-            <span className="eyebrow pop" style={{ "--delay": index }}>{portfolio.copy.projectsEyebrow}</span>
-            <h3 className="legacy-heading pop" style={{ "--delay": index }}>{portfolio.copy.projectsOriginalHeading}</h3>
             <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.projectsIntro}</p>
-            <div className="grid grid--projects"><FlightGuide section="projects" />{portfolio.projects.map((project, i) => <ProjectCard project={project} index={index + i} key={project.name} />)}</div>
+            <div className="grid grid--projects">
+              <FlightGuide section="projects" />
+              {portfolio.projects.map((project, i) => <ProjectCard project={project} index={i} key={project.name} />)}
+            </div>
           </>}
         </Page>
 
@@ -289,7 +315,13 @@ export default function App() {
 
         <Page id="education" title="Education" index={6}>
           {(index) => <article className="card education-card pop" style={{ "--delay": index + 1 }}>
-            <h3>{portfolio.identity.college}</h3><p>{portfolio.identity.degree}</p><p className="muted">Ghaziabad, India · {portfolio.identity.educationYears}</p>
+            <div className="degree-mark"><GraduationCap size={56} strokeWidth={1.35} aria-hidden="true" /></div>
+            <div>
+              <p className="degree-years">{portfolio.identity.educationYears}</p>
+              <h3>{portfolio.identity.college}</h3>
+              <p>{portfolio.identity.degree}</p>
+              <p className="campus-location"><MapPin size={16} aria-hidden="true" />Ghaziabad, India</p>
+            </div>
           </article>}
         </Page>
 
@@ -314,16 +346,21 @@ export default function App() {
 
         <Page id="contact" title="Let’s talk" index={9}>
           {(index) => <article className="card contact-card pop" style={{ "--delay": index + 1 }}>
-            <h3 className="contact-heading">{portfolio.copy.contactHeading}</h3>
-            <p>Open to AI/ML and software development internships.</p><p className="muted">{portfolio.quotes.oldContact}</p>
-            <div className="contact-buttons">{portfolio.contact.map((item) => <a className="button button--primary" key={item.label} href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noreferrer" : undefined}>{item.label}</a>)}</div>
+            <div className="contact-intro">
+              <h3 className="contact-heading">{portfolio.copy.contactHeading}</h3>
+              <p>Open to AI/ML and software development internships.</p>
+              <p className="muted">{portfolio.quotes.oldContact}</p>
+              <a className="button button--primary" href={portfolio.identity.resume} download><Download size={17} /> Download resume</a>
+            </div>
+            <div className="contact-directory">
+              {portfolio.contact.map(item => <ContactLink key={item.label} item={item} />)}
+            </div>
           </article>}
         </Page>
         <footer className="site-footer">© {new Date().getFullYear()} Samarth · {portfolio.copy.footer}</footer>
       </main>
 
       <Petals enabled={petalsEnabled} windEnabled={windEnabled} theme={theme} words={portfolio.petalSkillWords} controllerRef={petalsControllerRef} />
-      <IntroOverlay replay={replay} />
     </div>
   );
 }

@@ -23,7 +23,7 @@ function guidePose(section, elapsed, progress, reduced) {
     case "contact":
       return { flight: .34, wave: reduced ? .9 : Math.min(1, elapsed * 2, Math.max(0, 4 - elapsed)), y: hover * 3 };
     default:
-      return { flight: .4, y: hover * 3, yaw: -.14 };
+      return { flight: .88, y: hover * 2, yaw: -.16, bank: .12, bladePose: true };
   }
 }
 

@@ -26,7 +26,7 @@ function link(c, a, b, side, paint) {
 
 export function drawRobot(c, pose, t) {
   const { distance = 180, flight = 0, wave = 0, aim = 0, point = 0,
-    stride = 0, yaw = 0, bank = 0, power = 0, charge = 0, speed = 0 } = pose;
+    stride = 0, yaw = 0, bank = 0, power = 0, charge = 0, speed = 0, bladePose = false } = pose;
   const project = ([x, y, z]) => {
     const u = x * cos(yaw) + z * sin(yaw);
     const s = 180 / (distance - z * cos(yaw) + x * sin(yaw));
@@ -40,12 +40,12 @@ export function drawRobot(c, pose, t) {
     const step = stride * side;
     const lift = side === -1 ? flight : 0;
     const hip = [side * 5, 5, 0];
-    const out = .13 + lift * .65;
+    const out = .13 + lift * .65 + (bladePose && side === 1 ? .28 : 0);
     const tilt = step * .62 + lift * 1.27 + .08;
     const knee = [hip[0] + side * 18.4 * sin(out),
       hip[1] + 18.4 * cos(out) * cos(tilt), 18.4 * cos(out) * sin(tilt)];
     const calf = tilt - .16 - lift * 2.68 - Math.max(0, step) * .54;
-    const sweep = lift * .55 + (side === 1 ? flight * .14 : 0);
+    const sweep = lift * .55 + (side === 1 ? flight * (bladePose ? .51 : .14) : 0);
     const foot = [knee[0] + 18.7 * sin(sweep),
       knee[1] + 18.7 * cos(sweep) * cos(calf), knee[2] + 18.7 * cos(sweep) * sin(calf)];
     link(c, project(hip), project(knee), side, thigh);
@@ -64,11 +64,16 @@ export function drawRobot(c, pose, t) {
     const hello = side === 1 ? wave : 0;
     const reach = side === 1 ? point : 0;
     const shoulder = [side * 11.7, -17.2, 0];
-    const upper = .19 + .34 * flight + hello * .92 + reach * 1.2 + aim * .36;
+    const extended = bladePose && side === -1;
+    const upper = extended ? 1.12 : .19 + .34 * flight + hello * .92 + reach * 1.2 + aim * .36;
     const forward = aim * 1.04 - stride * side * .58;
     const elbow = [shoulder[0] + side * 14 * sin(upper) * cos(forward),
       shoulder[1] + 14 * cos(upper) * cos(forward), 14 * sin(forward)];
-    const bend = .07 + hello * (2.77 + .35 * sin(t * 11)) + reach * 1.54 + aim * .48;
+    // The blade folds across the chest in the hero, leaving both hands free in the intro.
+    const braced = bladePose && side === 1;
+    let bend = .07 + hello * (2.77 + .35 * sin(t * 11)) + reach * 1.54 + aim * .48;
+    if (braced) bend = -2.18;
+    if (extended) bend = 1.34;
     const depth = .2 + aim * 1.15 + hello * .16 - stride * side * .42;
     const hand = [elbow[0] + side * 13.4 * sin(bend) * cos(depth),
       elbow[1] + 13.4 * cos(bend) * cos(depth), elbow[2] + 13.4 * sin(depth)];
@@ -80,7 +85,9 @@ export function drawRobot(c, pose, t) {
       c.scale(scale, scale);
       palm(c, Math.max(hello, aim, reach), power + charge);
     });
-    if (side === -1 && speed > .12) {
+    if (braced) {
+      local(c, p, bank - 1.24, 1, () => energyBlade(c, 1.32));
+    } else if (side === -1 && speed > .12) {
       local(c, p, bank - .95, 1, () => energyBlade(c, Math.min(1, (speed - .12) * 2.1)));
     }
     palms.push(p);
