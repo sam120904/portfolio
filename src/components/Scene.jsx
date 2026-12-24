@@ -184,7 +184,7 @@ export default function Scene({ sections, activePage, theme, petalsEnabled, peta
           const bubbleWidth = mobile ? 170 : 210;
           const preferredX = point.x > mapWidth / 2 ? point.x - bubbleWidth - 12 : point.x + 22;
           speechRef.current.setAttribute("x", Math.max(0, Math.min(mapWidth - bubbleWidth, preferredX)));
-          speechRef.current.setAttribute("y", point.y - (mobile ? 105 : 218));
+          speechRef.current.setAttribute("y", Math.max(mobile ? -34 : -108, point.y - (mobile ? 105 : 218)));
         }
       }
 

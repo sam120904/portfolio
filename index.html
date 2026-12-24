@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/lab-mark.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description"
     content="Samarth Sharma — AI Engineer Trainee and Computer Science undergraduate building machine learning, computer vision and full-stack projects." />
@@ -18,7 +18,19 @@
     } catch {
       document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
+    try {
+      if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          !sessionStorage.getItem("portfolio-boot-seen")) {
+        document.documentElement.dataset.boot = String(performance.now());
+      }
+    } catch {
+      // Go directly to the portfolio when session storage is blocked.
+    }
   </script>
+  <style>
+    html { background: #D9DCE0; }
+    html[data-theme="dark"], html[data-boot] { background: #070d17; }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <title>Samarth Sharma | AI Engineer Trainee and Full-Stack Developer</title>
