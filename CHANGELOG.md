@@ -1,5 +1,13 @@
 # Portfolio rebuild
 
+## Phase 4
+
+- Removed the separate walking tour, its Guide button and the mobile map strip. The on-screen avatar remains the only guide.
+
+- Added five project blueprints, expandable project notes, skill modules, a work timeline and revised education and contact layouts.
+- Linked the supplied HyGrow demo, four project repositories, the Hack Heist result and the NPTEL certificate post. Both original Credly IDs resolve to Samarth Sharma’s AWS badges.
+- Kept the intro running when music controls receive focus. On phones the music control moves to the header after the intro.
+
 ## What changed
 
 - Rebuilt the React/Vite portfolio as a light-only, scroll-snapping toon portfolio with the reference prototype’s outline cards, hard shadows, tilted title chips, clouds, page reveal, floating skill bubbles, and keyboard-operable flip cards.
@@ -14,16 +22,11 @@
 - The old footer links to `linkedin.com/in/samarth-sharma-782941297/`; the resume provides `linkedin.com/in/samarth1209`. The rebuilt contact link uses the resume URL.
 - The original HackVeda copy calls the result “1st Place” and names IILM and a 24-hour sprint; the resume says “Winner, Hackveda 2026, hosted by IBM and AWS.” The resume wording is used for the award; non-conflicting original event details remain as supporting copy.
 - The old site lists three projects; the resume adds CargoGuardian and HyGrow. All five are included, preserving the original “5+ Projects Built” statistic.
-- The old site has two Credly embeds with IDs but no visible badge titles. Those entries remain identified by their IDs, with TODOs to verify the names and URLs.
+- The résumé’s Hackveda link goes to a 2024 HackStreet result. The portfolio uses Samarth’s verified HackVeda 2026 winner announcement instead.
 
 ## Links to fill in
 
-The source did not supply destinations for the following. Replace the TODO values in `src/data/portfolio.js` when you have the real URLs:
-
-- HyGrow live demo and repository; CargoGuardian, YOLOv8, FoodSaver, and Neurowell repositories.
-- Hackveda 2026 and Hack Heist 2025 event pages.
-- AWS Cloud Developing, AWS Cloud Foundations, and Cyber Security and Privacy certificate pages.
-- The two Credly badge URLs and badge titles.
+The YOLOv8 Object Detection repository or notebook URL is still missing from `src/data/portfolio.js`.
 
 The Google TechSprint certificate and existing GitHub, LeetCode, email, phone and resume links are retained from the source site or supplied resume.
 

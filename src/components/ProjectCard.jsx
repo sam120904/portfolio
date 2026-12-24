@@ -96,7 +96,16 @@ export default function ProjectCard({ project, index }) {
           {project.year && <span className="sheet-year">{project.year}</span>}
         </div>
         <div className="project-body">
-          <p className="project-badge">{project.badge}</p>
+          <div className="project-links">
+            {project.badge && <p className="project-badge">{project.badge}</p>}
+            {activeLinks.map(link => (
+              <a key={link.label} className={link.primary ? "button button--primary" : undefined}
+                href={link.href} target="_blank" rel="noreferrer">
+                {link.label}<span className="sr-only"> for {project.name}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
           <h3 className="project-heading" id={`project-${index}`}>{project.name}</h3>
           <p className="muted project-subtitle">{project.subtitle}</p>
           <div className="tag-row">{project.stack.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
@@ -107,8 +116,6 @@ export default function ProjectCard({ project, index }) {
               <ul>{project.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
             </details>
           )}
-          {activeLinks.length > 0 && <div className="project-links">{activeLinks.map(link =>
-            <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={16} /></a>)}</div>}
         </div>
       </div>
     </article>

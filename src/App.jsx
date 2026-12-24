@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown, ArrowUpRight, Braces, BrainCircuit, Cloud, Code2, Database, Download,
-  Github, GraduationCap, Linkedin, Mail, MapPin, PanelsTopLeft, Phone, Route, Server, X,
+  Github, GraduationCap, Linkedin, Mail, MapPin, PanelsTopLeft, Phone, Server,
 } from "lucide-react";
 import ProjectCard from "./components/ProjectCard";
 import { portfolio } from "./data/portfolio";
-import Scene from "./components/Scene";
 import Petals from "./components/Petals";
 import TopBarToggles from "./components/TopBarToggles";
 import FlightGuide from "./components/flight/FlightGuide";
@@ -93,6 +92,16 @@ const moduleIcons = {
 };
 const contactIcons = { Email: Mail, Phone, LinkedIn: Linkedin, GitHub: Github, LeetCode: Code2 };
 
+function EvidenceLink({ item, children }) {
+  if (!item.href || item.href.startsWith("TODO:")) return null;
+  return (
+    <a className="evidence-link" href={item.href} target="_blank" rel="noreferrer">
+      {children}<span className="sr-only"> for {item.name ?? item.title}</span>
+      <ArrowUpRight size={16} aria-hidden="true" />
+    </a>
+  );
+}
+
 function ContactLink({ item }) {
   const Icon = contactIcons[item.label] ?? ArrowUpRight;
   const external = item.href.startsWith("https:");
@@ -106,7 +115,6 @@ function ContactLink({ item }) {
 }
 
 export default function App() {
-  const [guideOpen, setGuideOpen] = useState(false);
   const [activePage, setActivePage] = useState("home");
   const [theme, setTheme] = useState(readStoredTheme);
   const [windEnabled, setWindEnabled] = useState(() => readStoredBoolean("portfolio-wind", true));
@@ -134,7 +142,7 @@ export default function App() {
   const handleThemeChange = useCallback((nextTheme) => setTheme(nextTheme), []);
 
   function handleShellClick(event) {
-    if (!petalsEnabled || event.target.closest(".topbar, .dot-nav, .scene-layer, .assembly, .spiral-link, .replay-flight, .project-card, .contact-link")) return;
+    if (!petalsEnabled || event.target.closest(".topbar, .dot-nav, .assembly, .spiral-link, .replay-flight, .project-card, .contact-link")) return;
     petalsControllerRef.current?.burst(event.clientX, event.clientY, 22);
   }
 
@@ -167,17 +175,12 @@ export default function App() {
             <a key={id} href={`#${id}`} aria-current={id === activePage ? "location" : undefined}>{label}</a>
           ))}
         </nav>
-        <button type="button" className="control-button guide-toggle" aria-label="Walking guide" aria-expanded={guideOpen} onClick={() => setGuideOpen(!guideOpen)}>
-          {guideOpen ? <X size={18} /> : <Route size={18} />}<span>Guide</span>
-        </button>
         <TopBarToggles theme={theme} onToggleTheme={handleThemeChange} petalsEnabled={petalsEnabled} onTogglePetals={() => setPetalsEnabled((enabled) => !enabled)} windEnabled={windEnabled} onToggleWind={() => setWindEnabled((enabled) => !enabled)} />
       </header>
 
       <nav className="dot-nav" aria-label="Page navigation">
         {pages.map((page) => <a key={page.id} className={activePage === page.id ? "active" : ""} aria-current={activePage === page.id ? "location" : undefined} href={`#${page.id}`} aria-label={page.label} title={page.label} />)}
       </nav>
-
-      {guideOpen && <Scene sections={pages} activePage={activePage} theme={theme} petalsEnabled={petalsEnabled} petalsControllerRef={petalsControllerRef} />}
 
       <main id="sc" ref={pageRoot} className="site-scroll">
         <section id="home" className={`page page--hero ${heroVisible ? "is-visible" : ""}`} aria-labelledby="home-title">
@@ -300,14 +303,20 @@ export default function App() {
                 <span className="win-icon" aria-hidden="true">{i === 0 ? "🏆" : "🥉"}</span>
                 <p className="win-result">{win.result}</p><h3>{win.name}</h3><p>{win.details}</p><p className="muted">{win.legacyDescription}</p>
                 <div className="tag-row">{win.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
+                <EvidenceLink item={win}>View result</EvidenceLink>
               </article>)}
               <article className="card win-card pop" style={{ "--delay": index + 3 }}>
                 <span className="win-icon" aria-hidden="true">☁️</span><h3>AWS Academy Graduate</h3>
-                <p className="muted">{portfolio.awards[0].title} · {portfolio.awards[0].detail}</p>
-                <p className="muted">{portfolio.awards[1].title} · {portfolio.awards[1].detail}</p>
+                {portfolio.awards.slice(0, 2).map(award => (
+                  <div key={award.title}>
+                    <p className="muted">{award.title} · {award.detail}</p>
+                    <EvidenceLink item={award}>{award.label}</EvidenceLink>
+                  </div>
+                ))}
               </article>
               <article className="card win-card pop" style={{ "--delay": index + 4 }}>
                 <span className="win-icon" aria-hidden="true">🔐</span><h3>{portfolio.awards[2].title}</h3><p className="muted">{portfolio.awards[2].detail}</p>
+                <EvidenceLink item={portfolio.awards[2]}>{portfolio.awards[2].label}</EvidenceLink>
               </article>
             </div>
           </>}
@@ -339,9 +348,18 @@ export default function App() {
         </Page>
 
         <Page id="certificates" title="Certificates & Credentials" index={8}>
-          {(index) => <><p className="section-hint muted pop" style={{ "--delay": index }}><strong>{portfolio.copy.certificateEyebrow}</strong> · {portfolio.quotes.certificateIntro}</p><div className="grid grid--certificates">{portfolio.awards.slice(3).map((award, i) => <article className="card certificate-card pop" key={award.title + award.detail} style={{ "--delay": index + i + 1 }}>
-            <h3>{award.title}</h3><p className="muted">{award.detail}</p>{award.href.startsWith("TODO:") ? <span className="muted">Credential link to confirm</span> : <a href={award.href} target="_blank" rel="noreferrer">View credential ↗</a>}
-          </article>)}</div></>}
+          {(index) => <>
+            <p className="section-hint muted pop" style={{ "--delay": index }}><strong>{portfolio.copy.certificateEyebrow}</strong> · {portfolio.quotes.certificateIntro}</p>
+            <div className="grid grid--certificates">
+              {portfolio.awards.map((award, i) => (
+                <article className="card certificate-card pop" key={award.title} style={{ "--delay": index + i + 1 }}>
+                  <h3>{award.title}</h3>
+                  <p className="muted">{award.detail}</p>
+                  <EvidenceLink item={award}>{award.label ?? "View credential"}</EvidenceLink>
+                </article>
+              ))}
+            </div>
+          </>}
         </Page>
 
         <Page id="contact" title="Let’s talk" index={9}>

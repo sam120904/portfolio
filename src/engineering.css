@@ -75,8 +75,18 @@
 .project-notes summary svg { transition: transform .22s; }
 .project-notes[open] summary svg { transform: rotate(180deg); }
 .project-notes ul { margin: 8px 0 0; }
-.project-links, .project-links a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.project-links a { min-height: 44px; }
+.project-links {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  min-height: 44px; gap: 4px 10px;
+}
+.project-links a, .evidence-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px;
+}
+.project-links .button { padding: 8px 14px; }
+.win-card .tag-row + .evidence-link { margin-top: 10px; }
+.grid--certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.certificate-card { display: flex; flex-direction: column; align-items: flex-start; }
+.certificate-card .evidence-link { margin-top: auto; }
 
 /* Skill categories and the experience rail */
 .module-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -128,7 +138,7 @@
 }
 @media (max-width: 760px) {
   .grid--projects .project-wrap { grid-column: 1 / -1; }
-  .module-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .module-grid, .grid--certificates { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .education-card { grid-template-columns: minmax(0, 1fr); }
   .degree-mark { min-height: 104px; border-right: 0; border-bottom: 1px solid var(--edge); }
   .experience-heading { gap: 5px; }

@@ -25,15 +25,6 @@
   --mono: "JetBrains Mono", Consolas, monospace;
   --gutter: clamp(24px, 6vw, 120px);
   --bar: 76px;
-  --scene-ink: #142b42;
-  --scene-far: #cedfeb;
-  --scene-near: #a7c4d8;
-  --scene-water: #2087cd;
-  --scene-water-highlight: #98efff;
-  --scene-house: #658baf;
-  --scene-roof: #39556e;
-  --scene-pine: #2a8c99;
-  --scene-route-faint: #607790;
   color-scheme: light;
   font-family: Inter, system-ui, sans-serif;
   font-synthesis: none;
@@ -61,10 +52,6 @@
   --wash: #18d6ef13;
   --shine: #cbe7ff0c;
   --shadow: 0 14px 36px #0002;
-  --scene-ink: #d1ecff;
-  --scene-far: #26374e;
-  --scene-near: #193449;
-  --scene-route-faint: #7b93ac;
   color-scheme: dark;
 }
 
@@ -105,7 +92,7 @@ li::marker { color: var(--primary); }
 }
 .page::after, :root[data-theme="dark"] .page::before { opacity: 0; }
 :root[data-theme="dark"] .page::after { opacity: 1; }
-body, .page, .topbar, .card, .stat, .tag, .guide-speech-content, .scene-layer, .site-footer {
+body, .page, .topbar, .card, .stat, .tag, .site-footer {
   transition: background-color .32s, border-color .32s, color .25s, box-shadow .32s;
 }
 a, .muted, .location, .hero-title, .hero-title span, .lab-mark, .lab-mark b, .stat-value, .core-callouts {
@@ -292,9 +279,8 @@ html[data-boot] body { background-color: #070d17; }
 .quick-nav a { font-size: 14px; text-decoration: none; color: var(--muted); }
 .quick-nav a[aria-current], .quick-nav a:hover { color: var(--primary); }
 .control-button, .wind-slot-sizer, .audio-toggle { width: 44px; height: 44px; min-height: 44px; padding: 0; background: var(--card-alt); }
-.control-button[aria-pressed="true"], .control-button[aria-expanded="true"] { color: var(--primary); }
+.control-button[aria-pressed="true"] { color: var(--primary); }
 .control-button[data-tip]:hover::after, .control-button[data-tip]:focus-visible::after { position: absolute; z-index: 4; top: calc(100% + 10px); right: 0; content: attr(aria-label); color: var(--text); background: var(--card); border: 1px solid var(--edge); padding: 6px 10px; white-space: nowrap; font: 12px var(--mono); }
-.guide-toggle { width: auto; padding-inline: 13px; margin-right: 7px; font-size: 13px; }
 .topbar-controls, .petal-control-wrap { display: flex; gap: 7px; align-items: center; }
 .petal-control-wrap, .control-button { position: relative; }
 .wind-slot-sizer { visibility: hidden; }
@@ -314,42 +300,6 @@ html[data-boot] body { background-color: #070d17; }
 .petal-canvas { position: fixed; inset: 0; z-index: 50; display: block; width: 100%; height: 100dvh; margin: 0; border: 0; transform: none; pointer-events: none; transition: opacity 300ms ease; }
 .petal-canvas[hidden] { display: none; }
 
-/* The existing walkable tour has its own expandable panel. */
-.scene-layer { position: fixed; z-index: 56; top: calc(var(--bar) + env(safe-area-inset-top) + 12px); right: 58px; height: min(710px, 100dvh - var(--bar) - 32px - env(safe-area-inset-top)); aspect-ratio: 520/900; background: var(--card-alt); border: 1px solid var(--edge); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
-.scene-map { display: block; width: auto; max-width: 100%; height: 100%; margin-left: auto; overflow: visible; }
-.scene-scenery { opacity: .48; }
-.scene-hill-far { fill: var(--scene-far); stroke: none; }
-.scene-hill-near { fill: var(--scene-near); stroke: none; }
-.scene-hill-edge { fill: none; stroke: var(--scene-ink); stroke-width: 3; }
-.scene-river { fill: none; stroke: var(--scene-water); stroke-width: 36; stroke-linecap: round; opacity: .7; }
-.scene-river-highlight { fill: none; stroke: var(--scene-water-highlight); stroke-width: 4; stroke-linecap: round; }
-.scene-house path, .scene-house rect { fill: var(--scene-house); stroke: var(--scene-ink); stroke-width: 4; stroke-linejoin: round; }
-.scene-house path:nth-child(2) { fill: var(--scene-roof); }
-.scene-pine path:first-child { fill: var(--scene-pine); stroke: var(--scene-ink); stroke-width: 4; stroke-linejoin: round; }
-.scene-pine path:last-child { fill: none; stroke: var(--scene-ink); stroke-width: 5; stroke-linecap: round; }
-.scene-bridge path { fill: var(--scene-roof); stroke: var(--scene-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.scene-flag path { fill: var(--primary); stroke: var(--scene-ink); stroke-width: 4; stroke-linejoin: round; }
-.route-underlay { fill: none; stroke: var(--scene-route-faint); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 14; }
-.route-dots { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 14; paint-order: stroke; }
-.route-dots--active { stroke: var(--primary); stroke-width: 6; }
-.waypoint { pointer-events: auto; cursor: pointer; outline: none; }
-.waypoint-hit-area { fill: transparent; stroke: transparent; }
-.waypoint-ring { fill: var(--card); stroke: var(--text); stroke-width: 2.5; }
-.waypoint-core { fill: transparent; stroke: var(--text); stroke-width: 1.5; }
-.waypoint--visited .waypoint-ring, .waypoint--visited .waypoint-core { fill: var(--primary); }
-.waypoint--current .waypoint-ring { animation: waypoint-pulse 1.35s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-.waypoint--current .waypoint-core { fill: var(--primary); stroke: var(--text); }
-.waypoint-label { fill: var(--text); font: 700 9px/1 var(--mono); letter-spacing: 1.3px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
-.waypoint:focus-visible .waypoint-ring { stroke: var(--accent); stroke-width: 4; }
-@keyframes waypoint-pulse { 50% { transform: scale(1.8); opacity: .48; } }
-.walker-position { pointer-events: none; will-change: transform; }
-.guide-avatar { pointer-events: auto; cursor: pointer; outline: none; }
-.guide-avatar-hit { fill: transparent; pointer-events: all; }
-.guide-avatar:focus-visible .traveller-shadow { fill: var(--accent); }
-.traveller-shadow { fill: rgba(30, 41, 59, .28); stroke: var(--scene-ink); stroke-width: 1; }
-.guide-speech { overflow: visible; opacity: 0; transform: translateY(5px) scale(.92); transform-origin: bottom center; pointer-events: none; transition: opacity .24s ease, transform .24s cubic-bezier(.3, 1.5, .5, 1); }
-.guide-speech.is-visible { opacity: 1; transform: translateY(0) scale(1); }
-.guide-speech-content { width: 210px; min-height: 52px; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 5px; background: var(--card); box-shadow: var(--shadow); color: var(--text); font: 600 13px/1.25 var(--mono); text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 
@@ -388,8 +338,7 @@ html[data-boot] body { background-color: #070d17; }
   :root { --bar: 64px; --gutter: 20px; }
   .lab-mark { font-size: 17px; gap: 8px; }
   .lab-mark img { width: 27px; height: auto; }
-  .topbar .lab-mark > span, .guide-toggle span { display: none; }
-  .guide-toggle { width: 44px; padding-inline: 0; }
+  .topbar .lab-mark > span { display: none; }
   .page { padding: calc(var(--bar) + 38px + env(safe-area-inset-top)) 42px 78px 20px; }
   .dot-nav { right: 4px; }
   .dot-nav a { width: 32px; }
@@ -403,18 +352,12 @@ html[data-boot] body { background-color: #070d17; }
   .kicker { font-size: 10px; gap: 8px; }
   .kicker::before { width: 18px; }
   .stat { padding: 12px; font-size: 13px; }
-  .scene-layer { inset: auto 0 env(safe-area-inset-bottom); width: 100%; height: 146px; aspect-ratio: auto; border-radius: 0; }
-  .scene-layer--mobile .scene-map { width: 100%; height: 108px; margin-top: 36px; }
-  .scene-layer--mobile .scene-river { stroke-width: 17; }
-  .scene-layer--mobile .waypoint-label { font-size: 8px; letter-spacing: .4px; }
-  .scene-layer--mobile .guide-speech-content { width: 170px; min-height: 44px; padding: 6px 8px; font-size: 11px; }
   /* Keep the music control beside Skip during entry, then clear the reading area. */
   .portfolio-shell:not(:has(.intro-overlay)) .audio-toggle {
     top: calc(env(safe-area-inset-top) + (var(--bar) - 44px) / 2);
     left: calc(var(--gutter) + 36px);
     bottom: auto;
   }
-  .scene-layer ~ .site-scroll { height: calc(100dvh - 146px - env(safe-area-inset-bottom)); }
 }
 @media (max-width: 460px) {
   :root { --gutter: clamp(12px, 50vw - 146px, 20px); }

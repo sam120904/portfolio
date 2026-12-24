@@ -33,7 +33,7 @@ export const portfolio = {
   ],
   experience: [
     {
-      company: "Espire Work Info Labs",
+      company: "Espire Infolabs",
       role: "AI Engineer Trainee",
       period: "Aug 2026–Present",
       bullets: [
@@ -73,21 +73,23 @@ export const portfolio = {
         "Cut manual verification time by 40% through an automated RFID-based clearance workflow.",
         "Presented the architecture to 5 industry judges, earning a podium finish among 50+ teams.",
       ],
-      links: [{ label: "Project repository", href: "TODO: add CargoGuardian repository URL" }],
+      links: [{ label: "GitHub", href: "https://github.com/Vaibhavsh0120/CargoGuardian" }],
     },
     {
       name: "HyGrow",
       subtitle: "Smart Hydroponic Farm Management Platform",
       stack: ["CNN", "Hugging Face", "Gemini API", "React Native (Expo)", "Node.js", "Express.js", "Firebase", "ESP32", "GitHub Actions"],
       year: "2026",
-      badge: "Live Demo",
       bullets: [
         "Developed a CNN plant disease detection model and a growth prediction model using a Kaggle plant dataset.",
         "Deployed the models on Hugging Face and integrated the API into the live cross-platform app (iOS, Android, Web) via a Node.js/Express backend.",
         "Integrated the Google Gemini API as an AI farming assistant for crop guidance.",
         "Collaborated with a 4-member team on 3 role-based experiences, real-time monitoring of 6 ESP32 sensor metrics, a 7-collection Firestore schema and CI/CD with GitHub Actions.",
       ],
-      links: [{ label: "Live demo", href: "TODO: add HyGrow live demo URL" }, { label: "Project repository", href: "TODO: add HyGrow repository URL" }],
+      links: [
+        { label: "Live demo", href: "https://hygrow-virid.vercel.app/", primary: true },
+        { label: "GitHub", href: "https://github.com/Vaibhavsh0120/HyGrow" },
+      ],
     },
     {
       name: "YOLOv8 Object Detection",
@@ -96,7 +98,7 @@ export const portfolio = {
       description:
         "Trained a YOLOv8 model for real-time object detection using Anaconda and Jupyter Notebook. Worked with a provided dataset to fine-tune the model — focused on understanding the ML pipeline end-to-end rather than just running pre-built scripts.",
       badge: "Successfully Created ✓",
-      links: [{ label: "Project repository", href: "TODO: add YOLOv8 repository URL" }],
+      links: [{ label: "GitHub", href: "TODO: add YOLOv8 repository URL" }],
     },
     {
       name: "FoodSaver — Food Redistribution Platform",
@@ -105,7 +107,7 @@ export const portfolio = {
       description:
         "A Django full-stack web app connecting restaurants with surplus food to NGOs and volunteers. Features food safety compliance (FSSAI), volunteer management, real-time claim tracking, and an authenticated multi-role dashboard.",
       badge: "Successfully Created ✓",
-      links: [{ label: "Project repository", href: "TODO: add FoodSaver repository URL" }],
+      links: [{ label: "GitHub", href: "https://github.com/sam120904/food" }],
     },
     {
       name: "Neurowell — Mental Wellness App",
@@ -114,7 +116,7 @@ export const portfolio = {
       description:
         "A Flutter web application with Firebase backend for mental health tracking. Includes Google Sign-In, Firestore data persistence, Gemini AI-powered insights, and biosensor integration via Blynk IoT.",
       badge: "Successfully Created ✓",
-      links: [{ label: "Project repository", href: "TODO: add Neurowell repository URL" }],
+      links: [{ label: "GitHub", href: "https://github.com/sam120904/NeuroWell" }],
     },
   ],
   hackathons: [
@@ -124,7 +126,7 @@ export const portfolio = {
       details: "Hosted by IBM and AWS. The original portfolio also says it was held at IILM and describes a 24-hour full-stack sprint.",
       legacyDescription: "Won first place at HackVeda, organized by IBM and AWS at IILM. Built a full-stack solution under 24 hours that impressed judges with its product thinking and rapid execution.",
       tags: ["IBM", "AWS", "IILM", "24-hour sprint"],
-      href: "TODO: add Hackveda 2026 event URL",
+      href: "https://www.linkedin.com/posts/samarth1209_hackveda26-hackathonlife-sleeplessbutworthit-activity-7423382382017323009-JT2f",
     },
     {
       name: "Hack Heist 2025",
@@ -132,16 +134,14 @@ export const portfolio = {
       details: "Among 50+ teams. The original portfolio lists MIET as host and describes a 36-hour sprint.",
       legacyDescription: "Secured 2nd Runner-Up at HackHeist, MIET. Competed against 50+ teams in a 36-hour sprint with an innovative approach combining frontend polish and backend reliability.",
       tags: ["MIET", "50+ teams", "36-hour sprint"],
-      href: "TODO: add Hack Heist 2025 event URL",
+      href: "https://www.linkedin.com/posts/vaibhavsh0120_hackheist2025-iot-flutter-activity-7313033546237911042-GAnj",
     },
   ],
   awards: [
-    { title: "AWS Academy Graduate: Cloud Developing", detail: "Feb 2026 · Amazon Web Services", href: "TODO: add AWS Cloud Developing certificate URL" },
-    { title: "AWS Academy Graduate: Cloud Foundations", detail: "Jul 2025 · Amazon Web Services", href: "TODO: add AWS Cloud Foundations certificate URL" },
-    { title: "Cyber Security and Privacy", detail: "IIT Madras (NPTEL) · Oct 2024", href: "TODO: add Cyber Security and Privacy certificate URL" },
+    { title: "AWS Academy Graduate: Cloud Developing", detail: "Feb 2026 · Amazon Web Services", href: "https://www.credly.com/badges/ad3fb9e5-1b0b-4aba-93be-c999114d59dc/public_url", label: "View Credly badge" },
+    { title: "AWS Academy Graduate: Cloud Foundations", detail: "Jul 2025 · Amazon Web Services", href: "https://www.credly.com/badges/cdab6edb-29a9-4036-9077-f4a0fba3eb93/public_url", label: "View Credly badge" },
+    { title: "Cyber Security and Privacy", detail: "IIT Madras (NPTEL) · Oct 2024", href: "https://www.linkedin.com/posts/samarth1209_cybersecurity-and-privacy-iit-madras-nptel-activity-7265309739658407936-DL4i", label: "View certificate post" },
     { title: "Google TechSprint 2k25 Certificate", detail: "Certificate linked on the original portfolio", href: "https://credsverse.com/credentials/13561b3e-143b-4381-8cfc-6ed94d29a7fa" },
-    { title: "Credly badge (original embed)", detail: "Original site badge ID: ad3fb9e5-1b0b-4aba-93be-c999114d59dc", href: "TODO: confirm URL and title for Credly badge ad3fb9e5-1b0b-4aba-93be-c999114d59dc" },
-    { title: "Credly badge (original embed)", detail: "Original site badge ID: cdab6edb-29a9-4036-9077-f4a0fba3eb93", href: "TODO: confirm URL and title for Credly badge cdab6edb-29a9-4036-9077-f4a0fba3eb93" },
   ],
   learningLog: [
     { title: "Data Structures in C++", detail: "Solving problems daily and building a strong DSA foundation.", progress: 35 },

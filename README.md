@@ -1,14 +1,14 @@
 # Samarth Sharma — Portfolio
 
-Personal portfolio website for **Samarth Sharma**, AI Engineer Trainee and Computer Science undergraduate. Built as an interactive single-page experience with an animated route map, theme/petal/wind controls, and an intro audio overlay.
+Personal portfolio website for **Samarth Sharma**, AI Engineer Trainee and Computer Science undergraduate. The animated on-screen avatar guides visitors through the portfolio. Separate controls manage the theme, particles, wind and music.
 
 ## Tech Stack
 
 - **Core:** React 19 (`react`, `react-dom`), JavaScript (ES Modules)
 - **Build Tool:** Vite 7 (`@vitejs/plugin-react`)
 - **Styling:** Tailwind CSS 4 (`@tailwindcss/vite`) and custom CSS variables in `src/index.css` with light/dark theme support
-- **Animations:** GSAP 3 (`gsap`, including `ScrollTrigger` and `MotionPathPlugin`)
-- **Graphics & Effects:** Custom inline SVG scene and route map (`Scene`, `Avatar`), HTML5 `<canvas>` floating petals (`Petals`)
+- **Animations:** GSAP 3 with `ScrollTrigger`
+- **Graphics & Effects:** Canvas avatar and particles, SVG project blueprints and a Three.js robotic arm
 - **Audio:** Native HTML5 `<audio>` intro player with loop, volume control, and play/pause toggle (`IntroOverlay`)
 - **Typography:** Google Fonts (`Bowlby One`, `Fredoka`)
 - **Installed Icon Packages:** `lucide-react`, `react-icons`
@@ -40,11 +40,9 @@ src/
   main.jsx                 # React entry point
   data/portfolio.js        # Portfolio copy, skills, projects, experience, and links
   components/
-    Avatar.jsx             # Animated guide avatar on the route map
+    flight/FlightGuide.jsx # Scroll-linked avatar
     IntroOverlay.jsx       # Entry overlay with HTML5 <audio> controls
     Petals.jsx             # Canvas petal animation
-    Scene.jsx              # Scroll-linked SVG route map
-    SpeechBubble.jsx       # Guide speech bubble
     TopBarToggles.jsx      # Theme, petals, and wind toggles
     preferences.js         # Saved UI preference helpers
 ```
