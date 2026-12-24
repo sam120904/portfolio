@@ -3,6 +3,7 @@ import { portfolio } from "./data/portfolio";
 import Scene from "./components/Scene";
 import Petals from "./components/Petals";
 import TopBarToggles from "./components/TopBarToggles";
+import IntroOverlay from "./components/IntroOverlay";
 import { readStoredBoolean, readStoredTheme } from "./components/preferences";
 
 const pages = [
@@ -41,7 +42,7 @@ function Avatar() {
   return (
     <div className="avatar-wrap pop" style={{ "--delay": 3 }}>
       <button className="avatar-button" aria-label="Samarth Sharma profile photo">
-        <img className="profile-photo" src="/profile.png" alt="Samarth Sharma" />
+        <img className="profile-photo" src="/WhatsApp Image 2026-12-19 at 21.58.32.jpeg" alt="Samarth Sharma" />
       </button>
     </div>
   );
@@ -91,25 +92,17 @@ function CountUp({ metric, active }) {
 }
 
 function ProjectCard({ project, index }) {
-  const [flipped, setFlipped] = useState(false);
   const activeLinks = project.links.filter((link) => !link.href.startsWith("TODO:"));
   return (
     <article className="project-wrap pop" style={{ "--delay": index + 1 }}>
-      <button className={`flip-card ${flipped ? "is-flipped" : ""}`} onClick={() => setFlipped((value) => !value)} aria-pressed={flipped} aria-label={`${project.name}: ${flipped ? "show project overview" : "show project details"}`}>
-        <span className="flip-inner">
-          <span className="flip-face flip-front card">
-            <span className="project-heading">{project.name}</span>
-            <span className="muted project-subtitle">{project.subtitle}</span>
-            <span className="tag-row">{project.stack.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</span>
-            <span className="tag tag--accent">{project.badge}{project.year ? ` · ${project.year}` : ""}</span>
-            <span className="flip-hint">Click, Enter or Space to flip</span>
-          </span>
-          <span className="flip-face flip-back card">
-            {project.description && <span className="project-description">{project.description}</span>}
-            {project.bullets && <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
-          </span>
-        </span>
-      </button>
+      <div className="project-card card">
+        <h4 className="project-heading">{project.name}</h4>
+        <p className="muted project-subtitle">{project.subtitle}</p>
+        <div className="tag-row">{project.stack.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
+        <span className="tag tag--accent project-badge">{project.badge}{project.year ? ` · ${project.year}` : ""}</span>
+        {project.description && <p className="project-description">{project.description}</p>}
+        {project.bullets && <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+      </div>
       {activeLinks.length > 0 && <div className="project-links">{activeLinks.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
     </article>
   );
@@ -160,6 +153,7 @@ export default function App() {
 
   return (
     <div className="portfolio-shell" onClick={handleShellClick}>
+      <IntroOverlay />
       <header className="topbar" aria-label="Site controls">
         <a className="logo-chip" href="#home" aria-label="Samarth Sharma home">SS</a>
         <TopBarToggles theme={theme} onToggleTheme={handleThemeChange} petalsEnabled={petalsEnabled} onTogglePetals={() => setPetalsEnabled((enabled) => !enabled)} windEnabled={windEnabled} onToggleWind={() => setWindEnabled((enabled) => !enabled)} />
@@ -180,14 +174,12 @@ export default function App() {
                 <span className="tag tag--accent">{portfolio.identity.availability}</span><span className="tag">AI Engineer Trainee</span><span className="tag">Full-stack developer</span><span className="tag">{portfolio.identity.location}</span>
               </div>
               <h1 className="hero-title pop" id="home-title" style={{ "--delay": 1 }}>{portfolio.identity.name}</h1>
-              <p className="hero-summary pop" style={{ "--delay": 2 }}>{portfolio.identity.summary}</p>
+              <p className="hero-summary pop" style={{ "--delay": 2 }}>AI Engineer Trainee and Computer Science student building practical machine learning and full-stack products.</p>
               <p className="hero-tagline muted pop" style={{ "--delay": 3 }}>{portfolio.identity.legacyTagline}</p>
               <div className="hero-actions pop" style={{ "--delay": 3 }}>
                 <a className="button button--primary" href="#about">Start the tour</a>
                 <a className="button button--light" href="#projects">View my work</a>
                 <a className="button button--light" href={portfolio.identity.resume} download>Download resume</a>
-                <a className="button button--light" href="#contact">Get in touch</a>
-                <a className="button button--light" href="#contact">Say hello</a>
               </div>
             </div>
             <Avatar />
@@ -243,7 +235,7 @@ export default function App() {
           {(index) => <>
             <span className="eyebrow pop" style={{ "--delay": index }}>{portfolio.copy.projectsEyebrow}</span>
             <h3 className="legacy-heading pop" style={{ "--delay": index }}>{portfolio.copy.projectsOriginalHeading}</h3>
-            <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.projectsIntro} Flip a card to read the project details.</p>
+            <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.projectsIntro}</p>
             <div className="grid grid--projects">{portfolio.projects.map((project, i) => <ProjectCard project={project} index={index + i} key={project.name} />)}</div>
           </>}
         </Page>

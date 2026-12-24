@@ -10,7 +10,7 @@ export const portfolio = {
     tagline: "Building the future, one commit at a time.",
     legacyTagline: "Turning ideas into shipped products with speed and purpose.",
     availability: "Open to Internships & Collaborations",
-    resume: "/Samarth_Sharma_Resume.pdf",
+    resume: "/Samarth_Sharma_Resume_Updated.pdf",
   },
   contact: [
     { label: "Email", value: "samarth120904@gmail.com", href: "mailto:samarth120904@gmail.com" },
