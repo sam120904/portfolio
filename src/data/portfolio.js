@@ -150,7 +150,7 @@ export const portfolio = {
     { title: "AWS Academy Graduate: Cloud Developing", issuer: "Amazon Web Services", date: "Feb 2026", href: "https://www.credly.com/badges/ad3fb9e5-1b0b-4aba-93be-c999114d59dc/public_url", label: "View Credly badge" },
     { title: "AWS Academy Graduate: Cloud Foundations", issuer: "Amazon Web Services", date: "Jul 2025", href: "https://www.credly.com/badges/cdab6edb-29a9-4036-9077-f4a0fba3eb93/public_url", label: "View Credly badge" },
     { title: "Cyber Security and Privacy", issuer: "IIT Madras (NPTEL)", date: "Oct 2024", href: "https://www.linkedin.com/posts/samarth1209_cybersecurity-and-privacy-iit-madras-nptel-activity-7265309739658407936-DL4i", label: "View certificate post" },
-    { title: "Google TechSprint 2k25 Certificate", href: "https://credsverse.com/credentials/13561b3e-143b-4381-8cfc-6ed94d29a7fa" },
+    { title: "Google TechSprint 2k25 Certificate", issuer: "Google Developer Groups, Inderprastha Engineering College", date: "Feb 2026", href: "https://credsverse.com/credentials/13561b3e-143b-4381-8cfc-6ed94d29a7fa" },
   ],
   learningLog: [
     { title: "Data Structures in C++", detail: "Solving problems daily and building a strong DSA foundation.", progress: 35 },

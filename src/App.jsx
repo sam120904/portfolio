@@ -121,7 +121,8 @@ const moduleIcons = {
   Languages: Braces, Frontend: PanelsTopLeft, Backend: Server,
   Database, "AI and Machine Learning": BrainCircuit, Cloud,
 };
-const contactIcons = { Email: Mail, Phone, LinkedIn: Linkedin, GitHub: Github, LeetCode: Code2 };
+const email = portfolio.contact.find(item => item.label === "Email");
+const contactIcons = { Phone, LinkedIn: Linkedin, GitHub: Github, LeetCode: Code2 };
 
 function EvidenceLink({ item, children }) {
   if (!item.href || item.href.startsWith("TODO:")) return null;
@@ -139,7 +140,8 @@ function ContactLink({ item }) {
   return (
     <a className="contact-link" href={item.href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
       <Icon size={21} aria-hidden="true" />
-      <span><strong>{item.label}</strong>{item.value}</span>
+      <strong>{item.label}</strong>
+      <span>{item.value}</span>
       <ArrowUpRight size={18} aria-hidden="true" />
     </a>
   );
@@ -391,26 +393,37 @@ export default function App() {
         </Page>
 
         <Page id="learning" title="The learning log" index={7}>
-          {(index) => <>
-            <span className="eyebrow pop" style={{ "--delay": index }}>{portfolio.copy.learningEyebrow}</span>
-            <p className="section-hint muted pop" style={{ "--delay": index }}>Transparency over hype. Here’s what I’m actively investing time into right now.</p>
-            <div className="grid grid--learning">{portfolio.learningLog.map((item, i) => <article className="card learning-card pop" key={item.title} style={{ "--delay": index + i + 1 }}>
-              <div className="learning-heading"><h3>{item.title}</h3><span className="muted">{item.comingSoon ? "Coming soon" : `${item.progress}%`}</span></div>
-              <p className="muted">{item.detail}</p>
-              {!item.comingSoon && <div className="progress-track" aria-label={`${item.progress}% progress`}><span style={{ width: `${item.progress}%` }} /></div>}
-            </article>)}</div>
-            <blockquote className="learning-quote pop" style={{ "--delay": index + 4 }}>{portfolio.quotes.learning}</blockquote>
+          {() => <>
+            <p className="section-hint muted pop" style={{ "--delay": 1 }}>Transparency over hype. Here’s what I’m actively investing time into right now.</p>
+            <div className="grid grid--learning">
+              {portfolio.learningLog.map((item, i) => (
+                <article className="card learning-card pop" key={item.title} style={{ "--delay": i + 1 }}>
+                  <h3>{item.title}</h3>
+                  <p className="muted">{item.detail}</p>
+                  {item.comingSoon ? (
+                    <span className="upcoming">Coming soon</span>
+                  ) : (
+                    <div className="learning-progress" role="progressbar" aria-label={item.title} aria-valuenow={item.progress}>
+                      <div className="progress-track"><span style={{ width: `${item.progress}%` }} /></div>
+                      <strong>{item.progress}%</strong>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+            <blockquote className="learning-quote pop" style={{ "--delay": 4 }}>{portfolio.quotes.learning}</blockquote>
           </>}
         </Page>
 
         <Page id="certificates" title="Certificates & Credentials" index={8}>
-          {(index) => <>
-            <p className="section-hint muted pop" style={{ "--delay": index }}><strong>{portfolio.copy.certificateEyebrow}</strong> · {portfolio.quotes.certificateIntro}</p>
+          {() => <>
+            <p className="section-hint muted pop" style={{ "--delay": 1 }}>{portfolio.quotes.certificateIntro}</p>
             <div className="grid grid--certificates">
               {portfolio.awards.map((award, i) => (
-                <article className="card certificate-card pop" key={award.title} style={{ "--delay": index + i + 1 }}>
+                <article className="card certificate-card pop" key={award.title} style={{ "--delay": i + 1 }}>
+                  <div className="credential-meta"><ShieldCheck size={24} aria-hidden="true" />{award.date}</div>
                   <h3>{award.title}</h3>
-                  <p className="muted">{award.issuer} {award.date}</p>
+                  <p className="muted">{award.issuer}</p>
                   <EvidenceLink item={award}>{award.label ?? "View credential"}</EvidenceLink>
                 </article>
               ))}
@@ -419,15 +432,20 @@ export default function App() {
         </Page>
 
         <Page id="contact" title="Let’s talk" index={9}>
-          {(index) => <article className="card contact-card pop" style={{ "--delay": index + 1 }}>
+          {() => <article className="card contact-card pop" style={{ "--delay": 1 }}>
             <div className="contact-intro">
               <h3 className="contact-heading">{portfolio.copy.contactHeading}</h3>
               <p>Open to AI/ML and software development internships.</p>
               <p className="muted">{portfolio.quotes.oldContact}</p>
-              <a className="button button--primary" href={portfolio.identity.resume} download><Download size={17} /> Download resume</a>
+              <div className="contact-actions">
+                <a className="button button--primary" href={email.href}>
+                  <Mail size={18} aria-hidden="true" /><span>{email.value}</span>
+                </a>
+                <a className="button button--light" href={portfolio.identity.resume} download><Download size={17} aria-hidden="true" /> Download resume</a>
+              </div>
             </div>
             <div className="contact-directory">
-              {portfolio.contact.map(item => <ContactLink key={item.label} item={item} />)}
+              {portfolio.contact.filter(item => item !== email).map(item => <ContactLink key={item.label} item={item} />)}
             </div>
           </article>}
         </Page>

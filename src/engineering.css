@@ -174,9 +174,6 @@
   .badge-list article { grid-template-columns: auto 1fr auto; }
   .badge-list a { grid-column: 3; grid-row: 1 / 3; align-self: center; }
 }
-.grid--certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.certificate-card { display: flex; flex-direction: column; align-items: flex-start; }
-.certificate-card .evidence-link { margin-top: auto; }
 
 /* About */
 #about .about-bio { display: flex; flex-direction: column; justify-content: center; }
@@ -376,15 +373,62 @@
 .degree-meta span { display: flex; align-items: center; gap: 9px; }
 .degree-meta svg { color: var(--primary); }
 
+/* Keep each percentage next to its track, including at narrow widths. */
+#learning .page-content { max-width: 960px; }
+#learning .title-chip, #certificates .title-chip { margin-bottom: 12px; text-wrap: balance; }
+.grid--learning { grid-template-columns: 1fr; gap: 14px; }
+.learning-card {
+  display: grid; grid-template-columns: 1fr 32%; gap: 6px 32px; align-items: center;
+  padding-block: clamp(18px, 1.6vw, 26px);
+}
+.learning-card h3 { margin: 0; font-size: clamp(20px, 2vw, 24px); }
+.learning-card p { grid-column: 1; margin: 0; font-size: 15px; text-wrap: pretty; }
+.learning-progress, .upcoming {
+  grid-column: 2; grid-row: 1 / 3; display: flex; gap: 16px; align-items: center;
+  color: var(--primary); font: 500 18px/1.5 var(--mono);
+}
+.learning-progress strong { font-weight: 600; }
+.progress-track { flex: 1; height: 8px; border-radius: 2px; background: var(--edge); }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.upcoming { font-size: 14px; color: var(--muted); }
+.upcoming::before { content: ""; flex: 1; border-top: 2px dashed var(--edge); }
+.learning-quote { margin: 26px auto 0; max-width: 62ch; text-align: center; text-wrap: balance; color: var(--muted); }
+@media (max-width: 800px) {
+  .learning-card { grid-template-columns: minmax(0, 1fr); }
+  .learning-progress, .upcoming { grid-area: auto; margin-top: 10px; }
+  .learning-quote { font-size: 14px; }
+}
+
+/* Credentials */
+.grid--certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.certificate-card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding-block: clamp(18px, 1.6vw, 24px) 12px;
+}
+.credential-meta {
+  display: flex; width: 100%; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; font: 500 13px/1.5 var(--mono); color: var(--muted);
+}
+.credential-meta svg { color: var(--accent); }
+.certificate-card h3 { font-size: clamp(21px, 1.8vw, 26px); text-wrap: balance; margin-bottom: 6px; }
+.certificate-card p { font-size: 15px; margin-bottom: 14px; text-wrap: pretty; }
+.certificate-card .evidence-link { margin-top: auto; }
+
 /* Contact details remain readable without following a link. */
-.contact-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 68px); padding: clamp(22px, 4vw, 54px); }
-.contact-intro .button { margin-top: 12px; }
+.contact-card { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 68px); padding: clamp(22px, 4vw, 54px); }
+.contact-heading { text-wrap: balance; margin-bottom: 18px; }
+.contact-intro p { text-wrap: pretty; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.contact-actions .button { padding-inline: 14px; }
 .contact-directory { min-width: 0; }
 .contact-link {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 15px; align-items: center;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 15px; align-items: center;
   padding: 14px 4px; font-size: 14px; text-decoration: none; color: var(--muted);
   transition: color .2s, background-color .2s;
 }
+.contact-link svg { grid-row: 1 / 3; }
+.contact-link svg:last-child { grid-column: 3; }
+.contact-link span { grid-column: 2; }
 .contact-link + .contact-link { border-top: 1px solid var(--edge); }
 .contact-link strong { display: block; color: var(--text); font: 600 17px/1.35 var(--display); }
 .contact-link svg { color: var(--primary); transition: transform .2s; }
@@ -413,6 +457,10 @@
   .degree-details { padding: 0; }
 }
 @media (max-width: 420px) {
-  .contact-link { gap: 9px; font-size: 13px; }
+  .contact-intro p { font-size: 15px; }
+  .contact-actions .button { width: 100%; padding-inline: 6px; gap: 6px; font-size: 13px; }
+  .contact-link { column-gap: 9px; font-size: 13px; }
+  .contact-link svg { grid-row: 1; }
+  .contact-link span { grid-column: 1 / -1; }
   .contact-card { padding: 17px; }
 }
