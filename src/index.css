@@ -102,10 +102,14 @@ a, .muted, .location, .hero-title, .hero-title span, .lab-mark, .lab-mark b, .st
 .page { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100dvh; place-items: center; padding: calc(var(--bar) + 56px + env(safe-area-inset-top)) max(var(--gutter), 62px) 84px; scroll-snap-align: start; }
 .page:nth-child(even) { background-color: var(--bg-alt); }
 .page-content { position: relative; width: min(1120px, 100%); }
-.page:not(.page--hero) .page-content { clip-path: inset(0 0 100% 0); transform: perspective(900px) rotateX(-6deg) translateY(24px); transform-origin: top; opacity: .4; }
-.page.is-visible:not(.page--hero) .page-content, .page:focus-within .page-content { clip-path: inset(-40px); transform: none; opacity: 1; transition: clip-path .65s ease-out, transform .55s ease-out, opacity .4s; }
+.page:not(.page--hero) .page-content { clip-path: inset(0 0 100% 0); transform: perspective(900px) rotateX(-2deg) translateY(14px); transform-origin: top; opacity: .4; }
+.page:focus-within .page-content { clip-path: inset(-40px); transform: none; opacity: 1; transition: clip-path .65s ease-out, transform .55s ease-out, opacity .4s; }
+.page.is-visible:not(.page--hero) .page-content { clip-path: inset(-40px); transform: none; opacity: 1; transition: clip-path .44s ease-out, transform .38s ease-out, opacity .28s; }
+.page:not(.page--hero):focus-within .page-content { clip-path: inset(-40px); transform: none; opacity: 1; transition: none; }
 .pop { opacity: 0; transform: translateY(10px); }
 .is-visible .pop, .page--hero .pop, .page:focus-within .pop { opacity: 1; transform: none; transition: opacity .3s ease, transform .4s ease; transition-delay: calc(min(var(--delay, 0), 6) * 55ms); }
+.page:not(.page--hero) .pop { transition-delay: calc(min(var(--delay, 0), 5) * 40ms); }
+.page:not(.page--hero):focus-within .pop { transition: none; }
 .kicker, .eyebrow, .section-number, .location { display: flex; align-items: center; gap: 12px; font: 500 12px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .13em; color: var(--primary); }
 .kicker::before, .section-number::before { content: ""; width: 32px; height: 2px; flex-shrink: 0; background: linear-gradient(90deg, var(--primary) 62%, transparent 62% 70%, var(--trim) 70%); }
 .location { gap: 7px; color: var(--muted); font-size: 12px; letter-spacing: .07em; }

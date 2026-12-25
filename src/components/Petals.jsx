@@ -20,6 +20,12 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
     if (!canvas || !context) return undefined;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const scroller = document.querySelector(".site-scroll");
+    const content = [...scroller.querySelectorAll(".page:not(.page--hero) .page-content")];
+    const footer = scroller.querySelector(".site-footer");
+    let readingAreas = [];
+    let scrollTop = scroller.scrollTop;
+    let footerTop;
     const petals = [];
     const size = { width: 0, height: 0 };
     let pixelRatio = 1;
@@ -52,7 +58,35 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
       };
     }
 
+    // Cache layout coordinates so the animation loop never measures the DOM.
+    function measureContent() {
+      readingAreas = content.map(block => {
+        const top = block.parentElement.offsetTop + block.offsetTop;
+        const left = block.parentElement.offsetLeft + block.offsetLeft;
+        return { top: top - 18, bottom: top + block.offsetHeight + 18,
+          left: left - 10, right: left + block.offsetWidth + 10 };
+      });
+      footerTop = footer.offsetTop;
+      handleScroll();
+    }
+
+    function handleScroll() {
+      scrollTop = scroller.scrollTop;
+      if (reducedMotion.matches && enabledRef.current) draw();
+    }
+
+    function obscuresContent({ x, y, word }) {
+      const pageY = y + scrollTop;
+      if (pageY < readingAreas[0].top - 24) return false;
+      const margin = word ? word.length * 3.5 + 6 : 3;
+      if (pageY >= footerTop - 24 || x + margin > size.width - 54 || x < margin) return true;
+      return readingAreas.some(area =>
+        pageY >= area.top - 24 && pageY <= area.bottom + 8 &&
+        x >= area.left - margin && x <= area.right + margin);
+    }
+
     function drawPetal(petal) {
+      if (!petal.burst && obscuresContent(petal)) return;
       context.save();
       context.translate(petal.x, petal.y);
       const radius = petal.size;
@@ -195,6 +229,14 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
+    const layoutObserver = new ResizeObserver(measureContent);
+    for (const block of content) {
+      layoutObserver.observe(block);
+      layoutObserver.observe(block.parentElement);
+    }
+    layoutObserver.observe(scroller.querySelector("#home"));
+    scroller.addEventListener("scroll", handleScroll, { passive: true });
+    measureContent();
     window.addEventListener("resize", resize, { passive: true });
     window.visualViewport?.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -211,6 +253,8 @@ export default function Petals({ enabled, windEnabled, theme, words, controllerR
     return () => {
       stop();
       resizeObserver.disconnect();
+      layoutObserver.disconnect();
+      scroller.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", resize);
       window.visualViewport?.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);

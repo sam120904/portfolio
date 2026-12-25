@@ -336,8 +336,8 @@ export default function App() {
         </Page>
 
         <Page id="projects" title="Projects" index={4}>
-          {(index) => <>
-            <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.projectsIntro}</p>
+          {() => <>
+            <p className="section-hint muted pop" style={{ "--delay": 1 }}>{portfolio.copy.projectsIntro}</p>
             <div className="grid grid--projects">
               <FlightGuide section="projects" />
               {portfolio.projects.map((project, i) => <ProjectCard project={project} index={i} key={project.name} />)}
