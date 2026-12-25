@@ -26,7 +26,8 @@ function link(c, a, b, side, paint) {
 
 export function drawRobot(c, pose, t) {
   const { distance = 180, flight = 0, wave = 0, aim = 0, point = 0,
-    stride = 0, yaw = 0, bank = 0, power = 0, charge = 0, speed = 0, bladePose = false } = pose;
+    stride = 0, yaw = 0, bank = 0, power = 0, charge = 0, speed = 0, bladePose = false,
+    guard = 0, punch = 0, slash = 0 } = pose;
   const project = ([x, y, z]) => {
     const u = x * cos(yaw) + z * sin(yaw);
     const s = 180 / (distance - z * cos(yaw) + x * sin(yaw));
@@ -65,13 +66,18 @@ export function drawRobot(c, pose, t) {
     const reach = side === 1 ? point : 0;
     const shoulder = [side * 11.7, -17.2, 0];
     const extended = bladePose && side === -1;
-    const upper = extended ? 1.12 : .19 + .34 * flight + hello * .92 + reach * 1.2 + aim * .36;
-    const forward = aim * 1.04 - stride * side * .58;
+    // Keep the off hand up while the lead arm extends into a strike.
+    const strike = side === 1 ? punch : 0;
+    const block = guard * (1 - strike);
+    const upper = extended ? 1.12 : .19 + .34 * flight + hello * .92 + reach * 1.2 + aim * .36
+      + block * .28 + strike * 1.28;
+    const forward = aim * 1.04 - stride * side * .58 + block * .55;
     const elbow = [shoulder[0] + side * 14 * sin(upper) * cos(forward),
       shoulder[1] + 14 * cos(upper) * cos(forward), 14 * sin(forward)];
     // The blade folds across the chest in the hero, leaving both hands free in the intro.
     const braced = bladePose && side === 1;
-    let bend = .07 + hello * (2.77 + .35 * sin(t * 11)) + reach * 1.54 + aim * .48;
+    let bend = .07 + hello * (2.77 + .35 * sin(t * 11)) + reach * 1.54 + aim * .48
+      + block * 2.94 + strike * 1.62;
     if (braced) bend = -2.18;
     if (extended) bend = 1.34;
     const depth = .2 + aim * 1.15 + hello * .16 - stride * side * .42;
@@ -87,6 +93,8 @@ export function drawRobot(c, pose, t) {
     });
     if (braced) {
       local(c, p, bank - 1.24, 1, () => energyBlade(c, 1.32));
+    } else if (side === 1 && slash > 0) {
+      local(c, p, bank + .34 + strike * 1.28, 1, () => energyBlade(c, slash));
     } else if (side === -1 && speed > .12) {
       local(c, p, bank - .95, 1, () => energyBlade(c, Math.min(1, (speed - .12) * 2.1)));
     }

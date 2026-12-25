@@ -8,6 +8,7 @@ import { portfolio } from "./data/portfolio";
 import Petals from "./components/Petals";
 import TopBarToggles from "./components/TopBarToggles";
 import FlightGuide from "./components/flight/FlightGuide";
+import SuitScene from "./components/flight/SuitScene";
 import HeroAssembly from "./components/HeroAssembly";
 import LabMark from "./components/LabMark";
 import IntroOverlay, { ProfileLinks } from "./components/IntroOverlay";
@@ -42,15 +43,21 @@ function Avatar() {
 
 function Page({ id, title, index, children }) {
   const isVisible = usePageReveal(id);
+  const [selectedSkill, setSelectedSkill] = useState(null);
+  function selectSkill(name) {
+    setSelectedSkill(previous => ({ name, turn: (previous?.turn ?? 0) + 1 }));
+  }
   return (
     <section id={id} className={`page ${isVisible ? "is-visible" : ""}`} aria-labelledby={`${id}-title`}>
       <div className="page-content">
-        <span className="section-number" aria-hidden="true">{String(index + 1).padStart(2, "0")} / {pages.length}</span>
-        <h2 className="title-chip pop" id={`${id}-title`} style={{ "--delay": 0 }}>
-          {title}
-          {(id === "about" || id === "contact") && <FlightGuide section={id} />}
-        </h2>
-        <div className="page-body">{children(index)}</div>
+        <div className="section-heading pop">
+          <div>
+            <span className="section-number" aria-hidden="true">{String(index + 1).padStart(2, "0")} / {pages.length}</span>
+            <h2 className="title-chip" id={`${id}-title`}>{title}</h2>
+          </div>
+          {id !== "projects" && <SuitScene key={selectedSkill?.turn} section={id} skill={selectedSkill?.name} />}
+        </div>
+        <div className="page-body">{children(selectSkill)}</div>
       </div>
     </section>
   );
@@ -304,7 +311,7 @@ export default function App() {
         </Page>
 
         <Page id="skills" title="Tech skills" index={3}>
-          {() => <>
+          {selectSkill => <>
             <p className="section-hint muted">{portfolio.copy.skillsIntro}</p>
             <div className="guide-track module-grid">
               <FlightGuide section="skills" />
@@ -321,6 +328,7 @@ export default function App() {
                       {group.items.map(skill => (
                         <button type="button" className="skill-bubble" key={skill} onClick={event => {
                           event.stopPropagation();
+                          selectSkill(skill);
                           if (!petalsEnabled) return;
                           const box = event.currentTarget.getBoundingClientRect();
                           petalsControllerRef.current?.burst(box.left + box.width / 2, box.top + box.height / 2, 18);

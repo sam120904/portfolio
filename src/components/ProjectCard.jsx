@@ -103,7 +103,8 @@ export default function ProjectCard({ project, index }) {
   const Drawing = drawings[project.name.split(" ")[0]];
   const activeLinks = project.links.filter(link => !link.href.startsWith("TODO:"));
   return (
-    <article className="project-wrap pop" style={{ "--delay": index + 1 }} aria-labelledby={`project-${index}`}>
+    <article className="project-wrap pop" data-project={project.shortName ?? project.name.split(" ")[0]}
+      style={{ "--delay": index + 1 }} aria-labelledby={`project-${index}`}>
       <div className="project-card card">
         <div className="blueprint">
           <span className="sheet-id">Fig. {String(index + 1).padStart(2, "0")}</span>

@@ -1,0 +1,95 @@
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 22px;
+  margin-bottom: 20px;
+}
+.section-heading .title-chip { margin: 10px 0 0; text-wrap: balance; }
+:is(#skills, #projects, #wins, #learning, #certificates) .section-heading { margin-bottom: 10px; }
+.suit-scene {
+  container-type: inline-size;
+  flex: 0 0 min(48%, 488px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  padding: 0;
+  width: 100%;
+  color: var(--text);
+  touch-action: manipulation;
+}
+.suit-scene canvas { display: block; width: 100%; height: 114px; }
+.suit-speech {
+  --stroke: color-mix(in srgb, var(--accent) 40%, var(--edge));
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 8px;
+  align-items: start;
+  padding: 12px 16px 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px 10px 2px 10px;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: 0 5px 15px #0000000b;
+  font: 500 15px/1.38 var(--display);
+  text-wrap: pretty;
+  transition: border-color .2s;
+}
+.suit-speech::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 38%;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border: solid var(--stroke);
+  border-width: 1px 1px 0 0;
+  background: var(--card);
+}
+.suit-next {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 600 11px/1.25 var(--mono);
+  color: var(--primary);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.suit-next span { font-size: 16px; line-height: .85; transition: transform .2s; }
+.suit-scene:is(:hover, :focus-visible) .suit-speech { --stroke: var(--primary); }
+.suit-scene:is(:hover, :focus-visible) .suit-next span { transform: translateX(4px); }
+.project-guide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  height: var(--landing);
+}
+#projects .project-guide { scroll-margin-top: calc(var(--bar) + 16px); }
+/* Hand the guide back to its rail when the dialogue scrolls away. */
+.page[data-speaking] .guide-track .flight-guide { visibility: hidden; }
+@container (max-width: 390px) {
+  .suit-speech { padding: 10px; font-size: 13px; gap: 6px; }
+  .suit-next { font-size: 10px; }
+}
+@container (max-width: 300px) {
+  .suit-speech { font-size: 12px; padding: 8px; }
+}
+@media (max-width: 900px) {
+  .section-heading { flex-direction: column; align-items: start; }
+  .section-heading .suit-scene { flex: none; max-width: 488px; }
+  .section-heading .suit-scene canvas { height: 106px; }
+}
+@media (max-width: 700px) {
+  .section-heading { margin-bottom: 12px; }
+  .grid--projects { --landing: 120px; }
+}

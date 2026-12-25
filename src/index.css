@@ -161,16 +161,13 @@ html[data-boot] body { background-color: #000; }
 .replay-flight::before { content: ""; position: absolute; inset: 0; }
 .replay-flight:hover { color: var(--primary); }
 .hero-guide .flight-guide { width: 72px; height: 72px; }
-.title-chip:has(.flight-guide) { display: flex; align-items: center; gap: 16px; }
 .guide-track { position: relative; --rail: clamp(56px, 8vw, 92px); padding-left: var(--rail); }
 .guide-track .flight-guide { position: absolute; left: 0; top: 0; width: var(--rail); height: var(--rail); }
-.grid--projects { position: relative; --landing: 76px; }
-.grid--projects .flight-guide { position: absolute; top: 0; left: 0; height: var(--landing); width: var(--landing); }
+.grid--projects { position: relative; --landing: 130px; }
 .grid--projects .project-wrap { padding-top: var(--landing); }
 @media (max-width: 700px) {
   .flight-guide { width: 60px; height: 60px; }
   .guide-track { --rail: 46px; }
-  .grid--projects { --landing: 60px; }
   .hero-guide .flight-guide { width: 60px; height: 60px; }
   .replay-flight { position: absolute; inset: 0; }
   .replay-flight span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }

@@ -1,5 +1,4 @@
 /* Project sheets share a drawing grid and engraved registration marks. */
-#projects .title-chip, #wins .title-chip { margin-bottom: 12px; }
 #projects .section-hint { margin-bottom: 6px; text-wrap: pretty; }
 .grid--projects {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -240,7 +239,6 @@
 
 /* The module buttons and the quieter learning paths share a left edge. */
 #skills { --guide-space: clamp(56px, 8vw, 92px); }
-#skills .title-chip { margin-bottom: 12px; }
 #skills .module-grid {
   --rail: var(--guide-space);
   display: grid; gap: 14px; grid-template-columns: repeat(24, minmax(0, 1fr));
@@ -384,7 +382,6 @@
 
 /* Keep each percentage next to its track, including at narrow widths. */
 #learning .page-content { max-width: 960px; }
-#learning .title-chip, #certificates .title-chip { margin-bottom: 12px; text-wrap: balance; }
 .grid--learning { grid-template-columns: 1fr; gap: 14px; }
 .learning-card {
   display: grid; grid-template-columns: 1fr 32%; gap: 6px 32px; align-items: center;
