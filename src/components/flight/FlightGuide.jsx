@@ -36,6 +36,7 @@ export default function FlightGuide({ section }) {
     const scroller = canvas.closest(".site-scroll");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const projects = section === "projects";
+    const canHover = projects && matchMedia("(hover: hover)");
     const vertical = section === "skills" || section === "experience";
     const cards = projects ? [...track.querySelectorAll(".project-wrap")] : [];
     let surface;
@@ -67,9 +68,13 @@ export default function FlightGuide({ section }) {
       if (vertical) target.y = progress * Math.max(0, track.clientHeight - canvas.offsetHeight);
       if (cards.length) {
         // A disclosure can resize the track while its summary still has focus.
-        const focused = cards.find(card => card.matches(":focus-within") &&
-          card.getBoundingClientRect().bottom > 0 && card.getBoundingClientRect().top < scroller.clientHeight);
-        const card = selected || focused || cards[Math.round(progress * (cards.length - 1))];
+        const focused = cards.find(card => {
+          if (!card.matches(":focus-within")) return false;
+          const bounds = card.getBoundingClientRect();
+          return bounds.bottom > 0 && bounds.top < scroller.clientHeight;
+        });
+        const hovered = canHover.matches && cards.find(card => card.matches(":hover"));
+        const card = selected || focused || hovered || cards[Math.round(progress * (cards.length - 1))];
         target.x = card.offsetLeft + (card.offsetWidth - canvas.offsetWidth) / 2;
         target.y = card.offsetTop;
       }

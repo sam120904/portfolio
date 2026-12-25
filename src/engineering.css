@@ -91,7 +91,7 @@
 .project-body .tag { padding: 3px 8px; }
 .project-body .tag-row { gap: 6px; }
 .project-actions {
-  display: grid; align-self: start; align-items: start; line-height: 1.55;
+  display: grid; align-self: start; align-items: start; row-gap: 10px; line-height: 1.55;
   margin: 0 var(--inset) var(--inset); padding-top: 12px; border-top: 1px solid var(--edge);
 }
 .project-links {
@@ -262,6 +262,9 @@
   border-color: var(--primary); color: var(--primary); background: var(--wash);
 }
 #skills .skill-bubble:active { box-shadow: inset 0 0 0 1px var(--primary); }
+@media (min-width: 1221px) {
+  #skills .skill-group[data-size="5"] .skill-bubble { padding-inline: 6px; }
+}
 #skills .skill-group:focus-within { border-color: var(--accent); }
 #skills .learning-paths { margin: 28px 0 0 var(--guide-space); }
 #skills .learning-paths h3 {
