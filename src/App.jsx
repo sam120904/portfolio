@@ -289,19 +289,19 @@ export default function App() {
         </Page>
 
         <Page id="skills" title="Tech skills" index={3}>
-          {(index) => <>
+          {() => <>
             <p className="section-hint muted">{portfolio.copy.skillsIntro}</p>
             <div className="guide-track module-grid">
               <FlightGuide section="skills" />
               {portfolio.skills.map((group, i) => {
                 const Icon = moduleIcons[group.category] ?? Code2;
                 return (
-                  <article className="card skill-group pop" style={{ "--delay": i + 1 }} key={group.category}>
+                  <article className="card skill-group pop" data-size={group.items.length} style={{ "--delay": i + 1 }} key={group.category}>
                     <div className="module-heading">
                       <Icon size={22} aria-hidden="true" />
-                      <span>Module {String(i + 1).padStart(2, "0")}</span>
+                      <h3>{group.category}</h3>
+                      <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     </div>
-                    <h3>{group.category}</h3>
                     <div className="bubble-list">
                       {group.items.map(skill => (
                         <button type="button" className="skill-bubble" key={skill} onClick={event => {
@@ -316,9 +316,19 @@ export default function App() {
                 );
               })}
             </div>
-            <div className="legacy-skills pop" style={{ "--delay": index + 1 }}>
+            <div className="learning-paths pop" style={{ "--delay": 6 }}>
               <h3>Learning paths</h3>
-              <div className="grid grid--legacy">{portfolio.legacySkillGroups.map((group) => <article className="card legacy-skill-card" key={group.category}><h4>{group.category}</h4><p className="muted">{group.description}</p><div className="tag-row">{group.items.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div></article>)}</div>
+              <div className="path-grid">
+                {portfolio.legacySkillGroups.map(group => (
+                  <article key={group.category}>
+                    <h4>{group.category}</h4>
+                    <p className="muted">{group.description}</p>
+                    <div className="tag-row">
+                      {group.items.map(skill => <span className="tag" key={skill}>{skill}</span>)}
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </>}
         </Page>
