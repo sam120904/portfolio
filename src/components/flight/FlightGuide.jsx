@@ -66,7 +66,10 @@ export default function FlightGuide({ section }) {
       const target = { x: 0, y: 0 };
       if (vertical) target.y = progress * Math.max(0, track.clientHeight - canvas.offsetHeight);
       if (cards.length) {
-        const card = selected || cards[Math.round(progress * (cards.length - 1))];
+        // A disclosure can resize the track while its summary still has focus.
+        const focused = cards.find(card => card.matches(":focus-within") &&
+          card.getBoundingClientRect().bottom > 0 && card.getBoundingClientRect().top < scroller.clientHeight);
+        const card = selected || focused || cards[Math.round(progress * (cards.length - 1))];
         target.x = card.offsetLeft + (card.offsetWidth - canvas.offsetWidth) / 2;
         target.y = card.offsetTop;
       }
@@ -96,6 +99,7 @@ export default function FlightGuide({ section }) {
 
     const resize = new ResizeObserver(() => {
       surface = sizeCanvas(canvas, 2);
+      if (projects) trigger.refresh();
       position();
       paint();
     });

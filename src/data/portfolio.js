@@ -71,7 +71,11 @@ export const portfolio = {
       subtitle: "Real-time IoT cargo monitoring",
       stack: ["Flutter", "Firebase", "IoT", "Blynk"],
       year: "2025",
-      badge: "2nd Runner-Up",
+      result: "2nd Runner-Up",
+      highlights: [
+        { value: "98%", label: "transmission reliability" },
+        { value: "40%", label: "less manual verification time" },
+      ],
       bullets: [
         "Achieved 98% data transmission reliability with a real-time IoT cargo monitoring system tracking weight and GPS metrics.",
         "Cut manual verification time by 40% through an automated RFID-based clearance workflow.",
@@ -82,6 +86,7 @@ export const portfolio = {
     {
       name: "HyGrow",
       subtitle: "Smart Hydroponic Farm Management Platform",
+      related: { label: "AI repository", href: "https://github.com/sam120904/HyGrow_AI" },
       stack: ["CNN", "Hugging Face", "Gemini API", "React Native (Expo)", "Node.js", "Express.js", "Firebase", "ESP32", "GitHub Actions"],
       year: "2026",
       bullets: [
@@ -101,51 +106,51 @@ export const portfolio = {
       stack: ["Python", "YOLOv8", "Jupyter", "Computer Vision"],
       description:
         "Trained a YOLOv8 model for real-time object detection using Anaconda and Jupyter Notebook. Worked with a provided dataset to fine-tune the model — focused on understanding the ML pipeline end-to-end rather than just running pre-built scripts.",
-      badge: "Successfully Created ✓",
+      badge: "Completed",
       links: [{ label: "GitHub", href: "TODO: add YOLOv8 repository URL" }],
     },
     {
       name: "FoodSaver — Food Redistribution Platform",
+      shortName: "FoodSaver",
       subtitle: "Food redistribution web app",
       stack: ["Django", "Python", "HTML/CSS/JS", "SQLite"],
       description:
         "A Django full-stack web app connecting restaurants with surplus food to NGOs and volunteers. Features food safety compliance (FSSAI), volunteer management, real-time claim tracking, and an authenticated multi-role dashboard.",
-      badge: "Successfully Created ✓",
+      badge: "Completed",
       links: [{ label: "GitHub", href: "https://github.com/sam120904/food" }],
     },
     {
       name: "Neurowell — Mental Wellness App",
+      shortName: "NeuroWell",
       subtitle: "Mental health tracking application",
       stack: ["Flutter", "Firebase", "Gemini AI", "Blynk IoT"],
       description:
         "A Flutter web application with Firebase backend for mental health tracking. Includes Google Sign-In, Firestore data persistence, Gemini AI-powered insights, and biosensor integration via Blynk IoT.",
-      badge: "Successfully Created ✓",
+      badge: "Completed",
       links: [{ label: "GitHub", href: "https://github.com/sam120904/NeuroWell" }],
     },
   ],
   hackathons: [
     {
-      name: "Hackveda 2026",
+      name: "HackVeda 2026",
       result: "Winner",
-      details: "Hosted by IBM and AWS. The original portfolio also says it was held at IILM and describes a 24-hour full-stack sprint.",
-      legacyDescription: "Won first place at HackVeda, organized by IBM and AWS at IILM. Built a full-stack solution under 24 hours that impressed judges with its product thinking and rapid execution.",
+      details: "Won first place at IBM and AWS’s hackathon at IILM. Our full-stack solution impressed the judges with its product thinking and execution in under 24 hours.",
       tags: ["IBM", "AWS", "IILM", "24-hour sprint"],
       href: "https://www.linkedin.com/posts/samarth1209_hackveda26-hackathonlife-sleeplessbutworthit-activity-7423382382017323009-JT2f",
     },
     {
       name: "Hack Heist 2025",
       result: "2nd Runner-Up",
-      details: "Among 50+ teams. The original portfolio lists MIET as host and describes a 36-hour sprint.",
-      legacyDescription: "Secured 2nd Runner-Up at HackHeist, MIET. Competed against 50+ teams in a 36-hour sprint with an innovative approach combining frontend polish and backend reliability.",
+      details: "Competed against 50+ teams at MIET. In 36 hours, we paired a polished frontend with a reliable backend to earn a podium finish.",
       tags: ["MIET", "50+ teams", "36-hour sprint"],
       href: "https://www.linkedin.com/posts/vaibhavsh0120_hackheist2025-iot-flutter-activity-7313033546237911042-GAnj",
     },
   ],
   awards: [
-    { title: "AWS Academy Graduate: Cloud Developing", detail: "Feb 2026 · Amazon Web Services", href: "https://www.credly.com/badges/ad3fb9e5-1b0b-4aba-93be-c999114d59dc/public_url", label: "View Credly badge" },
-    { title: "AWS Academy Graduate: Cloud Foundations", detail: "Jul 2025 · Amazon Web Services", href: "https://www.credly.com/badges/cdab6edb-29a9-4036-9077-f4a0fba3eb93/public_url", label: "View Credly badge" },
-    { title: "Cyber Security and Privacy", detail: "IIT Madras (NPTEL) · Oct 2024", href: "https://www.linkedin.com/posts/samarth1209_cybersecurity-and-privacy-iit-madras-nptel-activity-7265309739658407936-DL4i", label: "View certificate post" },
-    { title: "Google TechSprint 2k25 Certificate", detail: "Certificate linked on the original portfolio", href: "https://credsverse.com/credentials/13561b3e-143b-4381-8cfc-6ed94d29a7fa" },
+    { title: "AWS Academy Graduate: Cloud Developing", issuer: "Amazon Web Services", date: "Feb 2026", href: "https://www.credly.com/badges/ad3fb9e5-1b0b-4aba-93be-c999114d59dc/public_url", label: "View Credly badge" },
+    { title: "AWS Academy Graduate: Cloud Foundations", issuer: "Amazon Web Services", date: "Jul 2025", href: "https://www.credly.com/badges/cdab6edb-29a9-4036-9077-f4a0fba3eb93/public_url", label: "View Credly badge" },
+    { title: "Cyber Security and Privacy", issuer: "IIT Madras (NPTEL)", date: "Oct 2024", href: "https://www.linkedin.com/posts/samarth1209_cybersecurity-and-privacy-iit-madras-nptel-activity-7265309739658407936-DL4i", label: "View certificate post" },
+    { title: "Google TechSprint 2k25 Certificate", href: "https://credsverse.com/credentials/13561b3e-143b-4381-8cfc-6ed94d29a7fa" },
   ],
   learningLog: [
     { title: "Data Structures in C++", detail: "Solving problems daily and building a strong DSA foundation.", progress: 35 },
@@ -167,7 +172,6 @@ export const portfolio = {
     skillsEyebrow: "Technical Stack",
     skillsOriginalHeading: "My Toolkit",
     skillsIntro: "Honest about where I am. Excited about where I'm headed.",
-    winsOriginalHeading: "The Trophy Room · Competition Wins",
     achievementsIntro: "10 hackathons, 2 podium finishes. Proof that I can ship under pressure.",
     projectsEyebrow: "Featured Projects",
     projectsOriginalHeading: "The Proof",

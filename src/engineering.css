@@ -1,4 +1,6 @@
 /* Project sheets share a drawing grid and engraved registration marks. */
+#projects .title-chip, #wins .title-chip { margin-bottom: 12px; }
+#projects .section-hint { margin-bottom: 6px; text-wrap: pretty; }
 .grid--projects {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: clamp(14px, 1.7vw, 24px);
@@ -7,8 +9,9 @@
 .project-wrap { grid-column: span 2; min-width: 0; }
 .project-wrap:nth-of-type(-n+2) { grid-column: span 3; }
 .project-card {
+  --inset: clamp(16px, 1.6vw, 22px);
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
   height: 100%;
   padding: 0;
@@ -17,28 +20,35 @@
   font-size: 15px;
   transition: background-color .3s, transform .24s, border-color .24s, box-shadow .24s;
 }
+/* A shared action row keeps the two summaries level as either panel expands. */
+@media (min-width: 761px) {
+  .project-wrap:nth-of-type(-n+2), .project-wrap:nth-of-type(-n+2) .project-card {
+    display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; height: auto;
+  }
+}
 .project-card:is(:hover, :focus-within) {
-  transform: translateY(-3px);
   border-color: var(--accent);
   box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 13%, transparent);
 }
 .blueprint, .degree-mark {
-  --grid-ink: color-mix(in srgb, var(--accent) 10%, transparent);
+  --grid-ink: color-mix(in srgb, var(--accent) 9%, transparent);
   color: var(--accent);
   background-color: color-mix(in srgb, var(--accent) 4%, var(--card));
   background-image: linear-gradient(var(--grid-ink) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px);
-  background-size: 16px 16px;
+    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px),
+    radial-gradient(ellipse, color-mix(in srgb, var(--energy) 8%, transparent), transparent 72%);
+  background-size: 16px 16px, 16px 16px, auto;
   background-position: center;
 }
 .blueprint {
   position: relative;
   display: grid;
   place-items: center;
-  height: clamp(158px, 14vw, 185px);
+  height: clamp(144px, 12vw, 164px);
   border-bottom: 1px solid var(--edge);
 }
-.blueprint::before {
+.project-wrap:nth-of-type(-n+2) .blueprint { height: clamp(152px, 14vw, 190px); }
+.blueprint::before, .degree-mark::before {
   content: ""; position: absolute; inset: 8px; pointer-events: none;
   background:
     linear-gradient(currentColor 0 0) top left / 11px 1px,
@@ -47,13 +57,16 @@
     linear-gradient(currentColor 0 0) bottom right / 1px 11px;
   background-repeat: no-repeat;
 }
-.blueprint svg { width: 96%; height: 100%; min-height: 0; max-width: 360px; transition: transform .38s ease; }
+.blueprint svg { width: 98%; height: 100%; min-height: 0; max-width: 374px; transition: transform .38s ease; }
 .project-card:is(:hover, :focus-within) .blueprint svg { transform: scale(1.035); }
 .blueprint .datum { stroke-width: .65; stroke-dasharray: 4 5; opacity: .5; }
 .blueprint .signal { stroke: var(--primary); stroke-width: 2; }
-.blueprint .leader { stroke-width: .9; }
-.blueprint text { fill: currentColor; stroke: none; font: 600 10px var(--mono); letter-spacing: .06em; }
-.sheet-id, .sheet-year, .project-badge, .degree-years {
+.blueprint .facet { fill: currentColor; fill-opacity: .09; }
+.blueprint .trace { stroke-width: 1; opacity: .58; }
+.blueprint .leader { stroke-width: 1; }
+.blueprint .pin { fill: var(--primary); stroke: none; }
+.blueprint text { fill: currentColor; stroke: none; font: 600 11px var(--mono); letter-spacing: .055em; }
+.sheet-id, .sheet-year, .project-badge {
   font: 600 11px/1.5 var(--mono);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -62,28 +75,105 @@
 .sheet-id, .sheet-year { position: absolute; z-index: 1; }
 .sheet-id { left: 17px; top: 15px; }
 .sheet-year { right: 17px; bottom: 15px; color: var(--muted); }
-.project-body { display: flex; flex-direction: column; gap: 14px; padding: clamp(17px, 2vw, 26px); }
+.project-body, .project-actions { container-type: inline-size; }
+.project-body { display: flex; flex-direction: column; gap: 14px; padding: var(--inset) var(--inset) 14px; line-height: 1.55; }
 .project-body h3, .project-body p { margin: 0; }
-.project-heading { font-size: clamp(21px, 1.9vw, 27px); }
-.project-body .project-subtitle { margin-top: -8px; }
-.project-notes { margin-top: auto; border-top: 1px solid var(--edge); }
+.project-title, .project-highlights, .project-badge, .project-status {
+  display: flex; gap: 6px; align-items: center;
+}
+.project-title { justify-content: space-between; flex-wrap: wrap; }
+.project-heading { font-size: clamp(22px, 6.4cqi, 31px); text-wrap: balance; }
+.project-body .project-subtitle { margin-top: -10px; text-wrap: pretty; }
+.project-highlights { flex-wrap: wrap; gap: 5px 16px; font-size: 13px; }
+.project-highlights strong { color: var(--primary); font: 600 18px/1.2 var(--display); }
+.project-status { color: var(--muted); font: 500 12px/1.5 var(--mono); }
+.project-status svg { color: var(--accent); }
+.project-body .tag { padding: 3px 8px; }
+.project-body .tag-row { gap: 6px; }
+.project-actions {
+  display: grid; align-self: start; align-items: start; line-height: 1.55;
+  margin: 0 var(--inset) var(--inset); padding-top: 12px; border-top: 1px solid var(--edge);
+}
+.project-links {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  min-height: 44px; gap: 4px 18px;
+}
+.project-actions a, .evidence-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px;
+}
+.project-links .button { padding: 8px 14px; }
+.project-notes { min-width: 0; }
 .project-notes summary {
-  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-  padding-top: 10px; min-height: 46px; color: var(--primary); font-weight: 600; list-style: none;
+  display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 14px;
+  min-height: 44px; color: var(--primary); font-weight: 600; list-style: none;
 }
 .project-notes summary::-webkit-details-marker { display: none; }
 .project-notes summary svg { transition: transform .22s; }
 .project-notes[open] summary svg { transform: rotate(180deg); }
-.project-notes ul { margin: 8px 0 0; }
-.project-links {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  min-height: 44px; gap: 4px 10px;
+.project-notes ul { margin: 12px 0 0; padding-left: 1em; }
+.project-notes li { margin: 0; text-wrap: pretty; }
+.project-notes li + li { margin-top: 8px; }
+@container (min-width: 375px) {
+  .project-links:has(+ details), .project-notes { grid-area: 1 / 1; }
+  .project-links:has(+ details) { justify-self: start; z-index: 1; }
+  .project-notes summary { width: fit-content; margin-left: auto; }
 }
-.project-links a, .evidence-link {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px;
+@container (width < 375px) {
+  .project-links:has(+ details) { justify-content: flex-start; }
+  .project-notes summary { justify-content: space-between; }
+  .project-title { gap: 8px 14px; }
+  .project-body .project-subtitle { margin-top: -6px; }
 }
-.project-links .button { padding: 8px 14px; }
-.win-card .tag-row + .evidence-link { margin-top: 10px; }
+@media (min-width: 761px) and (max-height: 820px) {
+  #projects { padding-top: calc(var(--bar) + 24px + env(safe-area-inset-top)); }
+  #projects .project-wrap:nth-of-type(-n+2) .blueprint { height: 152px; }
+  #projects .project-card { --inset: 16px; }
+}
+@container (min-width: 220px) and (max-width: 374px) {
+  .project-wrap:first-of-type .project-links, .project-wrap:first-of-type .project-notes { grid-area: 1 / 1; }
+  .project-wrap:first-of-type .project-links { justify-self: start; z-index: 1; }
+  .project-wrap:first-of-type summary { width: fit-content; margin-left: auto; }
+}
+
+/* Results and supporting evidence */
+.win-card {
+  display: flex; flex-direction: column; align-items: start;
+  border-top: 3px solid var(--accent); padding-block: clamp(18px, 1.6vw, 24px) 12px;
+}
+.win-card:first-child { border-top-color: var(--trim); }
+.win-result {
+  display: flex; gap: 10px; align-items: center; margin-bottom: 12px;
+  font: 600 15px/1.4 var(--mono); color: var(--accent);
+}
+.win-card:first-child .win-result { color: color-mix(in srgb, var(--trim) 42%, var(--text)); }
+.win-card h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.win-card .muted { font-size: 15px; text-wrap: pretty; }
+.win-card .tag-row { margin-top: auto; margin-bottom: 8px; }
+.badge-list {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  margin-top: 32px; border-top: 1px solid var(--edge); padding-top: 22px;
+}
+.badge-list article {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-content: start;
+}
+.badge-list svg { color: var(--primary); }
+.badge-list h3 { font-size: 18px; margin-bottom: 0; text-wrap: balance; }
+.badge-list small { display: block; margin-top: 6px; color: var(--muted); font: 400 14px/1.5 Inter, sans-serif; letter-spacing: 0; }
+.badge-list span, .badge-list a { grid-column: 2; justify-self: start; }
+.badge-list span { color: var(--muted); font: 500 13px/1.5 var(--mono); }
+@media (min-width: 981px) {
+  .badge-list article { grid-row: span 3; grid-template-rows: subgrid; }
+  .badge-list small { margin-top: auto; padding-top: 6px; }
+  .badge-list h3 { display: flex; flex-direction: column; }
+}
+@media (max-width: 980px) {
+  .badge-list { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+  .badge-list article + article { border-top: 1px solid var(--edge); padding-top: 18px; }
+}
+@media (min-width: 650px) and (max-width: 980px) {
+  .badge-list article { grid-template-columns: auto 1fr auto; }
+  .badge-list a { grid-column: 3; grid-row: 1 / 3; align-self: center; }
+}
 .grid--certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .certificate-card { display: flex; flex-direction: column; align-items: flex-start; }
 .certificate-card .evidence-link { margin-top: auto; }
@@ -266,11 +356,25 @@
   #experience .position-heading p { font-size: 15px; text-wrap: pretty; }
   #experience .position-card ul { font-size: 14px; }
 }
-.education-card { display: grid; grid-template-columns: minmax(120px, 22%) 1fr; align-items: stretch; padding: 0; overflow: hidden; }
-.degree-mark { display: grid; place-items: center; border-right: 1px solid var(--edge); }
-.education-card > div:last-child { padding: clamp(22px, 4vw, 48px); }
-.degree-years { font-size: 14px; }
-.campus-location { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--muted); }
+
+/* Education */
+#education .page-content { max-width: 936px; }
+.education-card { display: grid; grid-template-columns: 24% 1fr; padding: 0; overflow: hidden; }
+.degree-mark { position: relative; display: grid; place-items: center; border-right: 1px solid var(--edge); }
+.degree-mark svg {
+  box-sizing: content-box; padding: clamp(12px, 2vw, 26px);
+  border: 1px solid currentColor; border-radius: 50%; background: var(--card);
+  outline: 1px dashed currentColor; outline-offset: 6px;
+}
+.degree-details { padding: clamp(22px, 3.5vw, 46px); }
+.degree-details h3 { font-size: clamp(24px, 3vw, 38px); text-wrap: balance; }
+.degree-details p { color: var(--muted); font-size: clamp(16px, 1.5vw, 20px); text-wrap: pretty; }
+.degree-meta {
+  display: flex; flex-wrap: wrap; gap: 12px 30px; border-top: 1px solid var(--edge);
+  padding-top: 18px; font: 500 14px/1.5 var(--mono);
+}
+.degree-meta span { display: flex; align-items: center; gap: 9px; }
+.degree-meta svg { color: var(--primary); }
 
 /* Contact details remain readable without following a link. */
 .contact-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 68px); padding: clamp(22px, 4vw, 54px); }
@@ -290,6 +394,12 @@
 @media (max-width: 1100px) {
   .grid--projects .project-wrap { grid-column: span 3; }
 }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .grid--projects .project-wrap:last-child { grid-column: 1 / -1; }
+  .project-wrap:last-child .project-card { grid-template-columns: 37% 1fr; grid-template-rows: 1fr auto; }
+  .project-wrap:last-child .blueprint { grid-row: span 2; height: auto; border: 0; border-right: 1px solid var(--edge); }
+  .project-wrap:last-child .project-heading { font-size: 23px; }
+}
 @media (max-width: 850px) {
   .contact-card { grid-template-columns: minmax(0, 1fr); }
   .contact-directory { border-top: 1px solid var(--edge); }
@@ -297,8 +407,10 @@
 @media (max-width: 760px) {
   .grid--projects .project-wrap { grid-column: 1 / -1; }
   .grid--certificates { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .education-card { grid-template-columns: minmax(0, 1fr); }
-  .degree-mark { min-height: 104px; border-right: 0; border-bottom: 1px solid var(--edge); }
+  .education-card { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 18px; }
+  .degree-mark { width: 68px; height: 68px; border: 1px solid var(--edge); border-radius: 4px; }
+  .degree-mark svg { width: 35px; height: 35px; padding: 0; border: 0; background: none; outline: none; }
+  .degree-details { padding: 0; }
 }
 @media (max-width: 420px) {
   .contact-link { gap: 9px; font-size: 13px; }

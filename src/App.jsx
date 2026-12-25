@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowDown, ArrowUpRight, Braces, BrainCircuit, Cloud, Code2, Database, Download,
-  Github, GraduationCap, Linkedin, Mail, MapPin, PanelsTopLeft, Phone, Server,
+  ArrowDown, ArrowUpRight, Braces, BrainCircuit, CalendarDays, Cloud, Code2, Database, Download,
+  Github, GraduationCap, Linkedin, Mail, MapPin, Medal, PanelsTopLeft, Phone, Server, ShieldCheck, Trophy,
 } from "lucide-react";
 import ProjectCard from "./components/ProjectCard";
 import { portfolio } from "./data/portfolio";
@@ -344,41 +344,48 @@ export default function App() {
         </Page>
 
         <Page id="wins" title="Wins and badges" index={5}>
-          {(index) => <>
-            <h3 className="legacy-heading pop" style={{ "--delay": index }}>{portfolio.copy.winsOriginalHeading}</h3>
-            <p className="section-hint muted pop" style={{ "--delay": index }}>{portfolio.copy.achievementsIntro}</p>
+          {() => <>
+            <p className="section-hint muted pop" style={{ "--delay": 1 }}>{portfolio.copy.achievementsIntro}</p>
             <div className="grid grid--wins">
-              {portfolio.hackathons.map((win, i) => <article className="card win-card pop" key={win.name} style={{ "--delay": index + i + 1 }}>
-                <span className="win-icon" aria-hidden="true">{i === 0 ? "🏆" : "🥉"}</span>
-                <p className="win-result">{win.result}</p><h3>{win.name}</h3><p>{win.details}</p><p className="muted">{win.legacyDescription}</p>
-                <div className="tag-row">{win.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
-                <EvidenceLink item={win}>View result</EvidenceLink>
-              </article>)}
-              <article className="card win-card pop" style={{ "--delay": index + 3 }}>
-                <span className="win-icon" aria-hidden="true">☁️</span><h3>AWS Academy Graduate</h3>
-                {portfolio.awards.slice(0, 2).map(award => (
-                  <div key={award.title}>
-                    <p className="muted">{award.title} · {award.detail}</p>
+              {portfolio.hackathons.map((win, i) => {
+                const Icon = win.result === "Winner" ? Trophy : Medal;
+                return (
+                  <article className="card win-card pop" key={win.name} style={{ "--delay": i + 1 }}>
+                    <p className="win-result"><Icon size={24} aria-hidden="true" />{win.result}</p>
+                    <h3>{win.name}</h3>
+                    <p className="muted">{win.details}</p>
+                    <div className="tag-row">{win.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
+                    <EvidenceLink item={win}>View result</EvidenceLink>
+                  </article>
+                );
+              })}
+            </div>
+            <div className="badge-list pop" style={{ "--delay": 3 }}>
+              {portfolio.awards.slice(0, 3).map(award => {
+                const Icon = award.issuer === "Amazon Web Services" ? Cloud : ShieldCheck;
+                return (
+                  <article key={award.title}>
+                    <Icon size={21} aria-hidden="true" />
+                    <h3>{award.title}<small>{award.issuer}</small></h3>
+                    <span>{award.date}</span>
                     <EvidenceLink item={award}>{award.label}</EvidenceLink>
-                  </div>
-                ))}
-              </article>
-              <article className="card win-card pop" style={{ "--delay": index + 4 }}>
-                <span className="win-icon" aria-hidden="true">🔐</span><h3>{portfolio.awards[2].title}</h3><p className="muted">{portfolio.awards[2].detail}</p>
-                <EvidenceLink item={portfolio.awards[2]}>{portfolio.awards[2].label}</EvidenceLink>
-              </article>
+                  </article>
+                );
+              })}
             </div>
           </>}
         </Page>
 
         <Page id="education" title="Education" index={6}>
-          {(index) => <article className="card education-card pop" style={{ "--delay": index + 1 }}>
-            <div className="degree-mark"><GraduationCap size={56} strokeWidth={1.35} aria-hidden="true" /></div>
-            <div>
-              <p className="degree-years">{portfolio.identity.educationYears}</p>
-              <h3>{portfolio.identity.college}</h3>
-              <p>{portfolio.identity.degree}</p>
-              <p className="campus-location"><MapPin size={16} aria-hidden="true" />Ghaziabad, India</p>
+          {() => <article className="card education-card pop" style={{ "--delay": 1 }}>
+            <div className="degree-mark"><GraduationCap size={68} strokeWidth={1.35} aria-hidden="true" /></div>
+            <div className="degree-details">
+              <h3>{portfolio.identity.degree}</h3>
+              <p>{portfolio.identity.college}</p>
+              <div className="degree-meta">
+                <span><CalendarDays size={17} aria-hidden="true" />{portfolio.identity.educationYears}</span>
+                <span><MapPin size={17} aria-hidden="true" />Ghaziabad, India</span>
+              </div>
             </div>
           </article>}
         </Page>
@@ -403,7 +410,7 @@ export default function App() {
               {portfolio.awards.map((award, i) => (
                 <article className="card certificate-card pop" key={award.title} style={{ "--delay": index + i + 1 }}>
                   <h3>{award.title}</h3>
-                  <p className="muted">{award.detail}</p>
+                  <p className="muted">{award.issuer} {award.date}</p>
                   <EvidenceLink item={award}>{award.label ?? "View credential"}</EvidenceLink>
                 </article>
               ))}
