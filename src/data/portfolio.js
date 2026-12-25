@@ -5,8 +5,12 @@ export const portfolio = {
     degree: "B.Tech in Computer Science and Engineering",
     college: "Inderaprastha Engineering College",
     educationYears: "2023–2027",
-    summary:
-      "Computer Science undergraduate (B.Tech, 2027) and AI Engineer Trainee with hands-on experience in machine learning, computer vision, LLM integration and MCP (Model Context Protocol) servers and plugins. Full-stack and backend developer using React, Next.js, Node.js, Django and PostgreSQL. Two-time hackathon winner seeking AI/ML and software development internships.",
+    summary: [
+      "I’m an AI Engineer Trainee and full-stack developer.",
+      "I work on machine learning, computer vision and LLM integration. I also build Model Context Protocol (MCP) servers and plugins.",
+      "I use React and Next.js for interfaces, with Node.js, Django and PostgreSQL on the backend.",
+      "I’m a two-time hackathon winner seeking AI/ML and software development internships.",
+    ],
     tagline: "Building the future, one commit at a time.",
     legacyTagline: "Turning ideas into shipped products with speed and purpose.",
     availability: "Open to Internships & Collaborations",
@@ -20,10 +24,10 @@ export const portfolio = {
     { label: "LeetCode", value: "leetcode.com/u/samarthxx", href: "https://leetcode.com/u/samarthxx/" },
   ],
   stats: [
-    { value: 98, suffix: "%", label: "IoT data transmission reliability" },
-    { value: 40, suffix: "%", label: "less manual verification" },
-    { value: 27, suffix: "", label: "API route handlers" },
-    { value: 2, suffix: "×", label: "hackathon podiums" },
+    { value: 98, suffix: "%", label: "IoT data transmission reliability", source: "CargoGuardian" },
+    { value: 40, suffix: "%", label: "less manual verification time", source: "CargoGuardian" },
+    { value: 27, suffix: "", label: "API route handlers", source: "AlgoBorne" },
+    { value: 2, suffix: "×", label: "hackathon podiums", source: "HackVeda & Hack Heist" },
   ],
   legacyStats: [
     { value: "10+", label: "Hackathons" },

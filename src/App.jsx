@@ -69,21 +69,52 @@ function usePageReveal(id) {
   return visible;
 }
 
-function CountUp({ metric, active }) {
-  const [count, setCount] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? metric.value : 0);
+function ImpactStats() {
+  const panel = useRef(null);
+  const [progress, setProgress] = useState(1);
+
   useEffect(() => {
-    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const started = performance.now();
+    const element = panel.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame;
-    function tick(now) {
-      const progress = Math.min(1, (now - started) / 1100);
-      setCount(Math.round(metric.value * progress));
-      if (progress < 1) frame = requestAnimationFrame(tick);
+    function finish() {
+      cancelAnimationFrame(frame);
+      setProgress(1);
     }
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active, metric.value]);
-  return <><b className="stat-value">{count}{metric.suffix}</b><span>{metric.label}</span></>;
+    // The panel can remain visible after the navigation moves to Experience.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || motion.matches) {
+        finish();
+        return;
+      }
+      const started = performance.now();
+      function tick(now) {
+        const fraction = Math.min(1, Math.max(0, now - started) / 1100);
+        setProgress(fraction);
+        if (fraction < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }, { root: element.closest(".site-scroll") });
+    observer.observe(element);
+    motion.addEventListener("change", finish);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", finish);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={panel} className="card stats-card pop" role="group" aria-label="Project impact and results" style={{ "--delay": 2 }}>
+      {portfolio.stats.map(metric => (
+        <div className="stat" key={metric.label}>
+          <span className="stat-source">{metric.source}</span>
+          <b className="stat-value" aria-hidden="true">{Math.round(metric.value * progress)}{metric.suffix}</b>
+          <span><span className="sr-only">{metric.value}{metric.suffix} </span>{metric.label}</span>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 const moduleIcons = {
@@ -123,7 +154,6 @@ export default function App() {
   const [replay, setReplay] = useState(0);
   const petalsControllerRef = useRef(null);
   const heroVisible = usePageReveal("home");
-  const aboutVisible = activePage === "about";
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -220,20 +250,23 @@ export default function App() {
         </section>
 
         <Page id="about" title="About me" index={1}>
-          {(index) => <>
+          {() => <>
             <div className="grid grid--about">
-              <article className="card pop" style={{ "--delay": index }}>
-                <p>{portfolio.identity.summary}</p>
-                <p className="muted">{portfolio.identity.degree}, graduating 2027.</p>
-                <p className="muted">{portfolio.identity.tagline}</p>
+              <article className="card about-bio pop" style={{ "--delay": 1 }}>
+                {portfolio.identity.summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <p className="about-degree">
+                  <GraduationCap size={21} aria-hidden="true" />
+                  <span>{portfolio.identity.degree} · Class of 2027</span>
+                </p>
               </article>
-              <div className="card stats-card pop" style={{ "--delay": index + 1 }} aria-label="Project impact statistics">
-                {portfolio.stats.map((metric) => <div className="stat" key={metric.label}><CountUp key={`${metric.label}-${activePage}`} metric={metric} active={aboutVisible} /></div>)}
-              </div>
+              <ImpactStats />
             </div>
-            <p className="legacy-stats muted pop" style={{ "--delay": index + 2 }}>
-              Original site stats: {portfolio.legacyStats.map((stat) => `${stat.value} ${stat.label}`).join(" · ")}
-            </p>
+            <div className="about-footer pop" style={{ "--delay": 3 }}>
+              <p>{portfolio.identity.tagline}</p>
+              <ul aria-label="Earlier portfolio statistics">
+                {portfolio.legacyStats.map(stat => <li key={stat.label}><strong>{stat.value}</strong> {stat.label}</li>)}
+              </ul>
+            </div>
           </>}
         </Page>
 
