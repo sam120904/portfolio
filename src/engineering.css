@@ -150,18 +150,56 @@
 .skill-group h3 { margin: 16px 0; font-size: 21px; }
 .skill-group .skill-bubble { padding-inline: 11px; font-size: 13px; text-align: left; }
 .skill-group:focus-within { border-color: var(--accent); }
-.speech-list::before {
-  position: absolute; top: 35px; bottom: 35px; left: var(--rail); width: 1px; content: "";
-  background: linear-gradient(var(--primary), var(--edge));
+
+/* The rail and both markers share the company heading's center line. */
+#experience .timeline {
+  --inset: clamp(20px, 2vw, 30px);
+  --heading-height: 32px;
+  --marker: calc(var(--inset) + var(--heading-height) / 2);
+  --interval: 22px;
+  display: grid; gap: var(--interval);
 }
-.speech-card { position: relative; border-left: 2px solid var(--primary); }
-.speech-card::before {
-  content: ""; position: absolute; left: -7px; top: 33px; width: 12px; height: 12px;
-  border-radius: 50%; background: var(--primary); border: 2px solid var(--card);
+#experience .position-card {
+  position: relative; display: grid; grid-template-columns: 29% minmax(0, 1fr);
+  padding: var(--inset);
+}
+#experience .position-card::before {
+  content: ""; position: absolute; top: var(--marker); left: -1px;
+  transform: translate(-50%, -50%); box-sizing: border-box; width: 16px; height: 16px;
+  border-radius: 50%; border: 3px solid var(--card); background: var(--primary);
   box-shadow: 0 0 0 1px var(--primary);
 }
-.experience-heading p { margin: 5px 0 0; color: var(--muted); font-weight: 500; }
-.speech-card ul { border-top: 1px solid var(--edge); padding-top: 10px; }
+#experience .position-card:not(:last-child)::after {
+  content: ""; position: absolute; left: -1px; top: calc(var(--marker) + 8px);
+  height: calc(100% + var(--interval) - 14px); width: 2px; transform: translateX(-50%);
+  background: linear-gradient(var(--primary), var(--trim));
+}
+#experience .position-heading { padding-right: var(--inset); }
+#experience .position-heading h3 {
+  margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: var(--heading-height);
+}
+#experience .position-heading p {
+  margin: 8px 0 14px; font: 500 17px/1.45 var(--display); color: var(--muted); text-wrap: balance;
+}
+#experience .position-heading span { font: 500 13px/1.5 var(--mono); color: var(--primary); }
+#experience .position-card ul {
+  margin: 0; padding-left: calc(var(--inset) + 1em);
+  border-left: 1px solid var(--edge); line-height: 1.55;
+}
+#experience .position-card li { margin: 0; padding-left: 3px; text-wrap: pretty; }
+#experience .position-card li + li { margin-top: 10px; }
+@media (max-width: 960px) {
+  #experience .position-card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #experience .position-heading { padding: 0; }
+  #experience .position-heading p { margin: 3px 0 5px; }
+  #experience .position-card ul { border: 0; border-top: 1px solid var(--edge); padding: 13px 0 0 1em; }
+}
+@media (max-width: 700px) {
+  #experience .timeline { --rail: 36px; --inset: 16px; --heading-height: 27px; --interval: 16px; }
+  #experience .position-card::before { width: 14px; height: 14px; border-width: 2px; }
+  #experience .position-heading p { font-size: 15px; text-wrap: pretty; }
+  #experience .position-card ul { font-size: 14px; }
+}
 .education-card { display: grid; grid-template-columns: minmax(120px, 22%) 1fr; align-items: stretch; padding: 0; overflow: hidden; }
 .degree-mark { display: grid; place-items: center; border-right: 1px solid var(--edge); }
 .education-card > div:last-child { padding: clamp(22px, 4vw, 48px); }
@@ -196,13 +234,11 @@
   .module-grid, .grid--certificates { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .education-card { grid-template-columns: minmax(0, 1fr); }
   .degree-mark { min-height: 104px; border-right: 0; border-bottom: 1px solid var(--edge); }
-  .experience-heading { gap: 5px; }
-  .experience-heading p, .speech-card li { font-size: 14px; }
 }
 @media (max-width: 420px) {
   .contact-link { gap: 9px; font-size: 13px; }
   .contact-card { padding: 17px; }
-  .speech-list, .module-grid { --rail: 36px; }
+  .module-grid { --rail: 36px; }
   .module-heading { font-size: 10px; }
   .skill-group h3 { font-size: 18px; }
   .skill-group .skill-bubble { font-size: 12px; }

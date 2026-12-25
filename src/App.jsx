@@ -271,15 +271,21 @@ export default function App() {
         </Page>
 
         <Page id="experience" title="Work experience" index={2}>
-          {(index) => <div className="speech-list guide-track"><FlightGuide section="experience" />
-            {portfolio.experience.map((role, i) => <article className="card speech-card pop" key={role.company} style={{ "--delay": index + i }}>
-              <div className="experience-heading">
-                <div><h3>{role.company}</h3><p>{role.role}</p></div>
-                <span>{role.period}</span>
-              </div>
-              <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-            </article>)}
-          </div>}
+          {() => (
+            <div className="timeline guide-track">
+              <FlightGuide section="experience" />
+              {portfolio.experience.map((role, i) => (
+                <article className="card position-card pop" key={role.company} style={{ "--delay": i + 1 }}>
+                  <div className="position-heading">
+                    <h3>{role.company}</h3>
+                    <p>{role.role}</p>
+                    <span>{role.period}</span>
+                  </div>
+                  <ul>{role.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+                </article>
+              ))}
+            </div>
+          )}
         </Page>
 
         <Page id="skills" title="Tech skills" index={3}>
