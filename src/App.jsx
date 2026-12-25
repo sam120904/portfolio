@@ -181,20 +181,33 @@ export default function App() {
   useEffect(() => {
     const root = pageRoot.current;
     if (!root) return undefined;
-    const targets = root.querySelectorAll(".page");
-    const initialPage = [...targets].find(target => `#${target.id}` === window.location.hash);
+    const targets = [...root.querySelectorAll(".page")];
+    const initialPage = targets.find(target => `#${target.id}` === window.location.hash);
     initialPage?.scrollIntoView({ behavior: "instant" });
-    // A section entering at the bottom must not replace the section at the centre.
-    const observer = new IntersectionObserver(() => {
+    function updateCurrentPage() {
       const middle = root.getBoundingClientRect().top + root.clientHeight / 2;
-      const current = [...targets].find((target) => {
+      const current = targets.find((target) => {
         const bounds = target.getBoundingClientRect();
         return bounds.top <= middle && bounds.bottom > middle;
       });
       if (current) setActivePage(current.id);
-    }, { root, threshold: [0, .1, .25, .5, .75, 1] });
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    }
+    // Observe a narrow band at the centre. Visibility ratios can miss a
+    // crossing entirely when both neighbouring sections exceed the viewport.
+    let observer;
+    const resize = new ResizeObserver(() => {
+      observer?.disconnect();
+      const inset = Math.max(0, Math.floor(root.clientHeight / 2) - 1);
+      observer = new IntersectionObserver(updateCurrentPage, {
+        root, rootMargin: `-${inset}px 0px`,
+      });
+      targets.forEach(target => observer.observe(target));
+    });
+    resize.observe(root);
+    return () => {
+      resize.disconnect();
+      observer?.disconnect();
+    };
   }, []);
 
   return (

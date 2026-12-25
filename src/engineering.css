@@ -44,6 +44,7 @@
   position: relative;
   display: grid;
   place-items: center;
+  overflow: clip;
   height: clamp(144px, 12vw, 164px);
   border-bottom: 1px solid var(--edge);
 }
@@ -129,10 +130,13 @@
   #projects .project-wrap:nth-of-type(-n+2) .blueprint { height: 152px; }
   #projects .project-card { --inset: 16px; }
 }
-@container (min-width: 220px) and (max-width: 374px) {
-  .project-wrap:first-of-type .project-links, .project-wrap:first-of-type .project-notes { grid-area: 1 / 1; }
-  .project-wrap:first-of-type .project-links { justify-self: start; z-index: 1; }
-  .project-wrap:first-of-type summary { width: fit-content; margin-left: auto; }
+/* Only pack a single link beside its summary when cards stack vertically. */
+@media (max-width: 760px) {
+  @container (220px <= width < 375px) {
+    .project-wrap:first-of-type .project-links, .project-wrap:first-of-type .project-notes { grid-area: 1 / 1; }
+    .project-wrap:first-of-type .project-links { justify-self: start; z-index: 1; }
+    .project-wrap:first-of-type summary { width: fit-content; margin-left: auto; }
+  }
 }
 
 /* Results and supporting evidence */
