@@ -1,13 +1,15 @@
 import { useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { duration, renderFlight, sizeCanvas } from "./cinematic";
 
 export default function FlightIntro({ sequence, onFinish }) {
   const overlay = useRef(null);
-  const canvas = useRef(null);
+  const video = useRef(null);
+  const progress = useRef(null);
 
   useLayoutEffect(() => {
+    const player = video.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
     const skip = () => onFinish(sequence);
     const onKey = event => {
       if (event.key === "Escape") skip();
@@ -18,48 +20,41 @@ export default function FlightIntro({ sequence, onFinish }) {
       if (event.type === "focusin" && overlay.current?.contains(event.target)) return;
       skip();
     };
-    // Leave room for the timeline to catch up after slow rendering frames.
-    const timer = window.setTimeout(skip, duration * 2 * 1000);
-    const clock = { seconds: 0 };
-    let surface;
-    const paint = () => {
-      if (surface?.w && surface.h) renderFlight(surface, clock.seconds);
+    // Exit on a stalled connection, without putting a time limit on a playing clip.
+    let timer = window.setTimeout(skip, 5000);
+    let lastTime = 0;
+    const updateProgress = () => {
+      if (player.currentTime <= lastTime || !Number.isFinite(player.duration)) return;
+      lastTime = player.currentTime;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(skip, 5000);
+      progress.current.style.transform = `scaleX(${lastTime / player.duration})`;
     };
-    const resize = () => {
-      surface = sizeCanvas(canvas.current);
-      if (!surface) skip();
-      else paint();
+    const finish = () => {
+      window.clearTimeout(timer);
+      overlay.current.classList.add("is-finishing");
+      timer = window.setTimeout(() => onFinish(sequence, true), 300);
     };
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas.current);
-    resize();
-
-    const animation = gsap.context(() => {
-      gsap.timeline({ onComplete: () => onFinish(sequence, true) })
-        .to(clock, { seconds: duration, duration, ease: "none", onUpdate: paint }, 0)
-        .to(".flight-greeting", { opacity: 1, y: 0, duration: .31, ease: "power2.out" }, 1.69)
-        .to(".flight-greeting", { opacity: 0, y: -8, duration: .24 }, 3.54)
-        .to(".flight-progress", { scaleX: 1, duration: 5.55, ease: "none" }, 0)
-        .to(".shock-front", { opacity: .95, scale: 1, duration: .57, ease: "power2.in" }, 5.52)
-        .to(overlay.current, { opacity: 0, duration: .6, ease: "power2.inOut" }, 5.85);
-    }, overlay);
     try {
       sessionStorage.setItem("portfolio-flight-seen", "true");
     } catch {
       // Explicit playback also works with session storage disabled.
     }
-    const listeners = new AbortController();
-    const options = { signal: listeners.signal };
+    player.addEventListener("timeupdate", updateProgress, options);
+    player.addEventListener("ended", finish, options);
+    player.addEventListener("error", skip, options);
     document.addEventListener("keydown", onKey, options);
     document.addEventListener("focusin", onInteraction, options);
     document.addEventListener("visibilitychange", skip, options);
     window.addEventListener("wheel", skip, { ...options, passive: true });
     window.addEventListener("touchmove", onInteraction, { ...options, passive: true });
     motion.addEventListener("change", skip, options);
+    player.play().catch(() => {
+      if (!listeners.signal.aborted) skip();
+    });
     return () => {
       listeners.abort();
-      observer.disconnect();
-      animation.revert();
+      player.pause();
       window.clearTimeout(timer);
     };
   }, [onFinish, sequence]);
@@ -69,10 +64,9 @@ export default function FlightIntro({ sequence, onFinish }) {
       event.stopPropagation();
       onFinish(sequence);
     }}>
-      <canvas className="flight-screen" ref={canvas} aria-hidden="true" />
-      <div className="shock-front" aria-hidden="true" />
-      <p className="flight-greeting">Hey! Welcome to Samarth's workspace.</p>
-      <div className="flight-progress" aria-hidden="true" />
+      <video ref={video} className="flight-screen" src="/Samarth-Workspace.mp4"
+        muted playsInline disablePictureInPicture aria-label="Hey! Welcome to Samarth’s workspace." />
+      <div ref={progress} className="flight-progress" aria-hidden="true" />
       <button className="button boot-skip" type="button">Skip intro</button>
     </div>
   );

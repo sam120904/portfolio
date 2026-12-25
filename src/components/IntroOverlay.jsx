@@ -20,8 +20,7 @@ const AUDIO_VOLUME = 0.4;
 
 export default function IntroOverlay({ replay }) {
   const [played, setPlayed] = useState(() => {
-    const start = document.documentElement.dataset.boot;
-    const run = start && performance.now() - Number(start) < 2200 &&
+    const run = document.documentElement.hasAttribute("data-boot") &&
       !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     return run ? -1 : 0;
   });

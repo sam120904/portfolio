@@ -21,7 +21,7 @@
     try {
       if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
           !sessionStorage.getItem("portfolio-flight-seen")) {
-        document.documentElement.dataset.boot = String(performance.now());
+        document.documentElement.dataset.boot = "";
       }
     } catch {
       // Go directly to the portfolio when session storage is blocked.
@@ -29,7 +29,8 @@
   </script>
   <style>
     html { background: #D9DCE0; }
-    html[data-theme="dark"], html[data-boot] { background: #070d17; }
+    html[data-theme="dark"] { background: #070d17; }
+    html[data-boot] { background: #000; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
