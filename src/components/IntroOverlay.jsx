@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import FlightIntro from "./flight/FlightIntro";
 import { Github, Linkedin, Volume2, VolumeX } from "lucide-react";
-import { portfolio } from "../data/portfolio";
 
-export function ProfileLinks() {
+
+export function ProfileLinks({ portfolio }) {
   return (
     <div className="profile-links">
       {portfolio.contact.filter(({ label }) => ["LinkedIn", "GitHub"].includes(label)).map(({ label, href }) => (

@@ -94,13 +94,14 @@ const skills = {
 
 const previews = { reactor: 2.17, lasers: 1.56, duel: 2.24, shield: 1.57, scan: 1.9, salute: 2.35 };
 
-export default function SuitScene({ section, project, skill }) {
+export default function SuitScene({ section, project, skill, title }) {
   const canvas = useRef(null);
   const [index, setIndex] = useState(0);
-  const reply = skills[skill];
+  const reply = Object.hasOwn(skills,skill) && skills[skill];
+  const key = new Map([["cargo","CargoGuardian"],["hygrow","HyGrow"],["yolo","YOLOv8"],["food","FoodSaver"],["neuro","NeuroWell"]]).get(project);
   const dialogue = reply
     ? [reply, ...lines.skills.filter(([action]) => action !== reply[0]).slice(0, 2)]
-    : projectLines[project] ?? lines[section];
+    : lines[section] ?? projectLines[key]?.map(([action,text])=>[action,text.replace(key,()=> title || key)]) ?? [["scan",title || "Scanning projects."],["reactor","Systems online."],["lasers","Ready for the next build."]];
   const [move, line] = dialogue[index];
 
   useLayoutEffect(() => {

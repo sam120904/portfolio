@@ -2,6 +2,8 @@
 
 Personal portfolio website for **Samarth Sharma**, AI Engineer Trainee and Computer Science undergraduate. The animated on-screen avatar guides visitors through the portfolio. Separate controls manage the theme, particles, wind and music.
 
+See [Portfolio studio setup](SETUP.md) for the CMS, cloud configuration, assistant tools, search and verification.
+
 ## Tech Stack
 
 - **Core:** React 19 (`react`, `react-dom`), JavaScript (ES Modules)
@@ -10,7 +12,7 @@ Personal portfolio website for **Samarth Sharma**, AI Engineer Trainee and Compu
 - **Animations:** GSAP 3 with `ScrollTrigger`
 - **Graphics & Effects:** Canvas avatar and particles, SVG project blueprints and a Three.js robotic arm
 - **Audio:** Native HTML5 `<audio>` intro player with loop, volume control, and play/pause toggle (`IntroOverlay`)
-- **Typography:** Google Fonts (`Bowlby One`, `Fredoka`)
+- **Typography:** Google Fonts (`Inter`, `Space Grotesk`, `JetBrains Mono`)
 - **Installed Icon Packages:** `lucide-react`, `react-icons`
 - **Linting:** ESLint 9 (`@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
 

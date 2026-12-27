@@ -1,4 +1,4 @@
-export const portfolio = {
+const initial = {
   identity: {
     name: "Samarth Sharma",
     location: "Delhi, India",
@@ -182,3 +182,22 @@ export const portfolio = {
     footer: "Built with React & Tailwind CSS.",
   },
 };
+
+
+const {degree,college,educationYears,...identity}=initial.identity
+export const portfolio = {
+  ...initial,
+  identity: {...identity, title:"AI Engineer Trainee", background:"Computer Science undergraduate",
+    intro:"I build computer vision models, connect LLMs to real tools and ship full-stack applications.",
+    focus:["Machine learning","Computer vision","MCP"],
+    photo:"/WhatsApp Image 2026-12-19 at 21.58.32.jpeg",
+    primary:"Explore Projects",secondary:"Download Resume",tertiary:"Get in Touch",
+    contactIntro:"Open to AI/ML and software development internships.",
+    replay:"Replay intro",tour:"Start the tour",
+  },
+  education:[{degree,college,period:educationYears,location:"Ghaziabad, India",classYear:"2027",description:""}],
+  seo:{title:"Samarth Sharma | AI Engineer Trainee and Full-Stack Developer",description:"Samarth Sharma — AI Engineer Trainee and Computer Science undergraduate building machine learning, computer vision and full-stack projects."},
+  projects: initial.projects.map((p,i)=>({...p,id:["cargo","hygrow","yolo","food","neuro"][i],featured:i<2,status:"published",links:p.links.filter(l=>!l.href.startsWith("TODO:")),screenshots:[],thumbnail:"",tags:[]})),
+  documents:[],
+  copy:{...initial.copy, learningIntro:"Transparency over hype. Here’s what I’m actively investing time into right now."},
+}

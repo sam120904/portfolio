@@ -20,9 +20,9 @@ function guidePose(section, elapsed, progress, reduced) {
   }
 }
 
-export default function FlightGuide({ section }) {
+export default function FlightGuide({ section, projects: entries }) {
   const ref = useRef(null);
-  const [project, setProject] = useState("CargoGuardian");
+  const [project, setProject] = useState(entries?.[0]?.id);
 
   useLayoutEffect(() => {
     const canvas = ref.current;
@@ -159,12 +159,12 @@ export default function FlightGuide({ section }) {
       motion.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
     };
-  }, [section]);
+  }, [section, entries]);
 
   if (section === "projects") {
     return (
       <div ref={ref} className="project-guide">
-        <SuitScene key={project} section={section} project={project} />
+        <SuitScene key={project} section={section} project={project} title={entries?.find(p=>p.id===project)?.shortName || entries?.find(p=>p.id===project)?.name} />
       </div>
     );
   }

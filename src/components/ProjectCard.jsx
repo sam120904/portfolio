@@ -1,3 +1,4 @@
+import MediaImage from "./MediaImage";
 import { ArrowUpRight, Check, ChevronDown, Medal } from "lucide-react";
 
 // Illustrative line drawings. The captions, stack and project notes come from portfolio.js.
@@ -87,7 +88,12 @@ function Wellness() {
   );
 }
 
-const drawings = { CargoGuardian: Cargo, HyGrow: Hydroponics, YOLOv8: Detection, FoodSaver: Food, Neurowell: Wellness };
+const drawings = { __proto__: null, cargo: Cargo, hygrow: Hydroponics, yolo: Detection, food: Food, neuro: Wellness };
+
+export function ProjectThumbnail({id}) {
+ const Drawing=drawings[id]
+ return <div className="blueprint mini-print">{Drawing?<svg viewBox="0 0 300 156" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><Drawing/></svg>:<span>+</span>}</div>
+}
 
 function ProjectLink({ link, name }) {
   return (
@@ -100,21 +106,21 @@ function ProjectLink({ link, name }) {
 }
 
 export default function ProjectCard({ project, index }) {
-  const Drawing = drawings[project.name.split(" ")[0]];
+  const Drawing = drawings[project.id];
   const activeLinks = project.links.filter(link => !link.href.startsWith("TODO:"));
   return (
-    <article className="project-wrap pop" data-project={project.shortName ?? project.name.split(" ")[0]}
+    <article className="project-wrap pop" data-project={project.id} id={`work-${project.id}`} data-featured={project.featured}
       style={{ "--delay": index + 1 }} aria-labelledby={`project-${index}`}>
       <div className="project-card card">
         <div className="blueprint">
           <span className="sheet-id">Fig. {String(index + 1).padStart(2, "0")}</span>
-          {Drawing && (
+          {project.thumbnail ? <MediaImage src={project.thumbnail} alt={project.name}/> : Drawing ? (
             <svg viewBox="0 0 300 156" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" strokeLinecap="round">
               <path className="datum" d="M150 8V147M38 82H264M65 143H236M65 139V147M236 139V147" />
               <path className="trace" d="M106 141V145M128 141V145M150 140V146M172 141V145M194 141V145" />
               <Drawing />
             </svg>
-          )}
+          ) : <span className="project-placeholder">{project.name}</span>}
           {project.year && <span className="sheet-year">{project.year}</span>}
         </div>
         <div className="project-body">
@@ -130,7 +136,8 @@ export default function ProjectCard({ project, index }) {
               {project.highlights.map(item => <span key={item.label}><strong>{item.value}</strong> {item.label}</span>)}
             </div>
           )}
-          <div className="tag-row">{project.stack.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
+          <div className="tag-row">{[...project.stack,...project.tags].map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
+          {project.screenshots.map(url=><a className="shot" key={url} href={url} target="_blank" rel="noreferrer"><MediaImage src={url} alt={project.name+" screenshot"} /></a>)}
           {project.description && <p>{project.description}</p>}
         </div>
         <div className="project-actions">

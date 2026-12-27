@@ -19,7 +19,7 @@
       document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     try {
-      if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      if (!location.pathname.startsWith("/admin") && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
           !sessionStorage.getItem("portfolio-flight-seen")) {
         document.documentElement.dataset.boot = "";
       }

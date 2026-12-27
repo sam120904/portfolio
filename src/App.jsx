@@ -4,7 +4,7 @@ import {
   Github, GraduationCap, Linkedin, Mail, MapPin, Medal, PanelsTopLeft, Phone, Server, ShieldCheck, Trophy,
 } from "lucide-react";
 import ProjectCard from "./components/ProjectCard";
-import { portfolio } from "./data/portfolio";
+import MediaImage from "./components/MediaImage";
 import Petals from "./components/Petals";
 import TopBarToggles from "./components/TopBarToggles";
 import FlightGuide from "./components/flight/FlightGuide";
@@ -28,13 +28,11 @@ const pages = [
 ];
 
 
-const roles = <>AI Engineer Trainee <span aria-hidden="true">/</span> Full-stack developer</>;
-
-function Avatar() {
+function Avatar({portfolio}) {
   return (
     <div className="avatar-wrap pop">
-      <button className="avatar-button" aria-label="Samarth Sharma profile photo">
-        <img className="profile-photo" src="/WhatsApp Image 2026-12-19 at 21.58.32.jpeg" alt="Samarth Sharma" />
+      <button className="avatar-button" aria-label={portfolio.identity.name+" profile photo"}>
+        <MediaImage className="profile-photo" src={portfolio.identity.photo} alt={portfolio.identity.name} />
       </button>
       <span className="location"><MapPin size={16} /> {portfolio.identity.location}</span>
     </div>
@@ -76,7 +74,7 @@ function usePageReveal(id) {
   return visible;
 }
 
-function ImpactStats() {
+function ImpactStats({portfolio}) {
   const panel = useRef(null);
   const [progress, setProgress] = useState(1);
 
@@ -128,7 +126,6 @@ const moduleIcons = {
   Languages: Braces, Frontend: PanelsTopLeft, Backend: Server,
   Database, "AI and Machine Learning": BrainCircuit, Cloud,
 };
-const email = portfolio.contact.find(item => item.label === "Email");
 const contactIcons = { Phone, LinkedIn: Linkedin, GitHub: Github, LeetCode: Code2 };
 
 function EvidenceLink({ item, children }) {
@@ -154,7 +151,9 @@ function ContactLink({ item }) {
   );
 }
 
-export default function App() {
+export default function App({portfolio,search}) {
+  const email = portfolio.contact.find(item=>item.href.startsWith("mailto:"));
+  const {identity:person}=portfolio;
   const [activePage, setActivePage] = useState("home");
   const [theme, setTheme] = useState(readStoredTheme);
   const [windEnabled, setWindEnabled] = useState(() => readStoredBoolean("portfolio-wind", true));
@@ -221,12 +220,13 @@ export default function App() {
     <div className="portfolio-shell" onClick={handleShellClick}>
       <IntroOverlay replay={replay} />
       <header className="topbar" aria-label="Site controls">
-        <a className="logo-chip" href="#home" aria-label="Samarth Sharma home"><LabMark /></a>
+        <a className="logo-chip" href="#home" aria-label={person.name+" home"}><LabMark /></a>
         <nav className="quick-nav" aria-label="Main sections">
           {pages.filter(({ id }) => ["home", "about", "experience", "skills", "projects", "contact"].includes(id)).map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={id === activePage ? "location" : undefined}>{label}</a>
           ))}
         </nav>
+        {search}
         <TopBarToggles theme={theme} onToggleTheme={handleThemeChange} petalsEnabled={petalsEnabled} onTogglePetals={() => setPetalsEnabled((enabled) => !enabled)} windEnabled={windEnabled} onToggleWind={() => setWindEnabled((enabled) => !enabled)} />
       </header>
 
@@ -239,30 +239,31 @@ export default function App() {
           <div className="page-content hero-content">
             <div className="hero-copy">
               <div className="hero-identity">
-                <Avatar />
+                <Avatar portfolio={portfolio} />
                 <div className="kicker pop" style={{ "--delay": 0 }}>{portfolio.identity.availability}</div>
               </div>
               <h1 className="hero-title pop" id="home-title" style={{ "--delay": 1 }}>{portfolio.identity.name}<span>.</span></h1>
-              <p className="roles">{roles}</p>
-              <p className="hero-summary pop" style={{ "--delay": 2 }}>AI Engineer Trainee and Computer Science student building practical machine learning and full-stack products.</p>
-              <p className="hero-tagline muted pop" style={{ "--delay": 3 }}>{portfolio.identity.legacyTagline}</p>
+              <p className="roles">{person.title} <span aria-hidden="true">/</span> {person.background}</p>
+              <p className="hero-summary pop" style={{ "--delay": 2 }}>{person.intro}</p>
+              <ul className="focus-strip">{person.focus.map(t=><li key={t}>{t}</li>)}</ul>
               <div className="hero-actions pop" style={{ "--delay": 3 }}>
-                <a className="button button--primary" href="#projects">View my work <ArrowUpRight size={18} /></a>
-                <a className="button button--light" href={portfolio.identity.resume} download><Download size={18} /> Download resume</a>
+                <a className="button button--primary" href="#projects">{person.primary} <ArrowUpRight size={18} /></a>
+                <a className="button button--light" href={portfolio.identity.resume} download><Download size={18} /> {person.secondary}</a>
+                <a className="hero-contact" href="#contact">{person.tertiary} <Mail size={15}/></a>
               </div>
               <div className="hero-links">
-                <ProfileLinks />
+                <ProfileLinks portfolio={portfolio} />
                 <div className="hero-guide">
                   <FlightGuide section="home" />
                   <button type="button" className="replay-flight" onClick={() => setReplay(count => count + 1)}>
-                    <span>Replay intro</span>
+                    <span>{person.replay}</span>
                   </button>
                 </div>
               </div>
             </div>
             <HeroAssembly theme={theme} active={heroVisible} />
           </div>
-          <a href="#about" className="spiral-link" aria-label="Start the tour" title="Start the tour">
+          <a href="#about" className="spiral-link" aria-label={person.tour} title={person.tour}>
             <svg className="spiral" viewBox="-40 -40 80 80" aria-hidden="true">
               <path d="M-15 0C-15 -24 20 -24 20 0C20 31 -26 31 -26 0C-26 -40 32 -40 32 0C32 25 13 36 -4 36" />
               <circle r="38" strokeDasharray="1 5" />
@@ -278,13 +279,13 @@ export default function App() {
                 {portfolio.identity.summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 <p className="about-degree">
                   <GraduationCap size={21} aria-hidden="true" />
-                  <span>{portfolio.identity.degree} · Class of 2027</span>
+                  <span>{portfolio.education[0].degree} · Class of {portfolio.education[0].classYear}</span>
                 </p>
               </article>
-              <ImpactStats />
+              <ImpactStats portfolio={portfolio} />
             </div>
             <div className="about-footer pop" style={{ "--delay": 3 }}>
-              <p>{portfolio.identity.tagline}</p>
+              <div><p>{portfolio.identity.tagline}</p><p className="muted">{portfolio.identity.legacyTagline}</p></div>
               <ul aria-label="Earlier portfolio statistics">
                 {portfolio.legacyStats.map(stat => <li key={stat.label}><strong>{stat.value}</strong> {stat.label}</li>)}
               </ul>
@@ -321,7 +322,7 @@ export default function App() {
                   <article className="card skill-group pop" data-size={group.items.length} style={{ "--delay": i + 1 }} key={group.category}>
                     <div className="module-heading">
                       <Icon size={22} aria-hidden="true" />
-                      <h3>{group.category}</h3>
+                      <h3>{group.category}</h3>{group.description && <p>{group.description}</p>}
                       <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     </div>
                     <div className="bubble-list">
@@ -360,8 +361,8 @@ export default function App() {
           {() => <>
             <p className="section-hint muted pop" style={{ "--delay": 1 }}>{portfolio.copy.projectsIntro}</p>
             <div className="grid grid--projects">
-              <FlightGuide section="projects" />
-              {portfolio.projects.map((project, i) => <ProjectCard project={project} index={i} key={project.name} />)}
+              {portfolio.projects.length ? <FlightGuide section="projects" projects={portfolio.projects} /> : <p>Projects coming soon.</p>}
+              {portfolio.projects.map((project, i) => <ProjectCard project={project} index={i} key={project.id} />)}
             </div>
           </>}
         </Page>
@@ -400,22 +401,23 @@ export default function App() {
         </Page>
 
         <Page id="education" title="Education" index={6}>
-          {() => <article className="card education-card pop" style={{ "--delay": 1 }}>
+          {() => portfolio.education.map((item,i)=><article key={i} className="card education-card pop" style={{ "--delay": 1 }}>
             <div className="degree-mark"><GraduationCap size={68} strokeWidth={1.35} aria-hidden="true" /></div>
             <div className="degree-details">
-              <h3>{portfolio.identity.degree}</h3>
-              <p>{portfolio.identity.college}</p>
+              <h3>{item.degree}</h3>
+              <p>{item.college}</p>
               <div className="degree-meta">
-                <span><CalendarDays size={17} aria-hidden="true" />{portfolio.identity.educationYears}</span>
-                <span><MapPin size={17} aria-hidden="true" />Ghaziabad, India</span>
+                <span><CalendarDays size={17} aria-hidden="true" />{item.period}</span>
+                <span><MapPin size={17} aria-hidden="true" />{item.location}</span>
               </div>
             </div>
-          </article>}
+            {item.description && <p>{item.description}</p>}
+          </article>)}
         </Page>
 
         <Page id="learning" title="The learning log" index={7}>
           {() => <>
-            <p className="section-hint muted pop" style={{ "--delay": 1 }}>Transparency over hype. Here’s what I’m actively investing time into right now.</p>
+            <p className="section-hint muted pop" style={{ "--delay": 1 }}>{portfolio.copy.learningIntro}</p>
             <div className="grid grid--learning">
               {portfolio.learningLog.map((item, i) => (
                 <article className="card learning-card pop" key={item.title} style={{ "--delay": i + 1 }}>
@@ -456,21 +458,22 @@ export default function App() {
           {() => <article className="card contact-card pop" style={{ "--delay": 1 }}>
             <div className="contact-intro">
               <h3 className="contact-heading">{portfolio.copy.contactHeading}</h3>
-              <p>Open to AI/ML and software development internships.</p>
+              <p>{person.contactIntro}</p>
               <p className="muted">{portfolio.quotes.oldContact}</p>
               <div className="contact-actions">
-                <a className="button button--primary" href={email.href}>
+                {email && <a className="button button--primary" href={email.href}>
                   <Mail size={18} aria-hidden="true" /><span>{email.value}</span>
-                </a>
-                <a className="button button--light" href={portfolio.identity.resume} download><Download size={17} aria-hidden="true" /> Download resume</a>
+                </a>}
+                <a className="button button--light" href={portfolio.identity.resume} download><Download size={17} aria-hidden="true" /> {person.secondary}</a>
               </div>
             </div>
             <div className="contact-directory">
               {portfolio.contact.filter(item => item !== email).map(item => <ContactLink key={item.label} item={item} />)}
+              {portfolio.documents.map(d=><ContactLink key={d.href} item={d}/>)}
             </div>
           </article>}
         </Page>
-        <footer className="site-footer">© {new Date().getFullYear()} Samarth · {portfolio.copy.footer}</footer>
+        <footer className="site-footer">© {new Date().getFullYear()} {person.name} · {portfolio.copy.footer}</footer>
       </main>
 
       <Petals enabled={petalsEnabled} windEnabled={windEnabled} theme={theme} words={portfolio.petalSkillWords} controllerRef={petalsControllerRef} />
