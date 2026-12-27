@@ -64,6 +64,12 @@ for (const [query, expected] of [
     ["HackVeda 2026", "Hack Heist 2025"],
   ],
   ["Find projects related to IoT", ["CargoGuardian", "HyGrow", "NeuroWell"]],
+  ["Freight projects", ["CargoGuardian"]],
+  ["Agriculture projects", ["HyGrow"]],
+  ["Food donation projects", ["FoodSaver"]],
+  ["Wellbeing projects", ["NeuroWell"]],
+  ["Internships", ["AlgoBorne"]],
+  ["Where has Samarth worked?", ["Espire Infolabs", "AlgoBorne"]],
   ["Quantum physics projects", []],
 ]) {
   test(query, () => {

@@ -13,36 +13,18 @@ const examples = [
   "Hackathons",
 ];
 export default function Search({ data }) {
-  const dialog = useRef(null),
-    request = useRef(null);
+  const dialog = useRef(null);
   const [query, set] = useState(""),
-    [answer, show] = useState(null);
-  async function find(q) {
+    [results, show] = useState(null);
+  function find(q) {
     if (q.trim().length < 2) return;
-    request.current?.abort();
-    const c = new AbortController();
-    request.current = c;
     set(q);
-    show("loading");
-    try {
-      const res = await fetch("/api/content", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "search", data: q }),
-        signal: AbortSignal.any([c.signal, AbortSignal.timeout(7000)]),
-      });
-      if (!res.ok) throw Error();
-      const result = await res.json();
-      if (!c.signal.aborted) show(result);
-    } catch {
-      if (!c.signal.aborted)
-        show({ mode: "Local", results: rank(documents(data), q) });
-    }
+    show(rank(documents(data), q));
   }
   function visit(e, r) {
     e.preventDefault();
     dialog.current.close();
-    location.hash = r.section;
+    window.location.assign("#" + r.section);
     const target = document.getElementById(r.anchor || r.section);
     if (target) {
       target.scrollIntoView({ block: r.anchor ? "center" : "start" });
@@ -50,7 +32,6 @@ export default function Search({ data }) {
       target.focus({ preventScroll: true });
     }
   }
-  const results = answer?.results;
   return (
     <>
       <button
@@ -65,10 +46,7 @@ export default function Search({ data }) {
           ref={dialog}
           className="find-dialog"
           aria-label="Search portfolio"
-          onClose={() => {
-            request.current?.abort();
-            show(null);
-          }}
+          onClose={() => show(null)}
         >
           <header>
             <span>Engineering Lab / Search</span>
@@ -94,7 +72,6 @@ export default function Search({ data }) {
               maxLength={180}
               value={query}
               onChange={(e) => {
-                request.current?.abort();
                 set(e.target.value);
                 show(null);
               }}
@@ -111,12 +88,10 @@ export default function Search({ data }) {
             ))}
           </div>
           <div role="status">
-            {answer === "loading" ? (
-              "Searching published work…"
-            ) : results?.length ? (
+            {results?.length ? (
               <>
                 <small>
-                  {answer.mode} · {results.length} matches
+                  {results.length} {results.length === 1 ? "match" : "matches"}
                 </small>
                 <p>
                   {results.every((r) => r.section === "projects")

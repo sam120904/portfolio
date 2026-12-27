@@ -1,7 +1,7 @@
 const terms = (s) => s.toLowerCase().match(/[\w+#]+(?:\.\w+)*/g) || [];
 const filler = new Set(
   terms(
-    "what how where which do did have has does is the of find show list tell me his her he she uses using use used with built in a an are samarth sharma s involving related to and on for about my projects project skills skill experience work participated certifications education",
+    "what how where which do did have has does is the of find show list tell me his her he she uses using use used with built in a an are samarth sharma s involving related to and on for about my projects project skills skill experience work worked job jobs participated certifications education",
   ),
 );
 const groups = [
@@ -41,6 +41,11 @@ const groups = [
   ["cloud", "aws", "ec2"],
   ["api", "apis", "rest"],
   ["frontend", "ui", "interfaces"],
+  ["cargo", "freight", "logistics", "shipment", "shipments"],
+  ["hydroponic", "hydroponics", "agriculture", "farm", "farming"],
+  ["wellness", "mental health", "wellbeing"],
+  ["redistribution", "food waste", "surplus food", "food donation"],
+  ["intern", "internships", "internship", "trainee"],
 ];
 export function documents(p) {
   const rows = [];
@@ -80,16 +85,16 @@ export function documents(p) {
   add("about", p.identity.name, p.identity.summary.join(" "), p.identity.focus);
   return rows;
 }
-export const asText = (d) =>
+const asText = (d) =>
   [d.title, d.detail, ...d.tags].join(" ").toLowerCase();
-export function rank(rows, query, similarities = [], intent = "") {
+export function rank(rows, query) {
   const q = query.toLowerCase(),
     tokens = [...new Set(terms(q).filter((w) => !filler.has(w)))];
   const target = /\bprojects?\b/.test(q)
     ? "projects"
     : /hackathon|competition/.test(q)
       ? "wins"
-      : /\bexperience\b/.test(q)
+      : /\b(experience|internships?|worked|jobs?)\b/.test(q)
         ? "experience"
         : /certificat/.test(q)
           ? "certificates"
@@ -112,7 +117,7 @@ export function rank(rows, query, similarities = [], intent = "") {
       has(q, t) && !["machine learning", "computer vision", "iot"].includes(t),
   );
   return rows
-    .map((r, i) => {
+    .map((r) => {
       const body = asText(r);
       if (target === "projects" && r.section !== target) return null;
       if (
@@ -123,19 +128,16 @@ export function rank(rows, query, similarities = [], intent = "") {
         return null;
       const matches = tokens.filter((w) => has(body, w));
       const concepts = related.filter((g) => g.some((w) => has(body, w)));
-      const semantic = similarities[i] || 0;
       if (
         !matches.length &&
         !concepts.length &&
-        semantic < 0.42 &&
         (tokens.length || !target || r.section !== target)
       )
         return null;
       const score =
         matches.length * 4 +
         concepts.length * 2 +
-        (target === r.section ? 5 : !target && intent === r.section ? 2 : 0) +
-        semantic * 8 +
+        (target === r.section ? 5 : 0) +
         (r.section === "projects" ? 0.4 : 0);
       const highlight = r.tags.filter(
         (t) =>
