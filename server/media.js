@@ -53,6 +53,8 @@ export async function media(action, data) {
   if (file) {
     const ref = files.doc();
     const result = await cloudinary.uploader.upload(file.content, {
+      // Dynamic folders store assets independently of the delivery URL.
+      asset_folder: "portfolio",
       public_id: "portfolio/" + ref.id,
       resource_type: "image",
       overwrite: false,

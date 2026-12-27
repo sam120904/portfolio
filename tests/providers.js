@@ -14,6 +14,8 @@ Object.assign(process.env, {
   OPENAI_API_KEY: "fixture",
 });
 cloudinary.uploader.upload = async (content, options) => {
+  assert.equal(options.asset_folder, "portfolio");
+  assert.match(options.public_id, /^portfolio\/[a-zA-Z0-9]{20}$/);
   assert.equal(options.overwrite, false);
   assert(content.startsWith("data:application/pdf;"));
   return {
