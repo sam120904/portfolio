@@ -8,7 +8,9 @@ import {
 } from "@firebase/auth";
 let auth;
 export async function connect(listener) {
-  const config = await fetch("/api/content?config").then((r) => r.json());
+  const response = await fetch("/api/content?config");
+  if (!response.ok) throw Error("Studio service unavailable. Try again in a moment.");
+  const config = await response.json();
   if (!config.configured)
     throw Error(
       "Connect Firebase Authentication and Firestore to enable this workspace. See SETUP.md.",
@@ -37,6 +39,7 @@ export async function call(action, data, revision) {
     },
     body: JSON.stringify({ action, data, revision }),
   });
+  if (!response.headers.get("content-type")?.includes("application/json")) throw Error("Studio service unavailable. No changes confirmed.");
   const result = await response.json();
   if (!response.ok) throw Error(result.error);
   return result;
