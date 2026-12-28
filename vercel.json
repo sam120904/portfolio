@@ -5,6 +5,12 @@
   ],
   "headers": [
     {
+      "source": "/og/:file",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, immutable, no-transform, max-age=31536000" }
+      ]
+    },
+    {
       "source": "/admin/:path*",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex" },
