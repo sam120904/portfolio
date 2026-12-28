@@ -41,20 +41,37 @@ The snapshots contain serialized structured data bounded to 400 KB each. This ke
 
 The public bundle always contains the original public information, including the original contacts and résumé. The baseline may briefly display during fetch or during outages. For permanent removal of previously public data, update the baseline, assets and caches too. SEO edits update the browser title and description. Static HTML metadata for crawlers that skip JavaScript remains in index.html.
 
-## Connect a local MCP client
+## Update the portfolio from Codex
 
-Sign in to Assistant and select Generate key. Copy the key once and provide PORTFOLIO_TOKEN through the environment inherited by the client. Set PORTFOLIO_URL to the trusted HTTPS origin, or use the local emulator origin shown here. Do not paste the key into chat or commit it. Example Codex config.toml entry for this Windows checkout follows.
+### Windows checkout
+
+1. Start a new Codex chat in the trusted portfolio folder. The local `.codex/config.toml` registers the server for this project only. Run `codex mcp get portfolio` to inspect the registration.
+2. Sign in to [Portfolio Studio](https://portfolio-nu-three-31.vercel.app/admin) with the owner account. Open **Assistant** and choose **Generate key**, then **Copy key**.
+3. In your own terminal in this folder, run `npm run mcp:connect`. Paste the one-hour key at the masked prompt and press Enter. Do not put it in a command, chat, source file or Codex config. The helper encrypts the key for the current Windows user under `%LOCALAPPDATA%\PortfolioStudio\portfolio-nu-three-31.key`. Only use it on a trusted PC. Other processes running as that user can also access it.
+4. Ask Codex, “Use the portfolio MCP server to list my projects and the current draft revision.” Then try “Read the latest draft and propose a new subtitle for FoodSaver using the portfolio MCP. Leave everything else unchanged.” Provide the new text you want.
+5. For existing entries, use **Assistant → Refresh pending changes → Apply to draft** within 15 minutes. Only one proposal can be pending. Save any open edits first. New projects are private drafts immediately. Reload after creation and change the project status to Published when ready. Check **Preview**, then **Publish** yourself.
+6. Choose **Revoke** when finished. Generating another key also invalidates the previous one. Both actions clear pending requests. Once the server is loaded, you can repeat steps 2–3 without restarting it.
+
+Only the Firebase UID in `ADMIN_UID` can use the dashboard. Keep Firebase Authentication → Settings → User actions → Enable create (sign-up) off. The login screen is public. The server checks every editor action, and the assistant never receives a Firebase service account or permission to publish.
+
+### Recreate the project registration
+
+The absolute Windows paths in this local configuration are specific to this PC. Use your actual trusted checkout and Node executable if you move the project. Keep this machine-specific file out of Git.
 
 ```toml
 [mcp_servers.portfolio]
-command = "node"
+command = "C:/Program Files/nodejs/node.exe"
 args = ["C:/Users/Samarth/Downloads/portfolio/mcp/server.js"]
-env_vars = ["PORTFOLIO_TOKEN"]
+cwd = "C:/Users/Samarth/Downloads/portfolio"
+startup_timeout_sec = 20
+tool_timeout_sec = 35
+
 [mcp_servers.portfolio.env]
-PORTFOLIO_URL = "http://127.0.0.1:5192"
+PORTFOLIO_URL = "https://portfolio-nu-three-31.vercel.app"
+PORTFOLIO_WINDOWS_KEY = "1"
 ```
 
-Restart the client with the environment set. Verify list_projects returns a revision. No assistant is automatically connected. For a protected Vercel preview use localhost or an accessible deployment. The assistant receives no service-account credentials and cannot publish.
+Other MCP clients can run `node mcp/server.js` with `PORTFOLIO_URL` and `PORTFOLIO_TOKEN` passed privately through their environment. Omit `PORTFOLIO_WINDOWS_KEY` for that mode. The Windows saved key only works for the production origin shown above. For emulators use `http://127.0.0.1:5192` and an emulator key.
 
 Read tools include get_portfolio_profile, list_projects, get_project, list_skills, get_experience, get_education and get_portfolio_content. Write tools include create_project, update_project, delete_project, update_profile, update_skills, update_experience, update_education and update_resume. Always read the latest revision before submitting a write. Creating a project adds a draft. Existing records require review under Assistant → Refresh pending changes → Apply to draft. Deletion also requires the exact project name. Resolve one proposal at a time because the next replaces it. Revoke or replace the key when finished. Review all drafts before manually publishing.
 

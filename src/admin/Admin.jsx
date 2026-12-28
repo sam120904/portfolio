@@ -376,10 +376,15 @@ function Dashboard({ account }) {
         )}
         {page === "Assistant" && (
           <div className="panel">
-            <h2>Local MCP access</h2>
+            <h2>Connect Codex</h2>
             <p>
-              Access lasts one hour and replaces any prior key. The assistant
-              can read and edit drafts. Publish manually after review.
+              Generate a one-hour key for this portfolio. Each new key revokes
+              the previous one and clears any pending proposal.
+            </p>
+            <p>
+              On your configured Windows PC, run <code>npm run mcp:connect</code>{" "}
+              in the portfolio terminal. Paste the key at the masked prompt
+              and press Enter. Keep the key out of chat.
             </p>
             {["grant", "revoke"].map((action) => (
               <button
@@ -404,6 +409,38 @@ function Dashboard({ account }) {
                 {action === "grant" ? "Generate key" : "Revoke"}
               </button>
             ))}
+            {token && (
+              <div>
+                <label>
+                  One-hour MCP key
+                  <input
+                    type="password"
+                    autoComplete="off"
+                    readOnly
+                    value={token}
+                    onFocus={(e) => e.target.select()}
+                  />
+                </label>
+                <button
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(token);
+                      notify("Key copied. Paste it into the terminal prompt.");
+                    } catch {
+                      notify("Select the key above and copy it manually.", true);
+                    }
+                  }}
+                >
+                  Copy key
+                </button>
+              </div>
+            )}
+            <p>
+              Ask Codex to list your portfolio projects. New projects start as
+              private drafts. Reload after creation to see them. For edits,
+              review one proposal at a time within 15 minutes. Only you can
+              approve and publish.
+            </p>
             <p>
               <button
                 onClick={() =>
@@ -453,16 +490,6 @@ function Dashboard({ account }) {
                   </button>
                 ))}
               </div>
-            )}
-            {token && (
-              <label>
-                Copy once · PORTFOLIO_TOKEN
-                <input
-                  readOnly
-                  value={token}
-                  onFocus={(e) => e.target.select()}
-                />
-              </label>
             )}
           </div>
         )}
