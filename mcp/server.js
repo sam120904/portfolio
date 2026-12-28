@@ -4,6 +4,7 @@ import { tools } from "../shared/tools.js";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { join } from "node:path";
+import { deviceAuthorization } from "./device.js";
 const { PORTFOLIO_TOKEN, PORTFOLIO_URL: origin } = process.env;
 if (!origin) throw Error("Set PORTFOLIO_URL. See SETUP.md.");
 const url = new URL("/api/content", origin);
@@ -69,14 +70,23 @@ for (const [tool, inputSchema] of Object.entries(tools)) {
       },
     },
     async (args) => {
-      const token = await assistantKey().catch(() => null);
-      if (!/^lab_[0-9a-f]{64}$/.test(token || "")) {
+      const data = { tool, args };
+      const paired = process.env.PORTFOLIO_WINDOWS_DEVICE === "1";
+      const token = paired ? null : await assistantKey().catch(() => null);
+      const authorization = paired
+        ? await deviceAuthorization(url, data).catch(() => null)
+        : /^lab_[0-9a-f]{64}$/.test(token || "")
+          ? "Bearer " + token
+          : null;
+      if (!authorization) {
         return {
           isError: true,
           content: [
             {
               type: "text",
-              text: "Connect under /admin → Assistant → Generate key. On the configured Windows checkout run npm run mcp:connect in your terminal. Never paste the key into chat.",
+              text: paired
+                ? "Check your Windows account. Run npm run mcp:pair and confirm the public code under /admin → Assistant."
+                : "Connect with a temporary key under /admin → Assistant. Never paste credentials in chat.",
             },
           ],
         };
@@ -88,9 +98,9 @@ for (const [tool, inputSchema] of Object.entries(tools)) {
           signal: AbortSignal.timeout(15000),
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + token,
+            Authorization: authorization,
           },
-          body: JSON.stringify({ action: "mcp", data: { tool, args } }),
+          body: JSON.stringify({ action: "mcp", data }),
         });
         const result = await r.json();
         return {

@@ -2,6 +2,7 @@ import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { createHash } from "node:crypto";
+import { verifyDevice } from "./device.js";
 const env = process.env;
 export const emulator =
   !env.VERCEL &&
@@ -36,6 +37,17 @@ export function services() {
 export const hash = (s) => createHash("sha256").update(s).digest("hex");
 export async function authorize(req, allowAssistant = false) {
   const { db, auth } = services();
+  if (req.headers.authorization?.startsWith("PortfolioDevice ")) {
+    if (!allowAssistant || req.body?.action !== "mcp")
+      fail(401, "Owner sign-in required.");
+    return verifyDevice(
+      db,
+      auth,
+      env.ADMIN_UID,
+      req.headers.authorization,
+      req.body.data,
+    );
+  }
   const token = req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   if (!token) fail(401, "Please sign in.");
   if (allowAssistant && token.startsWith("lab_")) {
@@ -43,6 +55,7 @@ export async function authorize(req, allowAssistant = false) {
     if (
       grant?.digest !== hash(token) ||
       grant.uid !== env.ADMIN_UID ||
+      !Number.isSafeInteger(grant.expires) ||
       grant.expires <= Date.now()
     )
       fail(403, "Assistant access expired or revoked.");

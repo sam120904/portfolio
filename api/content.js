@@ -11,6 +11,7 @@ import {
 } from "../server/firebase.js";
 import { read, save } from "../server/store.js";
 import { portfolio } from "../src/data/portfolio.js";
+import { importDevice } from "../server/device.js";
 export default async function handler(req, res) {
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "private, no-store");
@@ -78,22 +79,54 @@ export default async function handler(req, res) {
       await ref.delete();
       return send(result);
     }
-    if (action === "grant" || action === "revoke") {
-      await services().db.doc("access/pending").delete();
-      const ref = services().db.doc("access/assistant");
+    if (action === "assistantStatus") {
+      const grant = (await services().db.doc("access/assistant").get()).data();
+      if (grant?.uid !== uid) return send(null);
+      if (grant.device) {
+        const owner = await services().auth.getUser(uid);
+        if (
+          owner.disabled ||
+          !(Date.parse(owner.tokensValidAfterTime) <= grant.created)
+        )
+          return send(null);
+        return send({ device: grant.device, created: grant.created });
+      }
+      return send(
+        grant.expires > Date.now() ? { expires: grant.expires } : null,
+      );
+    }
+    if (["pair", "grant", "revoke"].includes(action)) {
+      const { db } = services();
+      const ref = db.doc("access/assistant");
+      const pending = db.doc("access/pending");
+      if (action === "pair") {
+        importDevice(data);
+        const created = Date.now();
+        await db.runTransaction(async (tx) => {
+          const proposal = (await tx.get(pending)).data();
+          if (proposal && proposal.created > created - 900000)
+            fail(409, "Resolve the pending proposal before pairing.");
+          tx.set(ref, { uid, device: data, created, recent: [] });
+        });
+        return send({ device: data, created });
+      }
+      const batch = db.batch();
+      batch.delete(pending);
       if (action === "revoke") {
-        await ref.delete();
+        batch.delete(ref);
+        await batch.commit();
         return send({ revoked: true });
       }
       const token = "lab_" + randomBytes(32).toString("hex"),
         created = Date.now();
-      await ref.set({
+      batch.set(ref, {
         uid,
         digest: hash(token),
         created,
         expires: created + 3600000,
       });
-      return send({ token });
+      await batch.commit();
+      return send({ token, expires: created + 3600000 });
     }
     fail(400, "Unsupported action.");
   } catch (error) {

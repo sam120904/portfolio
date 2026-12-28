@@ -33,7 +33,7 @@ This demo uses volatile data. It does not need a cloud project. Clear any confli
 | portfolio/draft | Validated working copy, revision and 20 recent actions |
 | portfolio/live | Atomic public snapshot and matching revision |
 | media/{id} | URL, kind, format, size, public ID, creation time and version |
-| access/assistant | Digest, owner and one-hour expiry of the current assistant key |
+| access/assistant | Owner and one Windows public key with recent request IDs, or one temporary key digest with its expiry |
 | access/pending | One pending change with a 15-minute review window |
 | limits/{hash} | Request count and expiry window |
 
@@ -46,11 +46,13 @@ The public bundle always contains the original public information, including the
 ### Windows checkout
 
 1. Start a new Codex chat in the trusted portfolio folder. The local `.codex/config.toml` registers the server for this project only. Run `codex mcp get portfolio` to inspect the registration.
-2. Sign in to [Portfolio Studio](https://portfolio-nu-three-31.vercel.app/admin) with the owner account. Open **Assistant** and choose **Generate key**, then **Copy key**.
-3. In your own terminal in this folder, run `npm run mcp:connect`. Paste the one-hour key at the masked prompt and press Enter. Do not put it in a command, chat, source file or Codex config. The helper encrypts the key for the current Windows user under `%LOCALAPPDATA%\PortfolioStudio\portfolio-nu-three-31.key`. Only use it on a trusted PC. Other processes running as that user can also access it.
+2. Run `npm run mcp:pair` in this folder on your own Windows account. Windows creates or reuses a non-exportable signing key in the current user's software key store. The command displays only the public pairing code.
+3. Sign in to [Portfolio Studio](https://portfolio-nu-three-31.vercel.app/admin) as the owner. Open **Assistant**, paste the code from your terminal and choose **Pair Windows account**. Resolve pending proposals first. Pairing replaces the previous assistant key. Never accept a code supplied by another person.
 4. Ask Codex, “Use the portfolio MCP server to list my projects and the current draft revision.” Then try “Read the latest draft and propose a new subtitle for FoodSaver using the portfolio MCP. Leave everything else unchanged.” Provide the new text you want.
 5. For existing entries, use **Assistant → Refresh pending changes → Apply to draft** within 15 minutes. Only one proposal can be pending. Save any open edits first. New projects are private drafts immediately. Reload after creation and change the project status to Published when ready. Check **Preview**, then **Publish** yourself.
-6. Choose **Revoke** when finished. Generating another key also invalidates the previous one. Both actions clear pending requests. Once the server is loaded, you can repeat steps 2–3 without restarting it.
+6. Leave the account paired for recurring use. Choose **Assistant → Revoke** to disconnect the PC and clear pending requests. If you lose the PC, revoke from another trusted device. Resetting your Firebase password or disabling the owner blocks the pairing. To pair again, repeat steps 2–3.
+
+Windows signs individual requests for the production portfolio. The server checks the current owner, signature, timestamp and unused request ID. Keep the PC clock synchronized. Programs running as your Windows user can request signatures, so lock your PC when away and use a separate account on shared computers. The pairing does not require a Windows Hello prompt.
 
 Only the Firebase UID in `ADMIN_UID` can use the dashboard. Keep Firebase Authentication → Settings → User actions → Enable create (sign-up) off. The login screen is public. The server checks every editor action, and the assistant never receives a Firebase service account or permission to publish.
 
@@ -68,12 +70,12 @@ tool_timeout_sec = 35
 
 [mcp_servers.portfolio.env]
 PORTFOLIO_URL = "https://portfolio-nu-three-31.vercel.app"
-PORTFOLIO_WINDOWS_KEY = "1"
+PORTFOLIO_WINDOWS_DEVICE = "1"
 ```
 
-Other MCP clients can run `node mcp/server.js` with `PORTFOLIO_URL` and `PORTFOLIO_TOKEN` passed privately through their environment. Omit `PORTFOLIO_WINDOWS_KEY` for that mode. The Windows saved key only works for the production origin shown above. For emulators use `http://127.0.0.1:5192` and an emulator key.
+For temporary access, revoke any current pairing first. Under **Assistant → Temporary access for another MCP client**, generate a one-hour key. Omit `PORTFOLIO_WINDOWS_DEVICE`. Use `PORTFOLIO_WINDOWS_KEY = "1"` and `npm run mcp:connect` for a Windows encrypted temporary key. Other clients can run `node mcp/server.js` with only `PORTFOLIO_URL` and `PORTFOLIO_TOKEN` supplied privately in the environment. Keep temporary keys out of chat and config files. For emulators use `http://127.0.0.1:5192` and an emulator key.
 
-Read tools include get_portfolio_profile, list_projects, get_project, list_skills, get_experience, get_education and get_portfolio_content. Write tools include create_project, update_project, delete_project, update_profile, update_skills, update_experience, update_education and update_resume. Always read the latest revision before submitting a write. Creating a project adds a draft. Existing records require review under Assistant → Refresh pending changes → Apply to draft. Deletion also requires the exact project name. Resolve one proposal at a time because the next replaces it. Revoke or replace the key when finished. Review all drafts before manually publishing.
+Read tools include get_portfolio_profile, list_projects, get_project, list_skills, get_experience, get_education and get_portfolio_content. Write tools include create_project, update_project, delete_project, update_profile, update_skills, update_experience, update_education and update_resume. Always read the latest revision before submitting a write. Creating a project adds a draft. Existing records require review under Assistant → Refresh pending changes → Apply to draft. Deletion also requires the exact project name. Resolve one proposal at a time because the next replaces it. Review all drafts before manually publishing.
 
 ## Verification
 

@@ -137,6 +137,8 @@ function Dashboard({ account }) {
     };
   }, []);
   const [pending, review] = useState(null);
+  const [access, setAccess] = useState();
+  const [code, setCode] = useState("");
   const dirty = !!data && data !== snapshot?.data;
   useEffect(() => {
     if (!dirty) return;
@@ -153,14 +155,51 @@ function Dashboard({ account }) {
     choose("all");
     tell(null);
     show("");
-    if (p === "Assistant")
+    if (p === "Assistant") {
+      setAccess(undefined);
+      setCode("");
+      call("assistantStatus")
+        .then(setAccess)
+        .catch((e) => notify(e.message, true));
       call("pending")
         .then(review)
         .catch((e) => notify(e.message, true));
+    }
     if (p === "Media")
       call("media")
         .then(library)
         .catch((e) => notify(e.message, true));
+  }
+  async function changeAccess(action) {
+    const prompts = {
+      pair: "Pair this Windows signing key until revoked? This replaces the current assistant connection. Only accept a code from your own PC.",
+      grant:
+        "Issue a temporary key? This replaces existing access and clears any pending proposal.",
+      revoke: "Disconnect Codex and clear the pending proposal?",
+    };
+    if (!confirm(prompts[action])) return;
+    wait(true);
+    try {
+      const result = await call(
+        action,
+        action === "pair" ? code.trim() : undefined,
+      );
+      show(result.token || "");
+      setCode("");
+      setAccess(
+        result.revoked
+          ? null
+          : result.device
+            ? result
+            : { expires: result.expires },
+      );
+      review(null);
+      notify(action === "pair" ? "Windows account paired." : "Access updated.");
+    } catch (e) {
+      notify(e.message, true);
+    } finally {
+      wait(false);
+    }
   }
   async function apply(action) {
     wait(true);
@@ -376,39 +415,82 @@ function Dashboard({ account }) {
         )}
         {page === "Assistant" && (
           <div className="panel">
-            <h2>Connect Codex</h2>
-            <p>
-              Generate a one-hour key for this portfolio. Each new key revokes
-              the previous one and clears any pending proposal.
-            </p>
-            <p>
-              On your configured Windows PC, run <code>npm run mcp:connect</code>{" "}
-              in the portfolio terminal. Paste the key at the masked prompt
-              and press Enter. Keep the key out of chat.
-            </p>
-            {["grant", "revoke"].map((action) => (
-              <button
-                key={action}
-                onClick={async () => {
-                  if (
-                    confirm(
-                      action === "grant"
-                        ? "Issue a new assistant key?"
-                        : "Revoke assistant access?",
-                    )
-                  )
-                    try {
-                      show((await call(action)).token || "");
-                      review(null);
-                      notify("Access updated.");
-                    } catch (e) {
-                      notify(e.message, true);
-                    }
-                }}
-              >
-                {action === "grant" ? "Generate key" : "Revoke"}
-              </button>
-            ))}
+            <h2>Codex access</h2>
+            {access === undefined ? (
+              <p>Checking access…</p>
+            ) : (
+              <>
+                {access?.device ? (
+                  <>
+                    <p>
+                      <strong>Windows account paired</strong> ·{" "}
+                      {new Date(access.created).toLocaleDateString()}
+                    </p>
+                    <small>
+                      Public key {access.device.slice(0, 12)}…
+                      {access.device.slice(-12)}
+                    </small>
+                    <p>
+                      This PC can work on drafts until you revoke access or
+                      reset your password. Revoke before switching computers.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      Run <code>npm run mcp:pair</code> in your portfolio folder
+                      on your own Windows PC. Enter its public pairing code
+                      once. Never pair a code sent by someone else.
+                    </p>
+                    <label>
+                      Public pairing code
+                      <input
+                        value={code}
+                        onChange={(e) => setCode(e.target.value)}
+                        autoComplete="off"
+                        spellCheck={false}
+                      />
+                    </label>
+                    <p>
+                      <button
+                        className="solid"
+                        disabled={busy || !/^[\w-]{86}$/.test(code.trim())}
+                        onClick={() => changeAccess("pair")}
+                      >
+                        Pair Windows account
+                      </button>
+                    </p>
+                    <details>
+                      <summary>Temporary access for another MCP client</summary>
+                      <p>
+                        Temporary keys expire after one hour. Keep them out of
+                        chat.
+                      </p>
+                      <button
+                        disabled={busy}
+                        onClick={() => changeAccess("grant")}
+                      >
+                        Generate key
+                      </button>
+                    </details>
+                    {access?.expires && (
+                      <p>
+                        Temporary key expires at{" "}
+                        {new Date(access.expires).toLocaleTimeString()}.
+                      </p>
+                    )}
+                  </>
+                )}
+                {access && (
+                  <button
+                    disabled={busy}
+                    onClick={() => changeAccess("revoke")}
+                  >
+                    Revoke
+                  </button>
+                )}
+              </>
+            )}
             {token && (
               <div>
                 <label>
@@ -427,7 +509,10 @@ function Dashboard({ account }) {
                       await navigator.clipboard.writeText(token);
                       notify("Key copied. Paste it into the terminal prompt.");
                     } catch {
-                      notify("Select the key above and copy it manually.", true);
+                      notify(
+                        "Select the key above and copy it manually.",
+                        true,
+                      );
                     }
                   }}
                 >

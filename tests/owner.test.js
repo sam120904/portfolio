@@ -15,6 +15,38 @@ const { default: handle } = await import("../api/content.js");
 assert(emulator);
 const { auth } = services();
 
+test("a device credential cannot call any dashboard action", async () => {
+  for (const action of [
+    "pair",
+    "grant",
+    "assistantStatus",
+    "revoke",
+    "load",
+    "save",
+    "publish",
+    "approve",
+    "reject",
+    "pending",
+    "media",
+    "upload",
+    "remove",
+  ]) {
+    const response = { setHeader() {}, end() {} };
+    await handle(
+      {
+        method: "POST",
+        body: { action },
+        headers: {
+          "content-type": "application/json",
+          authorization: "PortfolioDevice test",
+        },
+      },
+      response,
+    );
+    assert.equal(response.statusCode, 401, action);
+  }
+});
+
 test("only the configured UID passes the owner check, after revocation verification", async (t) => {
   t.mock.method(auth, "verifyIdToken", async (id, checkRevoked) => {
     assert.equal(checkRevoked, true);
@@ -40,6 +72,8 @@ test("a signed-in non-owner cannot open the editor, use MCP or manage access", a
     "publish",
     "mcp",
     "grant",
+    "pair",
+    "assistantStatus",
     "revoke",
     "pending",
     "approve",
