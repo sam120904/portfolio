@@ -1,8 +1,6 @@
 // Run from the repo root with "node scripts/share-card.js" to refresh the static link preview.
-import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
-import sharp from "sharp";
 
 const mark = readFileSync("public/lab-mark.svg", "utf8");
 const browser = await chromium.launch({ channel: "chrome" });
@@ -57,23 +55,9 @@ try {
       <h1>Samarth Sharma</h1>
       <p>AI Engineer Trainee<i></i>Full-Stack Developer</p>
     </header>`);
-  // Reduce near-identical shades before writing a full-colour RGBA card.
-  const compact = await sharp(await page.screenshot())
-    .png({ palette: true, colours: 192, dither: 0, effort: 9 })
-    .toBuffer();
-  const card = await sharp(compact).ensureAlpha()
-    .png({ palette: false, compressionLevel: 9 }).toBuffer();
-  // Immutable assets need a new URL whenever the artwork changes.
-  const id = createHash("sha256").update(card).digest("hex").slice(0, 12);
-  const url = `/og/samarth-${id}.png`;
-  const html = readFileSync("index.html", "utf8");
-  const previous = /\/og\/samarth-[a-f0-9]{12}\.png/g;
-  if (html.match(previous)?.length !== 2)
-    throw Error("Expected both the Open Graph and Twitter preview URLs.");
-  mkdirSync("public/og", { recursive: true });
-  writeFileSync("public" + url, card);
-  writeFileSync("index.html", html.replace(previous, url));
-  console.log(url, card.length, "bytes");
+  await page.screenshot({
+    path: "public/samarth-sharma-square.png",
+  });
 } finally {
   await browser.close();
 }
